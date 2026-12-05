@@ -6,7 +6,7 @@ const basePath = isGitHubPages ? "/Manjurmati-High" : "";
 const nextConfig: NextConfig = {
   // Environment-dependent deployment target:
   // - GITHUB_PAGES=true exports a static site into out/ under /Manjurmati-High
-  // - Unset uses standard Next.js output cleanly for local dev and Vercel
+  // - Unset uses standard Next.js App Router build cleanly for local dev and Vercel
   ...(isGitHubPages
     ? {
         output: "export" as const,
@@ -26,15 +26,6 @@ const nextConfig: NextConfig = {
           return [
             {
               source: "/media/cinematic/:path*",
-              headers: [
-                {
-                  key: "Cache-Control",
-                  value: "public, max-age=31536000, immutable",
-                },
-              ],
-            },
-            {
-              source: "/media/cinematic-video/:path*.mp4",
               headers: [
                 {
                   key: "Cache-Control",

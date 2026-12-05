@@ -9,10 +9,9 @@ dist/
 *.tsbuildinfo
 next-env.d.ts
 
-# Large source archives & extracted frame sequences (reproducible via npm run extract:frames)
+# Large source footage, ZIP archives & backups (approved frame collections live in public/media/cinematic/)
 Docs/*.zip
 Docs/*.mov
-public/media/cinematic/
 *.bak-*
 
 # Local verification outputs & OS files

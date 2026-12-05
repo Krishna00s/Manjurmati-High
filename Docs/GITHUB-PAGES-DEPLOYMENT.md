@@ -3,43 +3,41 @@
 ## 1. Current Temporary Target
 - **Repository:** `https://github.com/Krishna00s/Manjurmati-High`
 - **Expected Public Preview URL:** `https://krishna00s.github.io/Manjurmati-High/`
-- **GitHub Actions Workflow:** `.github/workflows/deploy-pages.yml` (deploys automatically from `main` via `actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, and `actions/deploy-pages@v4`).
+- **GitHub Actions Workflow:** `.github/workflows/deploy-pages.yml` (runs `typecheck`, `lint`, `npm run build:pages`, uploads `out/`, and deploys via `actions/deploy-pages@v4`).
 
 ---
 
-## 2. How Environment-Dependent Configuration Works
+## 2. Environment-Dependent Static Export vs. Vercel
 
-All GitHub Pages-specific behavior is gated on `GITHUB_PAGES=true`:
+All GitHub Pages-specific behavior is gated strictly on `GITHUB_PAGES=true`:
 
 | Setting | GitHub Pages (`GITHUB_PAGES=true`) | Vercel / Local Default (`GITHUB_PAGES` unset) |
 |---|---|---|
-| `output` | `"export"` (`out/` static directory) | Standard Next.js App Router build |
+| `output` | `"export"` (`out/` static bundle) | Standard Next.js App Router build |
 | `basePath` | `"/Manjurmati-High"` | `""` (root `/`) |
 | `trailingSlash` | `true` | Next default (`false`) |
 | `NEXT_PUBLIC_BASE_PATH` | `"/Manjurmati-High"` | `""` |
 | `images.unoptimized` | `true` | `true` (static-compatible) |
-| `.nojekyll` | Generated automatically at `out/.nojekyll` | Not needed |
-| Dev Routes (`/dev/*`, `/api/dev/*`) | Excluded before `next build` by `scripts/build-pages.mjs` | Active locally in `next dev`; `404` outside dev |
+| `.nojekyll` | Written automatically (`out/.nojekyll`) | Not needed |
+| Search Indexing | `noindex, nofollow, nocache` (temporary) | Same until Phase 05 launch approval |
 
-Every runtime media path (`heroPoster`, `videoManifest`, `frameManifest` descriptors) uses `withBasePath` (`src/lib/site/paths.ts`) so images, manifests, videos, CSS, JS, and fonts resolve seamlessly under `/Manjurmati-High/` and revert automatically to `/` on Vercel with zero code refactoring.
-
----
-
-## 3. Media Delivery, Byte-Range Gating & Fallback
-- Only approved web-delivery assets are tracked and exported (`public/media/stills/entrance-gate.webp`, `public/media/cinematic-video/timeline2-premium-60fps.mp4` at `39.69 MB`, `timeline2-standard-30fps.mp4` at `23.09 MB`, and `manifest.json`).
-- Raw `.mov` footage (`Docs/*.mov`), `.zip` archives (`Docs/*.zip`), `public/media/cinematic/` WebP frame sequences, and `verification-artifacts/` are excluded via `.gitignore` and omitted from `out/`.
-- **Runtime Byte-Range Guard:** Before mounting a `<video src>` in `src/lib/cinematic/videoBenchmark.ts`, `runVideoAdaptiveProbe` (and `verifyVideoRangeSupport`) strictly asserts **HTTP `206 Partial Content`** on a bounded `512 KB` byte range. If approved assets are missing (`404`) or the host returns `200 OK` without byte-range slicing, the engine aborts cleanly and remains in **editorial fallback** with zero broken players.
-- Mobile viewports (`< 768px`), coarse-pointer landscape phones, `prefers-reduced-motion: reduce`, `Save-Data`, and `2g`/`slow-2g` remain **editorial with zero cinematic media requests**.
+All runtime media references (`heroPoster`, `TIER_DESCRIPTORS`) pass through `withBasePath()` (`src/lib/site/paths.ts`) so posters, manifests, WebP frames, CSS, JS, and fonts resolve seamlessly under `/Manjurmati-High/` and return to `/` on Vercel with zero code restructuring.
 
 ---
 
-## 4. Temporary `noindex` Guard
-- `src/app/layout.tsx` currently emits `robots: { index: false, follow: false, nocache: true }` (`noindex, nofollow, nocache`) because GitHub Pages hosts a pre-launch development preview.
+## 3. Published Media Bundle & GitHub Limits
+- **Included production assets in Git & `out/`:**
+  - `public/media/stills/entrance-gate.webp` (`0.26 MB`)
+  - `public/media/cinematic/1080p-60fps/` (`2,967` WebP frames + `manifest.json` = `404.68 MB` decimal / `385.94 MiB`)
+  - `public/media/cinematic/1080p-30fps/` (`1,484` WebP frames + `manifest.json` = `296.79 MB` decimal / `283.03 MiB`)
+  - **Total exported bundle:** `~702 MB` (`~670 MiB`), which sits cleanly under GitHub Pages' `1 GB` (`1,073,741,824` byte) published site ceiling, with max single frame `< 500 KB` (`<< 100 MB` Git file ceiling).
+- **Excluded assets:** `Docs/*.mov`, `Docs/*.zip`, `verification-artifacts/`, experimental video files, and dev routes are excluded via `.gitignore` and verified absent from `out/` by `scripts/build-pages.mjs`.
+- **Fallback Safety:** Mobile viewports, reduced-motion, `Save-Data`, slow networks, unavailable assets, and budget-exceeded sessions fall back cleanly to the editorial still + content experience with zero broken canvas/frame loops.
 
 ---
 
-## 5. Future Vercel Migration Checklist (Zero Restructuring Required)
-1. **Connect Repository to Vercel** using standard Next.js preset (`Framework Preset: Next.js`, **do NOT set `GITHUB_PAGES`**).
-2. Vercel builds automatically without `output: "export"` and without `/Manjurmati-High` `basePath`, restoring `next.config.ts` `Cache-Control: immutable` headers on `/media/cinematic-video/*.mp4`.
-3. **(Optional) Remove temporary SEO guard at launch:** Delete or conditionalize the `robots` `noindex` block in `src/app/layout.tsx` only when Phase 05 production launch is approved.
-4. **(Optional) Disable GitHub Pages** in Repository Settings (`Settings -> Pages`) once custom domain / Vercel deployment goes live.
+## 4. Future Vercel Migration Checklist (Zero Restructuring Required)
+1. **Connect Repository to Vercel** using standard Next.js preset (**do NOT set `GITHUB_PAGES`**).
+2. Vercel automatically builds without `output: "export"` or `/Manjurmati-High` `basePath` and enables `next.config.ts` `Cache-Control: immutable` headers on `/media/cinematic/:path*`.
+3. Evaluate external object storage / CDN hosting for the `~702 MB` WebP sequence sets in Phase 05.
+4. Remove the temporary `robots` `noindex` block in `src/app/layout.tsx` only upon explicit Phase 05 launch sign-off.

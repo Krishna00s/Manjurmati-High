@@ -9,7 +9,7 @@ import type {
   CinematicTier,
   FrameManifest,
 } from "./types";
-import { measureLatestResourceWireBytes } from "./wireTransfer";
+import { measureLatestResourceTransfer } from "./wireTransfer";
 
 const BENCHMARK_TIMEOUT_MS = 2500;
 const BENCHMARK_MAX_BYTES = 1_000_000; // 1 MB provisional sample cap
@@ -83,8 +83,8 @@ async function fetchAndDecodeSample(
     }
     const blob = await response.blob();
     const fetchMs = performance.now() - fetchStart;
-    const wireBytes = measureLatestResourceWireBytes(url);
-    runningTransferBytes.total += wireBytes !== null ? wireBytes : blob.size;
+    const transfer = measureLatestResourceTransfer(url);
+    runningTransferBytes.total += transfer ? transfer.wireBytes : blob.size;
 
     const decodeStart = performance.now();
     const bitmap = await createImageBitmap(blob);

@@ -1,26 +1,25 @@
 /**
- * Measures actual HTTP wire transfers via PerformanceResourceTiming rather than
- * summing decoded blob lengths on 0-byte browser memory/disk cache hits.
+ * Tracks actual HTTP wire transfers via PerformanceResourceTiming rather than
+ * summing compressed blob sizes on 0-byte browser memory/disk cache hits.
  */
 
 export interface WireTransferSnapshot {
   readonly wireBytes: number;
-  readonly decodedBytes: number;
+  readonly compressedProcessedBytes: number;
   readonly resourceRequests: number;
-  readonly cacheHits: number;
+  readonly httpCacheHits: number;
 }
 
 export class WireTransferMonitor {
   private readonly pathPrefixes: readonly string[];
   private processedCount = 0;
   private wireBytes = 0;
-  private decodedBytes = 0;
+  private compressedProcessedBytes = 0;
   private resourceRequests = 0;
-  private cacheHits = 0;
+  private httpCacheHits = 0;
 
   constructor(pathPrefixes: readonly string[]) {
     this.pathPrefixes = pathPrefixes;
-    // Establish baseline after prior resources so session accounting starts from 0.
     this.syncBaseline();
   }
 
@@ -41,7 +40,6 @@ export class WireTransferMonitor {
   private ingestNewEntries(): void {
     const entries = this.getResourceEntries();
     if (entries.length < this.processedCount) {
-      // Resource buffer cleared externally; reset pointer safely.
       this.processedCount = 0;
     }
 
@@ -55,9 +53,9 @@ export class WireTransferMonitor {
         typeof entry.decodedBodySize === "number" ? entry.decodedBodySize : 0;
 
       this.wireBytes += transfer;
-      this.decodedBytes += decoded;
+      this.compressedProcessedBytes += decoded;
       if (transfer === 0 && decoded > 0) {
-        this.cacheHits += 1;
+        this.httpCacheHits += 1;
       }
     }
 
@@ -71,9 +69,9 @@ export class WireTransferMonitor {
 
   reset(): void {
     this.wireBytes = 0;
-    this.decodedBytes = 0;
+    this.compressedProcessedBytes = 0;
     this.resourceRequests = 0;
-    this.cacheHits = 0;
+    this.httpCacheHits = 0;
     this.syncBaseline();
   }
 
@@ -81,14 +79,16 @@ export class WireTransferMonitor {
     this.ingestNewEntries();
     return {
       wireBytes: this.wireBytes,
-      decodedBytes: this.decodedBytes,
+      compressedProcessedBytes: this.compressedProcessedBytes,
       resourceRequests: this.resourceRequests,
-      cacheHits: this.cacheHits,
+      httpCacheHits: this.httpCacheHits,
     };
   }
 }
 
-export function measureLatestResourceWireBytes(urlFragment: string): number | null {
+export function measureLatestResourceTransfer(
+  urlFragment: string
+): { wireBytes: number; isCacheHit: boolean } | null {
   if (
     typeof performance === "undefined" ||
     typeof performance.getEntriesByType !== "function"
@@ -99,7 +99,13 @@ export function measureLatestResourceWireBytes(urlFragment: string): number | nu
   for (let i = entries.length - 1; i >= 0; i -= 1) {
     const entry = entries[i];
     if (entry && entry.name.includes(urlFragment)) {
-      return typeof entry.transferSize === "number" ? entry.transferSize : null;
+      const transfer = typeof entry.transferSize === "number" ? entry.transferSize : 0;
+      const decoded =
+        typeof entry.decodedBodySize === "number" ? entry.decodedBodySize : 0;
+      return {
+        wireBytes: transfer,
+        isCacheHit: transfer === 0 && decoded > 0,
+      };
     }
   }
   return null;

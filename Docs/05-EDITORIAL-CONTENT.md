@@ -1,17 +1,21 @@
-# Editorial content and authenticity
-Homepage is visual-led: a heading, image and link often suffice. Long-form information belongs on dedicated pages. No “empowering minds”, “excellence meets innovation”, invented statistics, fake testimonials, stock pupils or fabricated heritage. Write like a person who knows the school. Keep meaningful alt text and accessible labels even when visible copy is minimal.
-## Content pillars
-A Manjurmati Education — real teaching and classrooms.
-Our Heritage — age, years of service, generations, community contribution. Collect dated archival photographs, school records and oral histories. Do not invent milestones or equate age with prestige.
-Life at Manjurmati — everyday school life, assembly, activities.
-Beyond Manjurmati — real former students, including those pursuing degrees, trades, jobs, businesses or exams. Ask when they attended, what they do now, what they remember and what they would tell current pupils. Preserve their voice; approve edits with them. No fabricated quotes or implied outcomes.
-The People — actual teachers and staff, verified roles.
-Joining Manjurmati — accurate admissions information.
-Visit Us — verified location and contact details.
-Bal Vidyavesham — junior section within the same institution, future dedicated `/bal-vidyavesham` page after main launch. Reserve route and navigation metadata now; show genuine photo/name if approved, enable link only when destination is ready. Existing school site reportedly uses this spelling; earlier Vercel site differs. Confirm signage/official records before publishing. No invented junior section identity.
-## Evidence register
-Previously discussed or visually observed in source footage, NOT yet independently verified from official school records for public claims:
-- Entrance gate signboard in `Timeline 2.mov` (`Shot 1`, frame `0`) visibly displays `"स्थापित- 17.01.1971"` (`17.01.1971`), whereas earlier notes mentioned `1972` — treat `17.01.1971` as a priority editorial verification item against official school trust/registration records before publishing any founding date.
-- Exterior wall plaque in `Timeline 2.mov` (`Shot 5`, frame `1147`) visibly displays `"Atal Tinkering Labs"` and `"ATAL MANJURMATI HIGH SCHOOL, MAHADEV ASHRAM, LOHARDAGA"` — verify formal address (`Badla / Senha / Mahadev Ashram, Lohardaga`) and ATL status with school administration before publishing copy.
-- Still unverified for publication: UDISE `20150305109`, board affiliation, medium, classes, phone/email. Obtain official records and school approval.
-Reference sites: https://manjurmatihighschool.com/ and https://manjurmati-high-school.vercel.app/ ; do not copy unverified claims or assets. Obtain permission for photographs, especially identifiable minors; avoid unnecessary personal details, use approved consent and withdrawal process. Keep internal placeholders out of public UI and metadata. Genuine school emblem and approved imagery are outstanding inputs.
+# Editorial Content & Authenticity
+
+Homepage is visual-led: a calm opening title, genuine gate imagery, and understated arrival section suffice in Phase 01. Long-form content pages belong in Phase 04. Avoid fabricated history, promotional buzzwords (“empowering minds”, “excellence meets innovation”), invented milestones, fake testimonials, or unverified claims.
+
+## Reserved Content Pillars
+- **A Manjurmati Education** — real teaching, practical classes, and academics.
+- **Our Heritage** — verified institution timeline, dated records, and oral histories (never invent dates).
+- **Life at Manjurmati** — courtyard assembly, campus routine, student activities.
+- **Beyond Manjurmati** — verified voices of real former students with explicit review and consent.
+- **The People** — faculty and institutional leadership with verified roles.
+- **Joining Manjurmati** & **Visit Us** — accurate admissions procedures, verified campus address, and contact details.
+- **Bal Vidyavesham** — junior section within the same institution; route and metadata remain reserved cleanly until post-launch development (`/bal-vidyavesham`), awaiting verified signage and records.
+
+## Evidence & Consent Register
+Items visually observed in source footage that remain subject to formal school administrative confirmation before publication:
+- Gate signboard (`Timeline 2.mov`, Shot 1 frame `0`) reads `"स्थापित- 17.01.1971"`; confirm founding registration date (`17.01.1971` vs earlier `1972` note) before public text cites it.
+- Wall plaque (`Shot 5`, frame `1147`) reads `"Atal Tinkering Labs"` and `"ATAL MANJURMATI HIGH SCHOOL, MAHADEV ASHRAM, LOHARDAGA"`; verify canonical postal address formatting and ATL attribution with school leadership.
+- Outstanding official confirmations before Phase 04 publishing: UDISE `20150305109`, board affiliation, medium/classes offered, official phone/email, genuine emblem vector/artwork, and minor/student photography consent sign-offs.
+
+## Preview Search Visibility
+Temporary `noindex, nofollow, nocache` metadata remains active in `src/app/layout.tsx` throughout preview/staging deployments until Phase 05 public launch authorization.
