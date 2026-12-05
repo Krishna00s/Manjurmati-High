@@ -21,6 +21,17 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: SCHOOL_CONTENT.institutionName,
   description: SCHOOL_CONTENT.metaDescription,
+  // Temporary preview guard while hosted on GitHub Pages prior to public launch.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
   icons: {
     icon: "data:,",
   },

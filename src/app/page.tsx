@@ -2,6 +2,7 @@ import { CinematicGate } from "@/components/cinematic/CinematicGate";
 import { EditorialShell } from "@/components/editorial/EditorialShell";
 import { SiteHeader } from "@/components/editorial/SiteHeader";
 import { SCHOOL_CONTENT } from "@/content/school";
+import { withBasePath } from "@/lib/site/paths";
 
 export default function HomePage() {
   return (
@@ -17,7 +18,7 @@ export default function HomePage() {
         {/* Lightweight genuine source poster rendered immediately for LCP and fallback */}
         {/* eslint-disable-next-line @next/next/no-img-element -- Intentional lightweight native poster for immediate LCP without Next/Image wrapper */}
         <img
-          src={SCHOOL_CONTENT.heroPoster.src}
+          src={withBasePath(SCHOOL_CONTENT.heroPoster.src)}
           alt={SCHOOL_CONTENT.heroPoster.alt}
           width={SCHOOL_CONTENT.heroPoster.width}
           height={SCHOOL_CONTENT.heroPoster.height}

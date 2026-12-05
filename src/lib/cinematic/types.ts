@@ -1,5 +1,6 @@
 export type PresentationMode = "editorial" | "30fps" | "60fps";
 export type CinematicTier = "30fps" | "60fps";
+export type RendererKind = "video" | "video-canvas" | "frames";
 
 export interface FrameManifest {
   readonly fps: 30 | 60;
@@ -22,6 +23,43 @@ export interface TierDescriptor {
   readonly expectedHeight: number;
   readonly expectedCount: number;
   readonly expectedStride: 1 | 2;
+}
+
+export interface VideoTierSpec {
+  readonly tier: "premium" | "standard";
+  readonly filename: string;
+  readonly path: string;
+  readonly fps: 30 | 60;
+  readonly width: number;
+  readonly height: number;
+  readonly frame_count: number;
+  readonly source_duration: number;
+  readonly source_fps: number;
+  readonly source_frame_stride: 1 | 2;
+  readonly gop_seconds: number;
+  readonly gop_frames: number;
+  readonly keyframe_count: number;
+  readonly closed_gop: boolean;
+  readonly crf: number;
+  readonly mime: string;
+  readonly color_space: string;
+  readonly size_bytes: number;
+  readonly size_mb: number;
+  readonly avg_mbps: number;
+  readonly sample_ssim: number | null;
+  readonly sample_psnr: number | null;
+}
+
+export interface VideoManifest {
+  readonly source: string;
+  readonly source_duration: number;
+  readonly source_fps: number;
+  readonly source_frames: number;
+  readonly shot_boundaries: readonly number[];
+  readonly tiers: {
+    readonly premium: VideoTierSpec;
+    readonly standard: VideoTierSpec;
+  };
 }
 
 export interface ShotSegment {
@@ -91,11 +129,13 @@ export interface BenchmarkMetrics {
 }
 
 export interface EngineDiagnostics {
+  readonly renderer: RendererKind;
   readonly mode: PresentationMode;
   readonly sourceAvailable: {
     readonly "30fps": boolean;
     readonly "60fps": boolean;
   };
+  readonly lenisActive: boolean;
   readonly progress: number;
   readonly sourceTime: number;
   readonly sourceFrame: number;
@@ -114,10 +154,17 @@ export interface EngineDiagnostics {
   readonly failedRequests: number;
   readonly consecutiveStalls: number;
   readonly totalTransferredBytes: number;
+  readonly wireTransferredBytes: number;
+  readonly decodedPayloadBytes: number;
+  readonly cachedHitCount: number;
+  readonly budgetLimitBytes: number | null;
+  readonly budgetExceeded: boolean;
   readonly lastDecodeMs: number | null;
   readonly p95DecodeMs: number | null;
   readonly lastDrawMs: number | null;
   readonly p95DrawMs: number | null;
+  readonly lastSeekMs: number | null;
+  readonly p95SeekMs: number | null;
   readonly canvasResolution: { readonly width: number; readonly height: number };
   readonly benchmark: BenchmarkMetrics | null;
   readonly fallbackReason: string | null;

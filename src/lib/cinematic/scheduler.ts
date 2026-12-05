@@ -1,6 +1,7 @@
 import { FrameCache } from "./cache";
 import { formatFrameUrl } from "./manifest";
 import type { FrameManifest } from "./types";
+import { measureLatestResourceWireBytes } from "./wireTransfer";
 
 interface InFlightRequest {
   readonly index: number;
@@ -40,6 +41,9 @@ export class FrameScheduler {
   public failedRequests = 0;
   public consecutiveStalls = 0;
   public totalTransferredBytes = 0;
+  public wireTransferredBytes = 0;
+  public decodedPayloadBytes = 0;
+  public cachedHitCount = 0;
   public lastDecodeMs: number | null = null;
   private readonly decodeSamples: number[] = [];
 
@@ -181,7 +185,14 @@ export class FrameScheduler {
         return;
       }
 
-      this.totalTransferredBytes += blob.size;
+      this.decodedPayloadBytes += blob.size;
+      const latestWire = measureLatestResourceWireBytes(url);
+      if (latestWire === 0) {
+        this.cachedHitCount += 1;
+      } else {
+        this.wireTransferredBytes += latestWire ?? blob.size;
+      }
+      this.totalTransferredBytes = this.wireTransferredBytes;
       this.lastDecodeMs = decodeMs;
       this.decodeSamples.push(decodeMs);
       if (this.decodeSamples.length > 40) {

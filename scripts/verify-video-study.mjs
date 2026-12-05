@@ -255,6 +255,7 @@ async function main() {
         const fwdMs = bench.forward.map((x) => x.seekMs);
         const revMs = bench.reverse.map((x) => x.seekMs);
         const rndMs = bench.random.map((x) => x.seekMs);
+        const allDraws = [...bench.forward, ...bench.reverse, ...bench.random].map((x) => x.drawMs);
         const allDeltas = [...bench.forward, ...bench.reverse, ...bench.random].map((x) =>
           Math.abs(x.frameDelta)
         );
@@ -269,6 +270,7 @@ async function main() {
           reverseP95Ms: Number(percentile(revMs, 0.95).toFixed(1)),
           randomMedianMs: Number(median(rndMs).toFixed(1)),
           randomP95Ms: Number(percentile(rndMs, 0.95).toFixed(1)),
+          videoToCanvasDrawMedianMs: Number(median(allDraws).toFixed(2)),
           maxFrameDelta: Math.max(...allDeltas),
           exactFramePct: Number(
             ((allDeltas.filter((d) => d === 0).length / allDeltas.length) * 100).toFixed(1)
