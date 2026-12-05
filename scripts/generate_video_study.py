@@ -179,10 +179,10 @@ VARIANTS = [
         "stride": 2,
         "gopSeconds": 0.50,
         "ext": "webm",
-        "settings": "libvpx-vp9 -crf 18 -b:v 0 -g 15 -keyint_min 15 -lag-in-frames 0 -row-mt 1 -tile-columns 2 -threads 8 -cpu-used 5",
+        "settings": "libvpx-vp9 -crf 18 -b:v 0 -g 15 -keyint_min 15 -deadline realtime -lag-in-frames 0 -row-mt 1 -tile-columns 2 -threads 8 -cpu-used 5",
         "args": [
             "-c:v", "libvpx-vp9", "-crf", "18", "-b:v", "0",
-            "-g", "15", "-keyint_min", "15", "-lag-in-frames", "0", "-row-mt", "1", "-tile-columns", "2", "-threads", "8", "-cpu-used", "5",
+            "-g", "15", "-keyint_min", "15", "-deadline", "realtime", "-lag-in-frames", "0", "-row-mt", "1", "-tile-columns", "2", "-threads", "8", "-cpu-used", "5",
         ],
     },
     {
@@ -307,11 +307,6 @@ def measure_sample_fidelity(video_path: str, stride: int, fps: int) -> dict[str,
 
 def main() -> None:
     os.makedirs(OUT_ROOT, exist_ok=True)
-    # Remove only incomplete partial files after interruption; reuse all completed files
-    for partial in ("vp9_30fps_gop050.webm", "av1_60fps_gop050.mp4", "av1_30fps_gop050.mp4"):
-        pp = os.path.join(OUT_ROOT, partial)
-        if os.path.exists(pp):
-            os.remove(pp)
 
     results = []
     for v in VARIANTS:

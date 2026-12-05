@@ -1,3 +1,4 @@
+import { withBasePath } from "../site/paths";
 import type {
   ChapterDefinition,
   CinematicTier,
@@ -33,8 +34,8 @@ const SHOT_SUBJECTS = [
 export const TIER_DESCRIPTORS: Record<CinematicTier, TierDescriptor> = {
   "30fps": {
     tier: "30fps",
-    basePath: "/media/cinematic/1080p-30fps",
-    manifestUrl: "/media/cinematic/1080p-30fps/manifest.json",
+    basePath: withBasePath("/media/cinematic/1080p-30fps"),
+    manifestUrl: withBasePath("/media/cinematic/1080p-30fps/manifest.json"),
     expectedFps: 30,
     expectedWidth: 1920,
     expectedHeight: 1080,
@@ -43,8 +44,8 @@ export const TIER_DESCRIPTORS: Record<CinematicTier, TierDescriptor> = {
   },
   "60fps": {
     tier: "60fps",
-    basePath: "/media/cinematic/1080p-60fps",
-    manifestUrl: "/media/cinematic/1080p-60fps/manifest.json",
+    basePath: withBasePath("/media/cinematic/1080p-60fps"),
+    manifestUrl: withBasePath("/media/cinematic/1080p-60fps/manifest.json"),
     expectedFps: 60,
     expectedWidth: 1920,
     expectedHeight: 1080,

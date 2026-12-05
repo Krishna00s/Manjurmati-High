@@ -1,6 +1,9 @@
 # Dependencies & build artifacts
 node_modules/
 .next/
+.next-pages/
+.pages-build-stash/
+.pages-build-staging/
 out/
 dist/
 *.tsbuildinfo
@@ -14,5 +17,7 @@ public/media/cinematic/
 
 # Local verification outputs & OS files
 verification-artifacts/
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db

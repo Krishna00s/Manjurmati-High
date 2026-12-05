@@ -9,6 +9,39 @@ const MIME_MAP: Record<string, string> = {
   webm: "video/webm",
 };
 
+function streamFileSlice(filePath: string, start: number, end: number): ReadableStream<Uint8Array> {
+  const nodeStream = fs.createReadStream(filePath, { start, end, highWaterMark: 256 * 1024 });
+  return new ReadableStream<Uint8Array>({
+    start(controller) {
+      nodeStream.on("data", (chunk: Buffer | string) => {
+        const bytes = typeof chunk === "string" ? Buffer.from(chunk) : chunk;
+        try {
+          controller.enqueue(new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+        } catch {
+          nodeStream.destroy();
+        }
+      });
+      nodeStream.on("end", () => {
+        try {
+          controller.close();
+        } catch {
+          // Stream already closed on cancel
+        }
+      });
+      nodeStream.on("error", (err) => {
+        try {
+          controller.error(err);
+        } catch {
+          // Stream already errored or cancelled
+        }
+      });
+    },
+    cancel() {
+      nodeStream.destroy();
+    },
+  });
+}
+
 export async function GET(request: NextRequest) {
   if (process.env.NODE_ENV !== "development") {
     return NextResponse.json({ error: "Not available outside development" }, { status: 404 });
@@ -64,15 +97,7 @@ export async function GET(request: NextRequest) {
     }
 
     const chunkLen = end - start + 1;
-    const fd = fs.openSync(filePath, "r");
-    const buf = Buffer.allocUnsafe(chunkLen);
-    try {
-      fs.readSync(fd, buf, 0, chunkLen, start);
-    } finally {
-      fs.closeSync(fd);
-    }
-
-    return new NextResponse(buf, {
+    return new NextResponse(streamFileSlice(filePath, start, end), {
       status: 206,
       headers: {
         "Content-Type": contentType,
@@ -84,8 +109,7 @@ export async function GET(request: NextRequest) {
     });
   }
 
-  const fullBuf = fs.readFileSync(filePath);
-  return new NextResponse(fullBuf, {
+  return new NextResponse(streamFileSlice(filePath, 0, totalSize - 1), {
     status: 200,
     headers: {
       "Content-Type": contentType,
