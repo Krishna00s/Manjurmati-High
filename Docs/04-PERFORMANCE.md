@@ -1,0 +1,17 @@
+# Performance contract
+## Assets
+Both cinematic tiers now deliver `1920×1080` WebP frames from `Docs/Timeline 2.mov` (`49.45 s`):
+- High tier (`1080p/60`): `2,967` WebP frames, `405,051,298` bytes (`405.05 MB` decimal; avg `~136.4 KB`/frame, p95 `~218.9 KB`, max `~342.4 KB`).
+- Standard tier (`1080p/30`): `1,484` WebP frames, `296,969,112` bytes (`296.97 MB` decimal; avg `~200.0 KB`/frame, p95 `~319.6 KB`, max `~488.3 KB`).
+
+Preserve originals; validate ZIP CRC, safe extraction paths, manifest, sequential names, dimensions (`1920×1080`), count, file sizes, and terminal source-frame mapping (`2966`). Never regenerate, resize, or silently recompress approved frames. Archive size is not initial transfer budget. Do not deploy ZIPs or commit them to git. Decide CDN/static hosting in Phase 05 after measuring provider limits, request costs, and cache policy. Use immutable versioned frame URLs and correct content type.
+
+## Adaptive loading
+Editorial first. No full-sequence preload. After eligibility check, use a small representative sample (`<= 1 MB` transfer, `<= 2500 ms` timeout) to measure fetch throughput, `createImageBitmap` decode latency, and `1920×1080` canvas draw/frame intervals independently; use `deviceMemory`, `hardwareConcurrency`, and `NetworkInformation` only as optional hints (do not rely on stale `downlink` estimates to override measured throughput). Missing APIs are not failure. Avoid fingerprinting or sending benchmark data off-device. On timeout remain editorial. Reuse sample frames in cache.
+
+Only 60 or 30 FPS cinematic modes (both `1080p`). 60 FPS requires sustained `16.67 ms` decode/draw headroom and high measured throughput (`>= 15 Mbps`). Do not assume `30 FPS` automatically solves bandwidth limitations: at `~200 KB`/frame (`1080p`), `30 FPS` requires `>= 5 Mbps` measured throughput and `33.33 ms` decode/draw headroom; otherwise fall back cleanly to editorial. Measure p95 and dropped/late frames, not just averages. Scroll-linked source FPS is not a guarantee of 60 display updates; rapid scroll skips intermediate source frames.
+
+Both tiers require `~7.91 MiB` (`1920 × 1080 × 4` bytes) of decoded RGBA memory per cached frame. Maintain bounded decoded cache (`8` frames ≈ `63.3 MiB` RGBA for `30fps` or `< 8 GB` RAM; `10` frames ≈ `79.1 MiB` RGBA for `60fps`), prioritizing current target and scroll direction. Limit concurrent fetch/decode (`2–4`, default `3`), cancel stale requests, evict distant frames, and close `ImageBitmap`. Cap canvas backing resolution proportionally to selected asset resolution (`1920×1080`) and viewport aspect ratio (`DPR <= 2`) without stretching or uncontrolled DPR multiplication. Use nearest available frame briefly; if sustained stalls occur (`>= 3` consecutive), downgrade (`60fps -> 30fps -> editorial`) with hysteresis (`4000 ms` cooldown; no auto-upgrade during active scroll).
+
+## Acceptance targets (provisional engineering budgets)
+Initial editorial route: aim LCP <= 2.5s, CLS <= 0.1, INP <= 200ms; measure under defined throttling, do not claim field metrics from Lighthouse. No cinematic requests on mobile, landscape phones, reduced-motion, or Save-Data. No unbounded memory growth after repeated scrolling. Test 8 GB older i3/i5 integrated graphics if physical hardware available; otherwise label simulation. Test slow network, offline, failed frame, resize, orientation, back/forward, keyboard, reduced motion, rapid reverse scroll, and all 12 shot boundaries. Report actual results and limitations.

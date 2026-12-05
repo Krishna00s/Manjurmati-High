@@ -1,0 +1,5 @@
+# Manjurmati High School — project charter
+Read every document in this pack before editing. The owner directs creative decisions; Antigravity implements and reports. Phase 01 and Phase 01.1 (revised `Timeline 2.mov` integration) alone are authorized. Phase 02+ require approval.
+Workspace: `C:\Projects\Manjurmati High School`. Source video (`Docs/Timeline 2.mov`) and approved WebP archives (`Docs/timeline2-1080p-60fps.zip`, `Docs/timeline2-1080p-30fps.zip`) are in `Docs/`. Preserve them. Inspect existing files before initializing; never overwrite existing work.
+The site is a documentary portrait of a real school: the place, the people, the years. It is not a sales landing page. One institution, one domain, shared content, two deliberately distinct presentations.
+Read order: 01 art direction, 02 architecture, 03 cinematic timeline, 04 performance, 05 editorial content, 06 phase plan, 07 execution prompt, `REVISED-FOOTAGE-ANALYSIS.md`. If a conflict exists, stop and report it; do not silently reinterpret requirements.

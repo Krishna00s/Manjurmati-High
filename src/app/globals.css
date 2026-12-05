@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #f4f2ed;
+  --color-ink: #172239;
+  --color-cobalt: #405bad;
+  --color-mist: #dce2ee;
+  --color-brass: #b89b52;
+  --color-slate: #5d6472;
+  --color-lab-sage: #e3e6df;
+  --color-white: #ffffff;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial-serif {
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  }
+}
+
+/* CSS media guard: prevent cinematic scroll track inflation on mobile or reduced motion */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  [data-cinematic-stage] {
+    min-height: 100svh;
+  }
+}
+
+.sr-only-focusable:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
