@@ -1,12 +1,20 @@
-# Implementation gates
-## Phase 01 & 01.1 — authorized
-Inspect workspace and ZIPs; initialize only if needed. Build minimal editorial shell, genuine poster from approved source frame, shared tokens, typed manifest, adaptive engine, debug diagnostics (development only), and minimal opening typography for test. Phase 01.1 integrates the revised `Timeline 2.mov` (`49.45s`, `1920×1080`, 12 shots) `60fps` and `30fps` archives, removes obsolete `720p` active delivery, and recalibrates benchmark/cache budgets for dual-`1080p` assets. No full page design, no fabricated content, no future routes exposed. Implement and test fallback first, then 30, then 60. Document extraction and deployment strategy. Do not push, deploy, buy services or change DNS.
-Acceptance: build/typecheck/lint pass (report commands); validate frame sets; demonstrate scroll forward/reverse and mode switching at same progress; verify mobile network contains no cinematic assets/runtime; verify reduced motion and failed fetch fallback; report measured transfer, cache, decode/draw timing and limitations. Include screenshots or recordings if possible. Stop for approval.
-## Phase 02 — after approval
-Art direct exact shot overlays, opening sketch if approved, transitions, type and contrast. Review real frames, not stock images. 
-## Phase 03
-Independent mobile editorial composition and desktop fallback; shared content, navigation and accessibility.
-## Phase 04
-Build verified school content pages, heritage and alumni, admissions, gallery/contact as approved. Bal Vidyavesham reserved for post-launch development. 
-## Phase 05
-Cross-device testing, accessibility, SEO, asset hosting, deployment and school approval. No production launch without explicit authorization.
+# Implementation Roadmap
+
+## Phase 01 & Phase 01.1 — FINALIZED & LOCKED
+- Established the editorial-first Next.js App Router shell, Tailwind design tokens (`Cobalt & Paper`), verified opening still (`public/media/stills/entrance-gate.webp`), and semantic navigation reservation.
+- Integrated verified `Timeline 2.mov` (`49.45 s`, `1920×1080`, 12 shots) `1080p/60` (`2,967` WebP frames) and `1080p/30` (`1,484` WebP frames) collections.
+- Audited image formats and experimental video alternatives (archived historically in `FIDELITY-INVESTIGATION-REPORT.md` and `VIDEO-RENDERING-FEASIBILITY.md`), removed experimental video renderers and dev workbenches, and locked **Canvas-based independent WebP frame rendering** paired with **Lenis** smooth desktop scrolling + **GSAP / ScrollTrigger** synchronization.
+- Hardened diagnostic wire accounting (`WireTransferMonitor`), synchronous session wire budgets (`62 MB` Premium / `48 MB` Standard including in-flight reservations), `Skip Intro`, zero-request mobile/reduced-motion/Save-Data gating, and environment-dependent GitHub Pages static deployment (`GITHUB-PAGES-DEPLOYMENT.md`) preserving zero-effort Vercel migration.
+- **Gate Status:** Phase 01 is complete. Stop and await explicit owner instructions before beginning Phase 02.
+
+## Phase 02 — Pending Owner Creative Direction
+- Art direct exact per-shot typography, chapter transitions, opening line sketch/wash (if approved), caption placement, and color surfaces using verified frames from `Timeline 2.mov`.
+
+## Phase 03 — Independent Mobile & Desktop Fallback Polish
+- Refine mobile composition, editorial still gallery/story rhythm, landscape phone layouts, and non-cinematic desktop fallback accessibility.
+
+## Phase 04 — Verified Institutional Pages
+- Build verified pages (`/education`, `/heritage`, `/school-life`, `/beyond-manjurmati`, `/people`, `/admissions`, `/contact`) once school administration approves copy and consents. Reserve `/bal-vidyavesham` for post-launch follow-up.
+
+## Phase 05 — Launch Engineering & Vercel / Production Hosting
+- Final cross-device accessibility/performance audit, migrate or configure production Vercel / CDN hosting (`GITHUB_PAGES` unset), enable canonical indexing (remove temporary `noindex`), and deploy upon explicit authorization.

@@ -30,15 +30,7 @@ import type {
   EngineDiagnostics,
   FrameManifest,
   PresentationMode,
-  RendererKind,
-  VideoManifest,
 } from "@/lib/cinematic/types";
-import { fetchValidatedVideoManifest } from "@/lib/cinematic/videoManifest";
-import {
-  runVideoAdaptiveProbe,
-  verifyVideoRangeSupport,
-} from "@/lib/cinematic/videoBenchmark";
-import { VideoSeekController } from "@/lib/cinematic/videoSeekController";
 import { WireTransferMonitor } from "@/lib/cinematic/wireTransfer";
 import { DiagnosticsPanel } from "./DiagnosticsPanel";
 
@@ -49,11 +41,24 @@ const SCROLL_TRACK_PX = 4900;
 const TITLE_FADE_START_SEC = 2.4;
 const TITLE_FADE_END_SEC = 4.6;
 
-const WIRE_BUDGET_BYTES: Record<RendererKind, Record<CinematicTier, number>> = {
-  video: { "30fps": 28_000_000, "60fps": 46_000_000 },
-  "video-canvas": { "30fps": 28_000_000, "60fps": 46_000_000 },
-  frames: { "30fps": 45_000_000, "60fps": 65_000_000 },
+// Session network caps (actual wire bytes, including in-flight reservations)
+const DEFAULT_WIRE_BUDGET_BYTES: Record<CinematicTier, number> = {
+  "60fps": 62_000_000,
+  "30fps": 48_000_000,
 };
+
+function getSessionWireBudgetBytes(tier: CinematicTier): number {
+  if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
+    const raw = new URLSearchParams(window.location.search).get("budgetBytes");
+    if (raw) {
+      const parsed = Number(raw);
+      if (Number.isFinite(parsed) && parsed >= 100_000) {
+        return Math.round(parsed);
+      }
+    }
+  }
+  return DEFAULT_WIRE_BUDGET_BYTES[tier];
+}
 
 function getCacheCapacityForTier(tier: CinematicTier): number {
   const mem = getDeviceMemoryGb();
@@ -67,23 +72,14 @@ function getForcedModeParam(): PresentationMode | null {
   return null;
 }
 
-function getForcedRendererParam(): RendererKind {
-  if (typeof window === "undefined") return "video";
-  const val = new URLSearchParams(window.location.search).get("renderer");
-  if (val === "frames" || val === "video-canvas" || val === "video") return val;
-  return "video";
-}
-
 function drawCoverFit(
   ctx: CanvasRenderingContext2D,
-  source: ImageBitmap | HTMLVideoElement,
-  srcW: number,
-  srcH: number,
+  bitmap: ImageBitmap,
   canvasWidth: number,
   canvasHeight: number
 ): void {
-  if (srcW <= 0 || srcH <= 0) return;
-  const srcRatio = srcW / srcH;
+  if (bitmap.width <= 0 || bitmap.height <= 0) return;
+  const srcRatio = bitmap.width / bitmap.height;
   const dstRatio = canvasWidth / canvasHeight;
 
   let drawWidth = canvasWidth;
@@ -101,7 +97,7 @@ function drawCoverFit(
 
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(source, offsetX, offsetY, drawWidth, drawHeight);
+  ctx.drawImage(bitmap, offsetX, offsetY, drawWidth, drawHeight);
 }
 
 function percentile(values: readonly number[], p: number): number | null {
@@ -116,38 +112,34 @@ interface CinematicEngineProps {
 }
 
 export default function CinematicEngine({ stageId }: CinematicEngineProps) {
-  const [renderer, setRenderer] = useState<RendererKind>(() => getForcedRendererParam());
   const [mode, setMode] = useState<PresentationMode>("editorial");
-  const [hasPaintedVideo, setHasPaintedVideo] = useState(false);
-  const [hasDrawnCanvas, setHasDrawnCanvas] = useState(false);
+  const [hasDrawnFrame, setHasDrawnFrame] = useState(false);
   const [simulateFailure, setSimulateFailure] = useState(false);
 
   const stageElRef = useRef<HTMLElement | null>(null);
   const titleElRef = useRef<HTMLElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const rendererRef = useRef<RendererKind>(renderer);
   const modeRef = useRef<PresentationMode>("editorial");
   const simulateFailureRef = useRef(false);
   const scrollCoordinatorRef = useRef<SmoothScrollCoordinator | null>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
 
-  const videoManifestRef = useRef<VideoManifest | null>(null);
-  const frameManifestsRef = useRef<Record<CinematicTier, FrameManifest | null>>({
+  const manifestsRef = useRef<Record<CinematicTier, FrameManifest | null>>({
     "30fps": null,
     "60fps": null,
   });
 
-  const videoSeekerRef = useRef<VideoSeekController | null>(null);
   const schedulerRef = useRef<FrameScheduler | null>(null);
   const wireMonitorRef = useRef<WireTransferMonitor | null>(null);
 
   const rafIdRef = useRef<number | null>(null);
-  const dirtyCanvasRef = useRef(false);
+  const dirtyRef = useRef(false);
   const progressRef = useRef(0);
   const directionRef = useRef<-1 | 0 | 1>(1);
   const drawnFrameRef = useRef<number | null>(null);
+  const framesPresentedRef = useRef(0);
+  const presentationTimestampsRef = useRef<number[]>([]);
   const lastDrawMsRef = useRef<number | null>(null);
   const drawSamplesRef = useRef<number[]>([]);
   const lastDowngradeAtRef = useRef(0);
@@ -156,8 +148,9 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
   const fallbackReasonRef = useRef<string | null>(null);
 
   const [diagnostics, setDiagnostics] = useState<EngineDiagnostics>(() => ({
-    renderer,
     mode: "editorial",
+    sourceTargetFps: 0,
+    achievedPresentFps: 0,
     sourceAvailable: { "30fps": false, "60fps": false },
     lenisActive: false,
     progress: 0,
@@ -170,25 +163,25 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     cacheSize: 0,
     cacheCapacity: 0,
     estimatedDecodedMiB: 0,
-    cacheHits: 0,
-    cacheMisses: 0,
+    memoryCacheHits: 0,
+    memoryCacheMisses: 0,
+    httpCacheHits: 0,
+    uniqueFramesRequested: 0,
+    framesPresented: 0,
     inFlightCount: 0,
     abortedCount: 0,
     evictedCount: 0,
     failedRequests: 0,
     consecutiveStalls: 0,
-    totalTransferredBytes: 0,
     wireTransferredBytes: 0,
-    decodedPayloadBytes: 0,
-    cachedHitCount: 0,
-    budgetLimitBytes: null,
+    projectedWireBytes: 0,
+    compressedProcessedBytes: 0,
+    wireBudgetBytes: null,
     budgetExceeded: false,
     lastDecodeMs: null,
     p95DecodeMs: null,
     lastDrawMs: null,
     p95DrawMs: null,
-    lastSeekMs: null,
-    p95SeekMs: null,
     canvasResolution: { width: 0, height: 0 },
     benchmark: null,
     fallbackReason: null,
@@ -196,36 +189,10 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
 
   const getActiveDuration = useCallback((): number => {
     const activeMode = modeRef.current;
-    if (rendererRef.current === "frames" && activeMode !== "editorial") {
-      return frameManifestsRef.current[activeMode]?.source_duration ?? SOURCE_DURATION_SECONDS;
+    if (activeMode !== "editorial") {
+      return manifestsRef.current[activeMode]?.source_duration ?? SOURCE_DURATION_SECONDS;
     }
-    return videoManifestRef.current?.source_duration ?? SOURCE_DURATION_SECONDS;
-  }, []);
-
-  const getActiveFps = useCallback((): number => {
-    const activeMode = modeRef.current;
-    if (activeMode === "editorial") return SOURCE_FPS;
-    if (rendererRef.current === "frames") {
-      return frameManifestsRef.current[activeMode]?.fps ?? (activeMode === "60fps" ? 60 : 30);
-    }
-    const spec =
-      activeMode === "60fps"
-        ? videoManifestRef.current?.tiers.premium
-        : videoManifestRef.current?.tiers.standard;
-    return spec?.fps ?? (activeMode === "60fps" ? 60 : 30);
-  }, []);
-
-  const getActiveFrameCount = useCallback((): number => {
-    const activeMode = modeRef.current;
-    if (activeMode === "editorial") return SOURCE_FRAME_COUNT;
-    if (rendererRef.current === "frames") {
-      return frameManifestsRef.current[activeMode]?.frame_count ?? SOURCE_FRAME_COUNT;
-    }
-    const spec =
-      activeMode === "60fps"
-        ? videoManifestRef.current?.tiers.premium
-        : videoManifestRef.current?.tiers.standard;
-    return spec?.frame_count ?? (activeMode === "60fps" ? 2967 : 1484);
+    return SOURCE_DURATION_SECONDS;
   }, []);
 
   const updateTitleOpacity = useCallback((sourceTime: number) => {
@@ -251,11 +218,9 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       const duration = getActiveDuration();
       const sourceTime = progressToSourceTime(progressRef.current, duration);
       const sourceFrame = sourceTimeToSourceFrame(sourceTime, duration, SOURCE_FPS, SOURCE_FRAME_COUNT);
-      const activeRenderer = rendererRef.current;
       const wireSnap = wireMonitorRef.current?.snapshot();
 
       stageEl.setAttribute("data-cinematic-mode", activeMode);
-      stageEl.setAttribute("data-cinematic-renderer", activeRenderer);
       stageEl.setAttribute(
         "data-cinematic-lenis",
         scrollCoordinatorRef.current?.lenisActive && activeMode !== "editorial" ? "active" : "native"
@@ -268,54 +233,57 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         drawnFrameRef.current === null ? "" : String(drawnFrameRef.current)
       );
       stageEl.setAttribute("data-cinematic-wire-bytes", String(wireSnap?.wireBytes ?? 0));
+      stageEl.setAttribute(
+        "data-cinematic-processed-bytes",
+        String(wireSnap?.compressedProcessedBytes ?? 0)
+      );
 
       const canvas = canvasRef.current;
-      const video = videoRef.current;
-      const resW = activeRenderer === "video" ? (video?.videoWidth ?? 1920) : (canvas?.width ?? 0);
-      const resH = activeRenderer === "video" ? (video?.videoHeight ?? 1080) : (canvas?.height ?? 0);
-      stageEl.setAttribute("data-cinematic-canvas-size", `${resW}x${resH}`);
+      stageEl.setAttribute(
+        "data-cinematic-canvas-size",
+        `${canvas?.width ?? 0}x${canvas?.height ?? 0}`
+      );
     },
     [getActiveDuration]
   );
 
+  const computeAchievedPresentFps = useCallback((): number => {
+    const now = performance.now();
+    const recent = presentationTimestampsRef.current.filter((t) => now - t <= 1000);
+    presentationTimestampsRef.current = recent;
+    return recent.length;
+  }, []);
+
   const publishDiagnostics = useCallback(() => {
     const activeMode = modeRef.current;
-    const activeRenderer = rendererRef.current;
+    const manifest = activeMode === "editorial" ? null : manifestsRef.current[activeMode];
     const duration = getActiveDuration();
     const sourceTime = progressToSourceTime(progressRef.current, duration);
     const sourceFrame = sourceTimeToSourceFrame(sourceTime, duration, SOURCE_FPS, SOURCE_FRAME_COUNT);
-    const targetFrameIndex =
-      activeMode === "editorial"
-        ? sourceFrame
-        : sourceTimeToFrameIndex(sourceTime, getActiveFps(), getActiveFrameCount(), duration);
+    const targetFrameIndex = manifest
+      ? sourceTimeToFrameIndex(sourceTime, manifest.fps, manifest.frame_count, duration)
+      : sourceFrame;
 
     const scheduler = schedulerRef.current;
-    const seeker = videoSeekerRef.current;
     const canvas = canvasRef.current;
-    const video = videoRef.current;
     const wireSnap = wireMonitorRef.current?.snapshot() ?? {
       wireBytes: 0,
-      decodedBytes: 0,
+      compressedProcessedBytes: 0,
       resourceRequests: 0,
-      cacheHits: 0,
+      httpCacheHits: 0,
     };
 
-    const budgetLimitBytes =
-      activeMode === "editorial" ? null : WIRE_BUDGET_BYTES[activeRenderer][activeMode];
-
-    const available30 =
-      activeRenderer === "frames"
-        ? frameManifestsRef.current["30fps"] !== null
-        : videoManifestRef.current !== null;
-    const available60 =
-      activeRenderer === "frames"
-        ? frameManifestsRef.current["60fps"] !== null
-        : videoManifestRef.current !== null;
+    const budgetBytes =
+      activeMode === "editorial" ? null : getSessionWireBudgetBytes(activeMode);
 
     setDiagnostics({
-      renderer: activeRenderer,
       mode: activeMode,
-      sourceAvailable: { "30fps": available30, "60fps": available60 },
+      sourceTargetFps: manifest?.fps ?? 0,
+      achievedPresentFps: activeMode === "editorial" ? 0 : computeAchievedPresentFps(),
+      sourceAvailable: {
+        "30fps": manifestsRef.current["30fps"] !== null,
+        "60fps": manifestsRef.current["60fps"] !== null,
+      },
       lenisActive: Boolean(scrollCoordinatorRef.current?.lenisActive && activeMode !== "editorial"),
       progress: progressRef.current,
       sourceTime,
@@ -326,318 +294,161 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       currentChapter: getChapterAtSourceTime(sourceTime),
       cacheSize: scheduler?.cache.size ?? 0,
       cacheCapacity: scheduler?.cache.maxCapacity ?? 0,
-      estimatedDecodedMiB:
-        activeRenderer === "frames"
-          ? (scheduler?.cache.estimateDecodedMiB(1920, 1080) ?? 0)
-          : 0,
-      cacheHits: scheduler?.cache.hits ?? 0,
-      cacheMisses: scheduler?.cache.misses ?? 0,
+      estimatedDecodedMiB: scheduler?.cache.estimateDecodedMiB(1920, 1080) ?? 0,
+      memoryCacheHits: scheduler?.cache.hits ?? 0,
+      memoryCacheMisses: scheduler?.cache.misses ?? 0,
+      httpCacheHits: wireSnap.httpCacheHits,
+      uniqueFramesRequested: scheduler?.uniqueFramesRequestedCount ?? 0,
+      framesPresented: framesPresentedRef.current,
       inFlightCount: scheduler?.inFlightCount ?? 0,
       abortedCount: scheduler?.abortedCount ?? 0,
       evictedCount: scheduler?.cache.evictedCount ?? 0,
       failedRequests: scheduler?.failedRequests ?? 0,
-      consecutiveStalls:
-        activeRenderer === "frames"
-          ? (scheduler?.consecutiveStalls ?? 0)
-          : (seeker?.consecutiveStalls ?? 0),
-      totalTransferredBytes: wireSnap.wireBytes,
+      consecutiveStalls: scheduler?.consecutiveStalls ?? 0,
       wireTransferredBytes: wireSnap.wireBytes,
-      decodedPayloadBytes: wireSnap.decodedBytes,
-      cachedHitCount: activeRenderer === "frames" ? (scheduler?.cachedHitCount ?? 0) : wireSnap.cacheHits,
-      budgetLimitBytes,
-      budgetExceeded: budgetExceededRef.current,
+      projectedWireBytes: scheduler?.projectedWireBytes ?? wireSnap.wireBytes,
+      compressedProcessedBytes: wireSnap.compressedProcessedBytes,
+      wireBudgetBytes: budgetBytes,
+      budgetExceeded: budgetExceededRef.current || Boolean(scheduler?.isBudgetExceeded),
       lastDecodeMs: scheduler?.lastDecodeMs ?? null,
       p95DecodeMs: scheduler?.p95DecodeMs ?? null,
       lastDrawMs: lastDrawMsRef.current,
       p95DrawMs: percentile(drawSamplesRef.current, 0.95),
-      lastSeekMs: seeker?.lastSeekMs ?? null,
-      p95SeekMs: seeker?.p95SeekMs ?? null,
-      canvasResolution:
-        activeRenderer === "video"
-          ? { width: video?.videoWidth ?? 0, height: video?.videoHeight ?? 0 }
-          : { width: canvas?.width ?? 0, height: canvas?.height ?? 0 },
+      canvasResolution: {
+        width: canvas?.width ?? 0,
+        height: canvas?.height ?? 0,
+      },
       benchmark: benchmarkRef.current,
       fallbackReason: fallbackReasonRef.current,
     });
-  }, [getActiveDuration, getActiveFps, getActiveFrameCount]);
+  }, [computeAchievedPresentFps, getActiveDuration]);
 
-  const resizeCanvas = useCallback((enabled: boolean, width = 1920, height = 1080) => {
+  const resizeCanvasForTier = useCallback((nextMode: CinematicTier | null) => {
     const canvas = canvasRef.current;
     const stage = stageElRef.current;
     if (!canvas || !stage) return;
 
-    if (!enabled) {
+    if (!nextMode) {
       canvas.width = 0;
       canvas.height = 0;
       return;
     }
+
+    const manifest = manifestsRef.current[nextMode];
+    if (!manifest) return;
 
     const rect = stage.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     const boundedDpr = Math.min(window.devicePixelRatio || 1, 2);
     const rawW = rect.width * boundedDpr;
     const rawH = rect.height * boundedDpr;
-    const capScale = Math.min(1, width / rawW, height / rawH);
+    const capScale = Math.min(1, manifest.width / rawW, manifest.height / rawH);
     const targetW = Math.max(1, Math.round(rawW * capScale));
     const targetH = Math.max(1, Math.round(rawH * capScale));
 
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
       canvas.height = targetH;
-      dirtyCanvasRef.current = true;
+      dirtyRef.current = true;
     }
   }, []);
-
-  const detachActiveMedia = useCallback(() => {
-    videoSeekerRef.current?.dispose();
-    videoSeekerRef.current = null;
-    schedulerRef.current?.dispose();
-    schedulerRef.current = null;
-
-    const video = videoRef.current;
-    if (video && video.getAttribute("src")) {
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-    }
-    setHasPaintedVideo(false);
-    setHasDrawnCanvas(false);
-    drawnFrameRef.current = null;
-  }, []);
-
-  const activateVideoTier = useCallback(
-    (nextMode: CinematicTier, nextRenderer: "video" | "video-canvas", reason: string | null) => {
-      const manifest = videoManifestRef.current;
-      const video = videoRef.current;
-      if (!manifest || !video) return;
-
-      detachActiveMedia();
-      modeRef.current = nextMode;
-      rendererRef.current = nextRenderer;
-      fallbackReasonRef.current = reason;
-      setMode(nextMode);
-      setRenderer(nextRenderer);
-
-      resizeCanvas(nextRenderer === "video-canvas", 1920, 1080);
-
-      const tierSpec = nextMode === "60fps" ? manifest.tiers.premium : manifest.tiers.standard;
-      if (simulateFailureRef.current) {
-        modeRef.current = "editorial";
-        setMode("editorial");
-        fallbackReasonRef.current = "Simulated media failure active";
-        syncStageAttributes("editorial");
-        publishDiagnostics();
-        return;
-      }
-
-      const seeker = new VideoSeekController(
-        video,
-        tierSpec.source_duration,
-        tierSpec.fps,
-        {
-          onFramePresented: (presentedTimeSec) => {
-            drawnFrameRef.current = sourceTimeToFrameIndex(
-              presentedTimeSec,
-              tierSpec.fps,
-              tierSpec.frame_count,
-              tierSpec.source_duration
-            );
-            setHasPaintedVideo(true);
-
-            if (rendererRef.current === "video-canvas") {
-              const canvas = canvasRef.current;
-              const ctx = canvas?.getContext("2d", { alpha: false });
-              if (canvas && ctx && canvas.width > 0 && canvas.height > 0 && video.readyState >= 2) {
-                const tDraw0 = performance.now();
-                drawCoverFit(
-                  ctx,
-                  video,
-                  video.videoWidth || 1920,
-                  video.videoHeight || 1080,
-                  canvas.width,
-                  canvas.height
-                );
-                const drawMs = performance.now() - tDraw0;
-                lastDrawMsRef.current = drawMs;
-                drawSamplesRef.current.push(drawMs);
-                if (drawSamplesRef.current.length > 40) drawSamplesRef.current.shift();
-                setHasDrawnCanvas(true);
-              }
-            }
-
-            // Bounded data-budget guard across active 4G session
-            const wire = wireMonitorRef.current?.snapshot().wireBytes ?? 0;
-            const cap = WIRE_BUDGET_BYTES[rendererRef.current][nextMode];
-            if (wire > cap && !budgetExceededRef.current) {
-              budgetExceededRef.current = true;
-              detachActiveMedia();
-              modeRef.current = "editorial";
-              setMode("editorial");
-              fallbackReasonRef.current = `Bounded cinematic wire budget exceeded (${(wire / 1e6).toFixed(1)} MB > ${(cap / 1e6).toFixed(0)} MB)`;
-            }
-
-            syncStageAttributes(modeRef.current);
-            publishDiagnostics();
-          },
-          onStallThresholdReached: (stallReason) => {
-            const now = performance.now();
-            if (now - lastDowngradeAtRef.current < 4000) return;
-            lastDowngradeAtRef.current = now;
-            if (modeRef.current === "60fps") {
-              activateVideoTier(
-                "30fps",
-                nextRenderer,
-                `Downgraded 60fps -> 30fps: ${stallReason}`
-              );
-            } else {
-              detachActiveMedia();
-              modeRef.current = "editorial";
-              setMode("editorial");
-              fallbackReasonRef.current = `Editorial fallback activated: ${stallReason}`;
-              syncStageAttributes("editorial");
-              publishDiagnostics();
-            }
-          },
-        }
-      );
-
-      videoSeekerRef.current = seeker;
-      video.src = tierSpec.path;
-      video.load();
-
-      const targetTime = progressToSourceTime(progressRef.current, tierSpec.source_duration);
-      updateTitleOpacity(targetTime);
-      seeker.requestTime(targetTime);
-      syncStageAttributes(nextMode);
-      scrollCoordinatorRef.current?.refresh();
-      publishDiagnostics();
-    },
-    [detachActiveMedia, publishDiagnostics, resizeCanvas, syncStageAttributes, updateTitleOpacity]
-  );
-
-  const activateFramesTier = useCallback(
-    async (nextMode: CinematicTier, reason: string | null) => {
-      detachActiveMedia();
-      rendererRef.current = "frames";
-      setRenderer("frames");
-
-      if (!frameManifestsRef.current["30fps"]) {
-        try {
-          const [m30, m60] = await Promise.all([
-            fetchValidatedManifest(TIER_DESCRIPTORS["30fps"]),
-            fetchValidatedManifest(TIER_DESCRIPTORS["60fps"]).catch(() => null),
-          ]);
-          frameManifestsRef.current = { "30fps": m30, "60fps": m60 };
-        } catch (err) {
-          modeRef.current = "editorial";
-          setMode("editorial");
-          fallbackReasonRef.current =
-            err instanceof Error ? err.message : "Frame manifest load failed";
-          syncStageAttributes("editorial");
-          publishDiagnostics();
-          return;
-        }
-      }
-
-      const manifest = frameManifestsRef.current[nextMode];
-      if (!manifest) return;
-      const descriptor = TIER_DESCRIPTORS[nextMode];
-
-      modeRef.current = nextMode;
-      fallbackReasonRef.current = reason;
-      setMode(nextMode);
-      resizeCanvas(true, manifest.width, manifest.height);
-
-      const scheduler = new FrameScheduler(
-        descriptor.basePath,
-        manifest,
-        getCacheCapacityForTier(nextMode),
-        FETCH_CONCURRENCY,
-        {
-          onFrameReady: () => {
-            dirtyCanvasRef.current = true;
-          },
-          onStallThresholdReached: (stallReason) => {
-            const now = performance.now();
-            if (now - lastDowngradeAtRef.current < 4000) return;
-            lastDowngradeAtRef.current = now;
-            if (modeRef.current === "60fps" && frameManifestsRef.current["30fps"]) {
-              void activateFramesTier("30fps", `Downgraded 60fps -> 30fps: ${stallReason}`);
-            } else {
-              detachActiveMedia();
-              modeRef.current = "editorial";
-              setMode("editorial");
-              fallbackReasonRef.current = `Editorial fallback activated: ${stallReason}`;
-              syncStageAttributes("editorial");
-              publishDiagnostics();
-            }
-          },
-        }
-      );
-
-      scheduler.setSimulateFailure(simulateFailureRef.current);
-      schedulerRef.current = scheduler;
-
-      const sourceTime = progressToSourceTime(progressRef.current, manifest.source_duration);
-      updateTitleOpacity(sourceTime);
-      scheduler.requestAround(
-        sourceTimeToFrameIndex(sourceTime, manifest.fps, manifest.frame_count, manifest.source_duration),
-        directionRef.current
-      );
-      dirtyCanvasRef.current = true;
-      syncStageAttributes(nextMode);
-      scrollCoordinatorRef.current?.refresh();
-      publishDiagnostics();
-    },
-    [detachActiveMedia, publishDiagnostics, resizeCanvas, syncStageAttributes, updateTitleOpacity]
-  );
 
   const switchMode = useCallback(
     (nextMode: PresentationMode, reason: string | null = null) => {
-      budgetExceededRef.current = false;
+      if (nextMode !== "editorial" && !manifestsRef.current[nextMode]) {
+        return;
+      }
+
+      if (nextMode !== "editorial") {
+        budgetExceededRef.current = false;
+      }
+
+      modeRef.current = nextMode;
+      fallbackReasonRef.current = reason;
+      setMode(nextMode);
+
+      const sourceTime = progressToSourceTime(progressRef.current, getActiveDuration());
+      updateTitleOpacity(sourceTime);
+
       if (nextMode === "editorial") {
-        detachActiveMedia();
-        modeRef.current = "editorial";
-        fallbackReasonRef.current = reason;
-        setMode("editorial");
-        resizeCanvas(false);
-        updateTitleOpacity(0);
+        schedulerRef.current?.dispose();
+        schedulerRef.current = null;
+        drawnFrameRef.current = null;
+        setHasDrawnFrame(false);
+        resizeCanvasForTier(null);
         syncStageAttributes("editorial");
         scrollCoordinatorRef.current?.refresh();
         publishDiagnostics();
         return;
       }
 
-      const activeRenderer = rendererRef.current;
-      if (activeRenderer === "frames") {
-        void activateFramesTier(nextMode, reason);
+      const manifest = manifestsRef.current[nextMode];
+      if (!manifest) return;
+      const descriptor = TIER_DESCRIPTORS[nextMode];
+      const budgetBytes = getSessionWireBudgetBytes(nextMode);
+      const wireMonitor =
+        wireMonitorRef.current ?? new WireTransferMonitor(["/media/cinematic/"]);
+      wireMonitorRef.current = wireMonitor;
+
+      resizeCanvasForTier(nextMode);
+      drawnFrameRef.current = null;
+
+      if (!schedulerRef.current) {
+        schedulerRef.current = new FrameScheduler(
+          descriptor.basePath,
+          manifest,
+          getCacheCapacityForTier(nextMode),
+          FETCH_CONCURRENCY,
+          wireMonitor,
+          budgetBytes,
+          {
+            onFrameReady: () => {
+              dirtyRef.current = true;
+            },
+            onBudgetExceeded: (budgetReason) => {
+              budgetExceededRef.current = true;
+              switchMode("editorial", `Network budget limit: ${budgetReason}`);
+            },
+            onStallThresholdReached: (stallReason) => {
+              const now = performance.now();
+              if (now - lastDowngradeAtRef.current < 4000) return;
+              lastDowngradeAtRef.current = now;
+              if (modeRef.current === "60fps" && manifestsRef.current["30fps"]) {
+                switchMode("30fps", `Downgraded 60fps -> 30fps: ${stallReason}`);
+              } else {
+                switchMode("editorial", `Editorial fallback activated: ${stallReason}`);
+              }
+            },
+            onStateChanged: () => {
+              syncStageAttributes(modeRef.current);
+              publishDiagnostics();
+            },
+          }
+        );
       } else {
-        activateVideoTier(nextMode, activeRenderer, reason);
+        schedulerRef.current.resetTier(descriptor.basePath, manifest, budgetBytes);
       }
+
+      schedulerRef.current.setSimulateFailure(simulateFailureRef.current);
+      const targetIndex = sourceTimeToFrameIndex(
+        sourceTime,
+        manifest.fps,
+        manifest.frame_count,
+        manifest.source_duration
+      );
+      schedulerRef.current.requestAround(targetIndex, directionRef.current);
+      dirtyRef.current = true;
+      syncStageAttributes(nextMode);
+      scrollCoordinatorRef.current?.refresh();
+      publishDiagnostics();
     },
     [
-      activateFramesTier,
-      activateVideoTier,
-      detachActiveMedia,
+      getActiveDuration,
       publishDiagnostics,
-      resizeCanvas,
+      resizeCanvasForTier,
       syncStageAttributes,
       updateTitleOpacity,
     ]
-  );
-
-  const switchRenderer = useCallback(
-    (nextRenderer: RendererKind) => {
-      rendererRef.current = nextRenderer;
-      setRenderer(nextRenderer);
-      const currentMode = modeRef.current === "editorial" ? "60fps" : modeRef.current;
-      if (nextRenderer === "frames") {
-        void activateFramesTier(currentMode, `Switched renderer -> frames (${currentMode})`);
-      } else {
-        activateVideoTier(currentMode, nextRenderer, `Switched renderer -> ${nextRenderer} (${currentMode})`);
-      }
-    },
-    [activateFramesTier, activateVideoTier]
   );
 
   const handleSkipCinematic = useCallback(() => {
@@ -656,7 +467,8 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     stageElRef.current = stageEl;
     titleElRef.current = stageEl.querySelector("[data-opening-typography]");
 
-    const wireMonitor = new WireTransferMonitor(["/media/cinematic/", "/media/cinematic-video/"]);
+    // Track all /media/cinematic/ requests from startup (including adaptive sample probe).
+    const wireMonitor = new WireTransferMonitor(["/media/cinematic/"]);
     wireMonitorRef.current = wireMonitor;
 
     const coordinator = createSmoothScrollCoordinator(shouldEnableDesktopLenis());
@@ -665,27 +477,37 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     const initController = new AbortController();
     let disposed = false;
 
-    const renderCanvasLoop = () => {
+    const renderTick = () => {
       if (disposed) return;
-      if (
-        rendererRef.current === "frames" &&
-        modeRef.current !== "editorial" &&
-        dirtyCanvasRef.current
-      ) {
-        dirtyCanvasRef.current = false;
-        const manifest = frameManifestsRef.current[modeRef.current];
+
+      const activeMode = modeRef.current;
+      if (activeMode !== "editorial" && dirtyRef.current) {
+        dirtyRef.current = false;
+        const manifest = manifestsRef.current[activeMode];
         const scheduler = schedulerRef.current;
         const canvas = canvasRef.current;
-        if (manifest && scheduler && canvas && canvas.width > 0 && canvas.height > 0) {
-          const sourceTime = progressToSourceTime(progressRef.current, manifest.source_duration);
+
+        if (
+          manifest &&
+          scheduler &&
+          canvas &&
+          canvas.width > 0 &&
+          canvas.height > 0
+        ) {
+          const sourceTime = progressToSourceTime(
+            progressRef.current,
+            manifest.source_duration
+          );
           const targetIndex = sourceTimeToFrameIndex(
             sourceTime,
             manifest.fps,
             manifest.frame_count,
             manifest.source_duration
           );
+
           let bitmap = scheduler.cache.get(targetIndex);
           let drawnIndex = targetIndex;
+
           if (!bitmap) {
             scheduler.requestAround(targetIndex, directionRef.current);
             const nearest = scheduler.cache.findNearest(targetIndex);
@@ -694,32 +516,39 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
               drawnIndex = nearest.index;
             }
           }
+
           if (bitmap) {
             const ctx = canvas.getContext("2d", { alpha: false });
             if (ctx) {
-              const t0 = performance.now();
-              drawCoverFit(ctx, bitmap, bitmap.width, bitmap.height, canvas.width, canvas.height);
-              const drawMs = performance.now() - t0;
+              const drawStart = performance.now();
+              drawCoverFit(ctx, bitmap, canvas.width, canvas.height);
+              const drawMs = performance.now() - drawStart;
               lastDrawMsRef.current = drawMs;
               drawSamplesRef.current.push(drawMs);
-              if (drawSamplesRef.current.length > 40) drawSamplesRef.current.shift();
+              if (drawSamplesRef.current.length > 40) {
+                drawSamplesRef.current.shift();
+              }
+
+              if (drawnFrameRef.current !== drawnIndex) {
+                framesPresentedRef.current += 1;
+                presentationTimestampsRef.current.push(performance.now());
+              }
               drawnFrameRef.current = drawnIndex;
-              setHasDrawnCanvas(true);
+              setHasDrawnFrame(true);
             }
           }
-          syncStageAttributes(modeRef.current);
+
+          syncStageAttributes(activeMode);
           publishDiagnostics();
         }
       }
-      rafIdRef.current = window.requestAnimationFrame(renderCanvasLoop);
+
+      rafIdRef.current = window.requestAnimationFrame(renderTick);
     };
 
     const initialize = async () => {
       try {
         const forcedMode = getForcedModeParam();
-        const initialRenderer = getForcedRendererParam();
-        rendererRef.current = initialRenderer;
-        setRenderer(initialRenderer);
 
         if (forcedMode === "editorial") {
           fallbackReasonRef.current = "Forced editorial via URL mode parameter";
@@ -728,74 +557,103 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
           return;
         }
 
-        if (initialRenderer === "frames") {
-          const [m30, m60] = await Promise.all([
-            fetchValidatedManifest(TIER_DESCRIPTORS["30fps"], initController.signal),
-            fetchValidatedManifest(TIER_DESCRIPTORS["60fps"], initController.signal).catch(() => null),
-          ]);
-          if (disposed || initController.signal.aborted) return;
-          frameManifestsRef.current = { "30fps": m30, "60fps": m60 };
+        const [manifest30, manifest60] = await Promise.all([
+          fetchValidatedManifest(TIER_DESCRIPTORS["30fps"], initController.signal),
+          fetchValidatedManifest(TIER_DESCRIPTORS["60fps"], initController.signal).catch(() => null),
+        ]);
 
-          let tier: CinematicTier | null = null;
-          if (forcedMode === "60fps" || forcedMode === "30fps") {
-            tier = frameManifestsRef.current[forcedMode] ? forcedMode : "30fps";
-            fallbackReasonRef.current = `Forced ${tier} frames rollback via URL`;
-          } else {
-            const outcome = await runAdaptiveBenchmark(
-              {
-                "30fps": { basePath: TIER_DESCRIPTORS["30fps"].basePath, manifest: m30 },
-                "60fps": m60 ? { basePath: TIER_DESCRIPTORS["60fps"].basePath, manifest: m60 } : null,
-              },
-              initController.signal
-            );
-            if (disposed || initController.signal.aborted) {
-              for (const item of outcome.seededFrames.values()) item.bitmap.close();
-              return;
-            }
-            benchmarkRef.current = outcome.metrics;
-            tier = outcome.selectedTier;
-            for (const item of outcome.seededFrames.values()) item.bitmap.close();
-            if (!tier) fallbackReasonRef.current = outcome.metrics.reason;
-          }
+        if (disposed || initController.signal.aborted) return;
+        manifestsRef.current = { "30fps": manifest30, "60fps": manifest60 };
 
-          if (!tier) {
-            syncStageAttributes("editorial");
-            publishDiagnostics();
-            return;
-          }
-          await activateFramesTier(tier, fallbackReasonRef.current);
+        let selectedTier: CinematicTier | null = null;
+        let seededFrames = new Map<number, { bitmap: ImageBitmap; byteSize: number }>();
+
+        if (forcedMode === "60fps" || forcedMode === "30fps") {
+          selectedTier = manifestsRef.current[forcedMode] ? forcedMode : "30fps";
+          fallbackReasonRef.current = `Forced ${selectedTier} via URL mode parameter`;
         } else {
-          const vManifest = await fetchValidatedVideoManifest(initController.signal);
-          if (disposed || initController.signal.aborted) return;
-          videoManifestRef.current = vManifest;
+          const outcome = await runAdaptiveBenchmark(
+            {
+              "30fps": {
+                basePath: TIER_DESCRIPTORS["30fps"].basePath,
+                manifest: manifest30,
+              },
+              "60fps": manifest60
+                ? {
+                    basePath: TIER_DESCRIPTORS["60fps"].basePath,
+                    manifest: manifest60,
+                  }
+                : null,
+            },
+            initController.signal
+          );
 
-          let tier: CinematicTier | null = null;
-          if (forcedMode === "60fps" || forcedMode === "30fps") {
-            const spec = forcedMode === "60fps" ? vManifest.tiers.premium : vManifest.tiers.standard;
-            const rangeCheck = await verifyVideoRangeSupport(spec.path, initController.signal);
-            if (disposed || initController.signal.aborted) return;
-            if (rangeCheck.supported) {
-              tier = forcedMode;
-              fallbackReasonRef.current = `Forced ${tier} via URL mode parameter (HTTP 206 verified)`;
-            } else {
-              tier = null;
-              fallbackReasonRef.current = rangeCheck.reason;
+          if (disposed || initController.signal.aborted) {
+            for (const entry of outcome.seededFrames.values()) {
+              entry.bitmap.close();
             }
-          } else {
-            const outcome = await runVideoAdaptiveProbe(vManifest, initController.signal);
-            if (disposed || initController.signal.aborted) return;
-            benchmarkRef.current = outcome.metrics;
-            tier = outcome.selectedTier;
-            if (!tier) fallbackReasonRef.current = outcome.metrics.reason;
-          }
-
-          if (!tier) {
-            syncStageAttributes("editorial");
-            publishDiagnostics();
             return;
           }
-          activateVideoTier(tier, initialRenderer, fallbackReasonRef.current);
+
+          benchmarkRef.current = outcome.metrics;
+          selectedTier = outcome.selectedTier;
+          seededFrames = outcome.seededFrames;
+          if (!selectedTier) {
+            fallbackReasonRef.current = outcome.metrics.reason;
+          }
         }
+
+        if (!selectedTier) {
+          syncStageAttributes("editorial");
+          publishDiagnostics();
+          return;
+        }
+
+        const selectedManifest = manifestsRef.current[selectedTier]!;
+        const descriptor = TIER_DESCRIPTORS[selectedTier];
+        const budgetBytes = getSessionWireBudgetBytes(selectedTier);
+
+        modeRef.current = selectedTier;
+        setMode(selectedTier);
+        resizeCanvasForTier(selectedTier);
+        syncStageAttributes(selectedTier);
+
+        const scheduler = new FrameScheduler(
+          descriptor.basePath,
+          selectedManifest,
+          getCacheCapacityForTier(selectedTier),
+          FETCH_CONCURRENCY,
+          wireMonitor,
+          budgetBytes,
+          {
+            onFrameReady: () => {
+              dirtyRef.current = true;
+            },
+            onBudgetExceeded: (budgetReason) => {
+              budgetExceededRef.current = true;
+              switchMode("editorial", `Network budget limit: ${budgetReason}`);
+            },
+            onStallThresholdReached: (stallReason) => {
+              const now = performance.now();
+              if (now - lastDowngradeAtRef.current < 4000) return;
+              lastDowngradeAtRef.current = now;
+              if (modeRef.current === "60fps" && manifestsRef.current["30fps"]) {
+                switchMode("30fps", `Downgraded 60fps -> 30fps: ${stallReason}`);
+              } else {
+                switchMode("editorial", `Editorial fallback activated: ${stallReason}`);
+              }
+            },
+            onStateChanged: () => {
+              syncStageAttributes(modeRef.current);
+              publishDiagnostics();
+            },
+          }
+        );
+
+        for (const [idx, item] of seededFrames.entries()) {
+          scheduler.seedFrame(idx, item.bitmap, item.byteSize);
+        }
+        schedulerRef.current = scheduler;
 
         scrollTriggerRef.current = ScrollTrigger.create({
           trigger: stageEl,
@@ -811,33 +669,41 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
             progressRef.current = nextProgress;
 
             const activeMode = modeRef.current;
-            const duration = getActiveDuration();
+            const activeManifest =
+              activeMode === "editorial" ? null : manifestsRef.current[activeMode];
+            const duration = activeManifest?.source_duration ?? SOURCE_DURATION_SECONDS;
             const sourceTime = progressToSourceTime(nextProgress, duration);
             updateTitleOpacity(sourceTime);
             syncStageAttributes(activeMode);
 
-            if (activeMode === "editorial") return;
-
-            if (rendererRef.current === "frames") {
-              const manifest = frameManifestsRef.current[activeMode];
-              if (manifest && schedulerRef.current) {
-                const targetIndex = sourceTimeToFrameIndex(
-                  sourceTime,
-                  manifest.fps,
-                  manifest.frame_count,
-                  duration
-                );
-                schedulerRef.current.requestAround(targetIndex, directionRef.current);
-                dirtyCanvasRef.current = true;
-              }
-            } else {
-              videoSeekerRef.current?.requestTime(sourceTime);
+            if (activeMode !== "editorial" && activeManifest && schedulerRef.current) {
+              const targetIndex = sourceTimeToFrameIndex(
+                sourceTime,
+                activeManifest.fps,
+                activeManifest.frame_count,
+                duration
+              );
+              schedulerRef.current.requestAround(targetIndex, directionRef.current);
+              dirtyRef.current = true;
             }
           },
         });
 
+        const initialSourceTime = progressToSourceTime(
+          progressRef.current,
+          selectedManifest.source_duration
+        );
+        const initialTarget = sourceTimeToFrameIndex(
+          initialSourceTime,
+          selectedManifest.fps,
+          selectedManifest.frame_count,
+          selectedManifest.source_duration
+        );
+        scheduler.requestAround(initialTarget, 1);
+        dirtyRef.current = true;
         coordinator.refresh();
-        rafIdRef.current = window.requestAnimationFrame(renderCanvasLoop);
+        publishDiagnostics();
+        rafIdRef.current = window.requestAnimationFrame(renderTick);
       } catch (error) {
         if (disposed || initController.signal.aborted) return;
         fallbackReasonRef.current =
@@ -849,18 +715,33 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       }
     };
 
+    const diagInterval = window.setInterval(() => {
+      if (!disposed && modeRef.current !== "editorial") {
+        syncStageAttributes(modeRef.current);
+        publishDiagnostics();
+      }
+    }, 120);
+
     const resizeObserver = new ResizeObserver(() => {
-      if (modeRef.current !== "editorial" && rendererRef.current !== "video") {
-        resizeCanvas(true, 1920, 1080);
+      if (modeRef.current !== "editorial") {
+        resizeCanvasForTier(modeRef.current);
       }
       coordinator.refresh();
     });
     resizeObserver.observe(stageEl);
 
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        dirtyRef.current = false;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     void initialize();
 
     return () => {
       disposed = true;
+      window.clearInterval(diagInterval);
       initController.abort();
       if (rafIdRef.current !== null) {
         window.cancelAnimationFrame(rafIdRef.current);
@@ -870,107 +751,44 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       scrollTriggerRef.current = null;
       coordinator.destroy();
       scrollCoordinatorRef.current = null;
-      detachActiveMedia();
+      schedulerRef.current?.dispose();
+      schedulerRef.current = null;
       resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       if (titleElRef.current) {
         titleElRef.current.style.opacity = "1";
         titleElRef.current.style.pointerEvents = "auto";
       }
     };
   }, [
-    activateFramesTier,
-    activateVideoTier,
-    detachActiveMedia,
-    getActiveDuration,
     publishDiagnostics,
-    resizeCanvas,
+    resizeCanvasForTier,
     stageId,
+    switchMode,
     syncStageAttributes,
     updateTitleOpacity,
   ]);
-
-  const handleVideoReady = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.readyState >= 2) {
-      setHasPaintedVideo(true);
-      if (drawnFrameRef.current === null) {
-        drawnFrameRef.current = sourceTimeToFrameIndex(
-          video.currentTime,
-          getActiveFps(),
-          getActiveFrameCount(),
-          getActiveDuration()
-        );
-      }
-      if (rendererRef.current === "video-canvas") {
-        const canvas = canvasRef.current;
-        const ctx = canvas?.getContext("2d", { alpha: false });
-        if (canvas && ctx && canvas.width > 0 && canvas.height > 0) {
-          drawCoverFit(
-            ctx,
-            video,
-            video.videoWidth || 1920,
-            video.videoHeight || 1080,
-            canvas.width,
-            canvas.height
-          );
-          setHasDrawnCanvas(true);
-        }
-      }
-      syncStageAttributes(modeRef.current);
-      publishDiagnostics();
-    }
-    videoSeekerRef.current?.flushPendingIfReady();
-  }, [getActiveDuration, getActiveFps, getActiveFrameCount, publishDiagnostics, syncStageAttributes]);
 
   const handleToggleSimulateFailure = useCallback(() => {
     setSimulateFailure((prev) => {
       const next = !prev;
       simulateFailureRef.current = next;
       schedulerRef.current?.setSimulateFailure(next);
-      if (next && modeRef.current !== "editorial" && rendererRef.current !== "frames") {
-        detachActiveMedia();
-        modeRef.current = "editorial";
-        setMode("editorial");
-        fallbackReasonRef.current = "Simulated media failure active";
-        syncStageAttributes("editorial");
-        publishDiagnostics();
-      }
       return next;
     });
-  }, [detachActiveMedia, publishDiagnostics, syncStageAttributes]);
+  }, []);
 
   const showDevDiagnostics = process.env.NODE_ENV === "development";
 
   return (
     <>
-      {/* Native GPU-composited HTMLVideoElement (active for "video"; hidden source for "video-canvas") */}
-      <video
-        ref={videoRef}
-        aria-hidden="true"
-        muted
-        playsInline
-        preload="metadata"
-        disablePictureInPicture
-        onLoadedMetadata={handleVideoReady}
-        onLoadedData={handleVideoReady}
-        className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-200 ${
-          mode === "editorial" || renderer === "frames"
-            ? "hidden"
-            : renderer === "video" && hasPaintedVideo
-              ? "opacity-100"
-              : "opacity-0"
-        }`}
-      />
-
-      {/* Canvas layer used only for video-canvas diagnostic comparison or WebP frames rollback */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
-          mode === "editorial" || renderer === "video"
+          mode === "editorial"
             ? "hidden"
-            : hasDrawnCanvas
+            : hasDrawnFrame
               ? "opacity-100"
               : "opacity-0"
         }`}
@@ -997,7 +815,6 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
               nextMode === "editorial" ? "Manual diagnostics switch" : `Manual switch to ${nextMode}`
             )
           }
-          onSelectRenderer={switchRenderer}
           onToggleSimulateFailure={handleToggleSimulateFailure}
         />
       )}
