@@ -1,5 +1,8 @@
 import type { EligibilityReport } from "./types";
 
+// Centralized configurable desktop eligibility threshold (1024 CSS px + fine pointer + hover).
+export const DESKTOP_MIN_WIDTH_PX = 1024;
+
 export interface NetworkInformationLike {
   readonly saveData?: boolean;
   readonly effectiveType?: string;
@@ -36,10 +39,13 @@ export function checkCinematicEligibility(): EligibilityReport {
   if (typeof window === "undefined") {
     return {
       eligible: false,
-      reason: "viewport-mobile",
+      reason: "viewport-below-desktop",
+      minDesktopWidthPx: DESKTOP_MIN_WIDTH_PX,
       viewportWidth: 0,
       viewportHeight: 0,
+      finePointer: false,
       coarsePointer: false,
+      canHover: false,
       reducedMotion: false,
       saveData: false,
       effectiveType: null,
@@ -48,7 +54,9 @@ export function checkCinematicEligibility(): EligibilityReport {
 
   const viewportWidth = window.innerWidth;
   const viewportHeight = window.innerHeight;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const canHover = window.matchMedia("(hover: hover)").matches;
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
@@ -57,93 +65,46 @@ export function checkCinematicEligibility(): EligibilityReport {
   const effectiveType =
     typeof net?.effectiveType === "string" ? net.effectiveType : null;
 
-  if (reducedMotion) {
-    return {
-      eligible: false,
-      reason: "reduced-motion",
-      viewportWidth,
-      viewportHeight,
-      coarsePointer,
-      reducedMotion,
-      saveData,
-      effectiveType,
-    };
-  }
-
-  if (saveData) {
-    return {
-      eligible: false,
-      reason: "save-data",
-      viewportWidth,
-      viewportHeight,
-      coarsePointer,
-      reducedMotion,
-      saveData,
-      effectiveType,
-    };
-  }
-
-  if (effectiveType === "slow-2g" || effectiveType === "2g") {
-    return {
-      eligible: false,
-      reason: "slow-connection",
-      viewportWidth,
-      viewportHeight,
-      coarsePointer,
-      reducedMotion,
-      saveData,
-      effectiveType,
-    };
-  }
-
-  if (viewportWidth < 768) {
-    return {
-      eligible: false,
-      reason: "viewport-mobile",
-      viewportWidth,
-      viewportHeight,
-      coarsePointer,
-      reducedMotion,
-      saveData,
-      effectiveType,
-    };
-  }
-
-  // Landscape phones have width >= 768 (e.g. 844x390) but coarse pointer and short side < 600px.
-  if (coarsePointer && Math.min(viewportWidth, viewportHeight) < 600) {
-    return {
-      eligible: false,
-      reason: "coarse-pointer-phone",
-      viewportWidth,
-      viewportHeight,
-      coarsePointer,
-      reducedMotion,
-      saveData,
-      effectiveType,
-    };
-  }
-
-  if (typeof createImageBitmap !== "function") {
-    return {
-      eligible: false,
-      reason: "no-image-bitmap",
-      viewportWidth,
-      viewportHeight,
-      coarsePointer,
-      reducedMotion,
-      saveData,
-      effectiveType,
-    };
-  }
-
-  return {
-    eligible: true,
-    reason: "ok",
+  const base = {
+    minDesktopWidthPx: DESKTOP_MIN_WIDTH_PX,
     viewportWidth,
     viewportHeight,
+    finePointer,
     coarsePointer,
+    canHover,
     reducedMotion,
     saveData,
     effectiveType,
   };
+
+  if (reducedMotion) {
+    return { eligible: false, reason: "reduced-motion", ...base };
+  }
+
+  if (saveData) {
+    return { eligible: false, reason: "save-data", ...base };
+  }
+
+  if (effectiveType === "slow-2g" || effectiveType === "2g") {
+    return { eligible: false, reason: "slow-connection", ...base };
+  }
+
+  if (viewportWidth < DESKTOP_MIN_WIDTH_PX) {
+    return { eligible: false, reason: "viewport-below-desktop", ...base };
+  }
+
+  // Reject touch-first tablets, phones, and non-mouse primary pointers.
+  if (!finePointer || coarsePointer) {
+    return { eligible: false, reason: "coarse-or-no-fine-pointer", ...base };
+  }
+
+  if (!canHover) {
+    return { eligible: false, reason: "no-hover-capability", ...base };
+  }
+
+  if (typeof createImageBitmap !== "function") {
+    return { eligible: false, reason: "no-image-bitmap", ...base };
+  }
+
+  return { eligible: true, reason: "ok", ...base };
 }

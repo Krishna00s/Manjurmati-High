@@ -5,6 +5,125 @@ interface CacheEntry {
   lastUsedAt: number;
 }
 
+interface CompressedEntry {
+  readonly index: number;
+  readonly blob: Blob;
+  readonly byteSize: number;
+  readonly isAnchor: boolean;
+  lastUsedAt: number;
+}
+
+export class CompressedBlobCache {
+  private readonly entries = new Map<number, CompressedEntry>();
+  private readonly maxBytes: number;
+  private totalBytes = 0;
+  private accessTick = 0;
+
+  public hits = 0;
+  public misses = 0;
+
+  constructor(maxBytes = 24_000_000) {
+    this.maxBytes = maxBytes;
+  }
+
+  get size(): number {
+    return this.entries.size;
+  }
+
+  get bytes(): number {
+    return this.totalBytes;
+  }
+
+  get anchorCount(): number {
+    let count = 0;
+    for (const e of this.entries.values()) {
+      if (e.isAnchor) count += 1;
+    }
+    return count;
+  }
+
+  has(index: number): boolean {
+    return this.entries.has(index);
+  }
+
+  get(index: number): Blob | null {
+    const entry = this.entries.get(index);
+    if (!entry) {
+      this.misses += 1;
+      return null;
+    }
+    this.hits += 1;
+    this.accessTick += 1;
+    entry.lastUsedAt = this.accessTick;
+    return entry.blob;
+  }
+
+  set(index: number, blob: Blob, isAnchor = false): void {
+    const existing = this.entries.get(index);
+    if (existing) {
+      this.accessTick += 1;
+      this.entries.set(index, {
+        index,
+        blob,
+        byteSize: blob.size,
+        isAnchor: existing.isAnchor || isAnchor,
+        lastUsedAt: this.accessTick,
+      });
+      return;
+    }
+
+    while (this.totalBytes + blob.size > this.maxBytes && this.entries.size > 0) {
+      if (!this.evictOldestNonAnchor()) {
+        this.evictOldestAny();
+      }
+    }
+
+    if (blob.size <= this.maxBytes) {
+      this.accessTick += 1;
+      this.totalBytes += blob.size;
+      this.entries.set(index, {
+        index,
+        blob,
+        byteSize: blob.size,
+        isAnchor,
+        lastUsedAt: this.accessTick,
+      });
+    }
+  }
+
+  private evictOldestNonAnchor(): boolean {
+    let oldest: CompressedEntry | null = null;
+    for (const entry of this.entries.values()) {
+      if (entry.isAnchor) continue;
+      if (!oldest || entry.lastUsedAt < oldest.lastUsedAt) {
+        oldest = entry;
+      }
+    }
+    if (!oldest) return false;
+    this.entries.delete(oldest.index);
+    this.totalBytes = Math.max(0, this.totalBytes - oldest.byteSize);
+    return true;
+  }
+
+  private evictOldestAny(): void {
+    let oldest: CompressedEntry | null = null;
+    for (const entry of this.entries.values()) {
+      if (!oldest || entry.lastUsedAt < oldest.lastUsedAt) {
+        oldest = entry;
+      }
+    }
+    if (oldest) {
+      this.entries.delete(oldest.index);
+      this.totalBytes = Math.max(0, this.totalBytes - oldest.byteSize);
+    }
+  }
+
+  clear(): void {
+    this.entries.clear();
+    this.totalBytes = 0;
+  }
+}
+
 export class FrameCache {
   private readonly entries = new Map<number, CacheEntry>();
   private readonly capacity: number;
@@ -86,17 +205,42 @@ export class FrameCache {
     });
   }
 
-  findNearest(targetIndex: number): { index: number; bitmap: ImageBitmap } | null {
-    let best: CacheEntry | null = null;
-    let bestDistance = Infinity;
+  /**
+   * Finds nearest decoded fallback frame while avoiding unintended backward visual jumps
+   * during forward scrolling (and vice versa during reverse scrolling).
+   */
+  findNearest(
+    targetIndex: number,
+    direction: -1 | 0 | 1 = 0,
+    currentDrawnIndex: number | null = null
+  ): { index: number; bitmap: ImageBitmap } | null {
+    let bestMonotonic: CacheEntry | null = null;
+    let bestMonotonicDist = Infinity;
+
+    let bestAny: CacheEntry | null = null;
+    let bestAnyDist = Infinity;
+
     for (const entry of this.entries.values()) {
       const distance = Math.abs(entry.index - targetIndex);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = entry;
+      if (distance < bestAnyDist) {
+        bestAnyDist = distance;
+        bestAny = entry;
+      }
+
+      const respectsDirection =
+        currentDrawnIndex === null ||
+        direction === 0 ||
+        (direction > 0 && targetIndex >= currentDrawnIndex && entry.index >= currentDrawnIndex) ||
+        (direction < 0 && targetIndex <= currentDrawnIndex && entry.index <= currentDrawnIndex);
+
+      if (respectsDirection && distance < bestMonotonicDist) {
+        bestMonotonicDist = distance;
+        bestMonotonic = entry;
       }
     }
-    return best ? { index: best.index, bitmap: best.bitmap } : null;
+
+    const chosen = bestMonotonic ?? bestAny;
+    return chosen ? { index: chosen.index, bitmap: chosen.bitmap } : null;
   }
 
   private evictOne(targetIndex: number, scrollDirection: -1 | 0 | 1): void {
@@ -111,7 +255,6 @@ export class FrameCache {
       const distance = Math.abs(delta);
       const isBehindScroll =
         scrollDirection !== 0 && Math.sign(delta) !== scrollDirection;
-      // Prefer evicting frames behind the scroll direction and farther from target.
       const directionPenalty = isBehindScroll ? 200 : 0;
       const recencyPenalty = (this.accessTick - entry.lastUsedAt) * 0.5;
       const score = distance + directionPenalty + recencyPenalty;

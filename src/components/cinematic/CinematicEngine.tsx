@@ -29,19 +29,21 @@ import type {
   CinematicTier,
   EngineDiagnostics,
   FrameManifest,
+  LoaderTelemetry,
   PresentationMode,
 } from "@/lib/cinematic/types";
 import { WireTransferMonitor } from "@/lib/cinematic/wireTransfer";
+import { CinematicLoader } from "./CinematicLoader";
 import { DiagnosticsPanel } from "./DiagnosticsPanel";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FETCH_CONCURRENCY = 3;
 const SCROLL_TRACK_PX = 4900;
 const TITLE_FADE_START_SEC = 2.4;
 const TITLE_FADE_END_SEC = 4.6;
+const DEFAULT_STARTUP_DEADLINE_MS = 5000;
+const MAX_STARTUP_WIRE_BYTES = 5_000_000; // <= 5 MB total startup preload incl. probe
 
-// Session network caps (actual wire bytes, including in-flight reservations)
 const DEFAULT_WIRE_BUDGET_BYTES: Record<CinematicTier, number> = {
   "60fps": 62_000_000,
   "30fps": 48_000_000,
@@ -58,6 +60,19 @@ function getSessionWireBudgetBytes(tier: CinematicTier): number {
     }
   }
   return DEFAULT_WIRE_BUDGET_BYTES[tier];
+}
+
+function getStartupDeadlineMs(): number {
+  if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
+    const raw = new URLSearchParams(window.location.search).get("startupTimeoutMs");
+    if (raw) {
+      const parsed = Number(raw);
+      if (Number.isFinite(parsed) && parsed >= 50) {
+        return Math.round(parsed);
+      }
+    }
+  }
+  return DEFAULT_STARTUP_DEADLINE_MS;
 }
 
 function getCacheCapacityForTier(tier: CinematicTier): number {
@@ -116,6 +131,19 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
   const [hasDrawnFrame, setHasDrawnFrame] = useState(false);
   const [simulateFailure, setSimulateFailure] = useState(false);
 
+  const initialForcedEditorial = getForcedModeParam() === "editorial";
+  const [loaderVisible, setLoaderVisible] = useState(!initialForcedEditorial);
+  const [loaderTelemetry, setLoaderTelemetry] = useState<LoaderTelemetry>({
+    stage: initialForcedEditorial ? "fallback" : "assessing",
+    message: initialForcedEditorial
+      ? "Editorial presentation selected"
+      : "Assessing connection and display readiness",
+    decodedStartupFrames: 0,
+    targetStartupFrames: 0,
+    startupBytes: 0,
+    startupMs: null,
+  });
+
   const stageElRef = useRef<HTMLElement | null>(null);
   const titleElRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -132,11 +160,15 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
 
   const schedulerRef = useRef<FrameScheduler | null>(null);
   const wireMonitorRef = useRef<WireTransferMonitor | null>(null);
+  const loaderRef = useRef<LoaderTelemetry>(loaderTelemetry);
+  const startupControllerRef = useRef<AbortController | null>(null);
 
   const rafIdRef = useRef<number | null>(null);
   const dirtyRef = useRef(false);
   const progressRef = useRef(0);
   const directionRef = useRef<-1 | 0 | 1>(1);
+  const lastUpdateAtRef = useRef(0);
+  const lastTargetIndexRef = useRef(0);
   const drawnFrameRef = useRef<number | null>(null);
   const framesPresentedRef = useRef(0);
   const presentationTimestampsRef = useRef<number[]>([]);
@@ -148,6 +180,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
   const fallbackReasonRef = useRef<string | null>(null);
 
   const [diagnostics, setDiagnostics] = useState<EngineDiagnostics>(() => ({
+    renderer: "canvas-webp",
     mode: "editorial",
     sourceTargetFps: 0,
     achievedPresentFps: 0,
@@ -158,13 +191,18 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     sourceFrame: 0,
     targetFrameIndex: 0,
     drawnFrameIndex: null,
+    frameLag: null,
     currentShot: getShotAtSourceTime(0),
     currentChapter: getChapterAtSourceTime(0),
     cacheSize: 0,
     cacheCapacity: 0,
+    compressedCacheCount: 0,
+    compressedCacheMB: 0,
+    anchorCount: 0,
     estimatedDecodedMiB: 0,
     memoryCacheHits: 0,
     memoryCacheMisses: 0,
+    compressedCacheHits: 0,
     httpCacheHits: 0,
     uniqueFramesRequested: 0,
     framesPresented: 0,
@@ -177,15 +215,23 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     projectedWireBytes: 0,
     compressedProcessedBytes: 0,
     wireBudgetBytes: null,
+    remainingBudgetBytes: null,
     budgetExceeded: false,
+    throughputMbps: null,
     lastDecodeMs: null,
     p95DecodeMs: null,
     lastDrawMs: null,
     p95DrawMs: null,
     canvasResolution: { width: 0, height: 0 },
+    loader: loaderTelemetry,
     benchmark: null,
     fallbackReason: null,
   }));
+
+  const updateLoaderState = useCallback((next: LoaderTelemetry) => {
+    loaderRef.current = next;
+    setLoaderTelemetry(next);
+  }, []);
 
   const getActiveDuration = useCallback((): number => {
     const activeMode = modeRef.current;
@@ -221,6 +267,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       const wireSnap = wireMonitorRef.current?.snapshot();
 
       stageEl.setAttribute("data-cinematic-mode", activeMode);
+      stageEl.setAttribute("data-cinematic-loader-stage", loaderRef.current.stage);
       stageEl.setAttribute(
         "data-cinematic-lenis",
         scrollCoordinatorRef.current?.lenisActive && activeMode !== "editorial" ? "active" : "native"
@@ -275,8 +322,12 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
 
     const budgetBytes =
       activeMode === "editorial" ? null : getSessionWireBudgetBytes(activeMode);
+    const remainingBudgetBytes =
+      budgetBytes === null ? null : Math.max(0, budgetBytes - wireSnap.wireBytes);
+    const drawn = drawnFrameRef.current;
 
     setDiagnostics({
+      renderer: "canvas-webp",
       mode: activeMode,
       sourceTargetFps: manifest?.fps ?? 0,
       achievedPresentFps: activeMode === "editorial" ? 0 : computeAchievedPresentFps(),
@@ -289,14 +340,22 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       sourceTime,
       sourceFrame,
       targetFrameIndex,
-      drawnFrameIndex: drawnFrameRef.current,
+      drawnFrameIndex: drawn,
+      frameLag:
+        drawn === null || activeMode === "editorial"
+          ? null
+          : Math.abs(targetFrameIndex - drawn),
       currentShot: getShotAtSourceTime(sourceTime),
       currentChapter: getChapterAtSourceTime(sourceTime),
       cacheSize: scheduler?.cache.size ?? 0,
       cacheCapacity: scheduler?.cache.maxCapacity ?? 0,
+      compressedCacheCount: scheduler?.compressedCache.size ?? 0,
+      compressedCacheMB: scheduler ? scheduler.compressedCache.bytes / 1_000_000 : 0,
+      anchorCount: scheduler?.compressedCache.anchorCount ?? 0,
       estimatedDecodedMiB: scheduler?.cache.estimateDecodedMiB(1920, 1080) ?? 0,
       memoryCacheHits: scheduler?.cache.hits ?? 0,
       memoryCacheMisses: scheduler?.cache.misses ?? 0,
+      compressedCacheHits: scheduler?.compressedCache.hits ?? 0,
       httpCacheHits: wireSnap.httpCacheHits,
       uniqueFramesRequested: scheduler?.uniqueFramesRequestedCount ?? 0,
       framesPresented: framesPresentedRef.current,
@@ -309,7 +368,9 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       projectedWireBytes: scheduler?.projectedWireBytes ?? wireSnap.wireBytes,
       compressedProcessedBytes: wireSnap.compressedProcessedBytes,
       wireBudgetBytes: budgetBytes,
+      remainingBudgetBytes,
       budgetExceeded: budgetExceededRef.current || Boolean(scheduler?.isBudgetExceeded),
+      throughputMbps: benchmarkRef.current?.fetchThroughputMbps ?? null,
       lastDecodeMs: scheduler?.lastDecodeMs ?? null,
       p95DecodeMs: scheduler?.p95DecodeMs ?? null,
       lastDrawMs: lastDrawMsRef.current,
@@ -318,6 +379,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         width: canvas?.width ?? 0,
         height: canvas?.height ?? 0,
       },
+      loader: loaderRef.current,
       benchmark: benchmarkRef.current,
       fallbackReason: fallbackReasonRef.current,
     });
@@ -398,7 +460,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
           descriptor.basePath,
           manifest,
           getCacheCapacityForTier(nextMode),
-          FETCH_CONCURRENCY,
+          benchmarkRef.current?.fetchThroughputMbps ?? null,
           wireMonitor,
           budgetBytes,
           {
@@ -436,7 +498,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         manifest.frame_count,
         manifest.source_duration
       );
-      schedulerRef.current.requestAround(targetIndex, directionRef.current);
+      schedulerRef.current.requestAround(targetIndex, directionRef.current, 0);
       dirtyRef.current = true;
       syncStageAttributes(nextMode);
       scrollCoordinatorRef.current?.refresh();
@@ -452,14 +514,24 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
   );
 
   const handleSkipCinematic = useCallback(() => {
+    startupControllerRef.current?.abort();
     scrollTriggerRef.current?.kill();
     scrollTriggerRef.current = null;
+
+    updateLoaderState({
+      ...loaderRef.current,
+      stage: "fallback",
+      message: "Continuing without cinematic animation",
+    });
+    setLoaderVisible(false);
     switchMode("editorial", "Skipped cinematic sequence");
+
     const arrival = document.getElementById("editorial-arrival");
     if (arrival) {
       scrollCoordinatorRef.current?.scrollTo(arrival, false);
+      arrival.focus({ preventScroll: true });
     }
-  }, [switchMode]);
+  }, [switchMode, updateLoaderState]);
 
   useEffect(() => {
     const stageEl = document.getElementById(stageId);
@@ -467,7 +539,6 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     stageElRef.current = stageEl;
     titleElRef.current = stageEl.querySelector("[data-opening-typography]");
 
-    // Track all /media/cinematic/ requests from startup (including adaptive sample probe).
     const wireMonitor = new WireTransferMonitor(["/media/cinematic/"]);
     wireMonitorRef.current = wireMonitor;
 
@@ -475,7 +546,15 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     scrollCoordinatorRef.current = coordinator;
 
     const initController = new AbortController();
+    startupControllerRef.current = initController;
     let disposed = false;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && loaderVisible) {
+        handleSkipCinematic();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
 
     const renderTick = () => {
       if (disposed) return;
@@ -509,8 +588,12 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
           let drawnIndex = targetIndex;
 
           if (!bitmap) {
-            scheduler.requestAround(targetIndex, directionRef.current);
-            const nearest = scheduler.cache.findNearest(targetIndex);
+            scheduler.requestAround(targetIndex, directionRef.current, 0);
+            const nearest = scheduler.cache.findNearest(
+              targetIndex,
+              directionRef.current,
+              drawnFrameRef.current
+            );
             if (nearest) {
               bitmap = nearest.bitmap;
               drawnIndex = nearest.index;
@@ -547,15 +630,56 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     };
 
     const initialize = async () => {
+      const startupStartedAt = performance.now();
+      const startupDeadlineMs = getStartupDeadlineMs();
+      const deadlineTimer = window.setTimeout(() => {
+        if (!disposed) {
+          fallbackReasonRef.current = `Startup exceeded ${startupDeadlineMs}ms readiness deadline; keeping editorial`;
+          initController.abort();
+          updateLoaderState({
+            ...loaderRef.current,
+            stage: "fallback",
+            message: "Network timeout; continuing in editorial view",
+            startupMs: Math.round(performance.now() - startupStartedAt),
+          });
+          setLoaderVisible(false);
+          modeRef.current = "editorial";
+          setMode("editorial");
+          syncStageAttributes("editorial");
+          publishDiagnostics();
+        }
+      }, startupDeadlineMs);
+
       try {
         const forcedMode = getForcedModeParam();
 
         if (forcedMode === "editorial") {
+          window.clearTimeout(deadlineTimer);
           fallbackReasonRef.current = "Forced editorial via URL mode parameter";
+          updateLoaderState({
+            stage: "fallback",
+            message: "Editorial presentation selected",
+            decodedStartupFrames: 0,
+            targetStartupFrames: 0,
+            startupBytes: 0,
+            startupMs: 0,
+          });
+          setLoaderVisible(false);
           syncStageAttributes("editorial");
           publishDiagnostics();
           return;
         }
+
+        // Stages 3-4: Honest indeterminate assessment during manifest + bounded probe
+        updateLoaderState({
+          stage: "assessing",
+          message: "Assessing connection and display readiness",
+          decodedStartupFrames: 0,
+          targetStartupFrames: 0,
+          startupBytes: 0,
+          startupMs: null,
+        });
+        syncStageAttributes("editorial");
 
         const [manifest30, manifest60] = await Promise.all([
           fetchValidatedManifest(TIER_DESCRIPTORS["30fps"], initController.signal),
@@ -604,25 +728,31 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         }
 
         if (!selectedTier) {
+          window.clearTimeout(deadlineTimer);
+          updateLoaderState({
+            stage: "fallback",
+            message: fallbackReasonRef.current ?? "Editorial presentation active",
+            decodedStartupFrames: 0,
+            targetStartupFrames: 0,
+            startupBytes: wireMonitor.snapshot().wireBytes,
+            startupMs: Math.round(performance.now() - startupStartedAt),
+          });
+          setLoaderVisible(false);
           syncStageAttributes("editorial");
           publishDiagnostics();
           return;
         }
 
+        // Stages 5-8: Single tier selected -> priority startup frames + distributed anchors (<= 5 MB incl. probe)
         const selectedManifest = manifestsRef.current[selectedTier]!;
         const descriptor = TIER_DESCRIPTORS[selectedTier];
         const budgetBytes = getSessionWireBudgetBytes(selectedTier);
-
-        modeRef.current = selectedTier;
-        setMode(selectedTier);
-        resizeCanvasForTier(selectedTier);
-        syncStageAttributes(selectedTier);
 
         const scheduler = new FrameScheduler(
           descriptor.basePath,
           selectedManifest,
           getCacheCapacityForTier(selectedTier),
-          FETCH_CONCURRENCY,
+          benchmarkRef.current?.fetchThroughputMbps ?? null,
           wireMonitor,
           budgetBytes,
           {
@@ -655,15 +785,91 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         }
         schedulerRef.current = scheduler;
 
+        const preloadOutcome = await scheduler.preloadStartupBuffer(
+          MAX_STARTUP_WIRE_BYTES,
+          initController.signal,
+          (prog) => {
+            if (disposed || initController.signal.aborted) return;
+            updateLoaderState({
+              stage: "buffering",
+              message: `Buffering opening sequence (${prog.decodedCount}/${prog.targetCount} startup frames)`,
+              decodedStartupFrames: prog.decodedCount,
+              targetStartupFrames: prog.targetCount,
+              startupBytes: prog.startupBytes,
+              startupMs: null,
+            });
+          }
+        );
+
+        window.clearTimeout(deadlineTimer);
+
+        if (!preloadOutcome.ready || disposed || initController.signal.aborted) {
+          scheduler.dispose();
+          schedulerRef.current = null;
+          if (!disposed) {
+            fallbackReasonRef.current = "Startup buffer failed to confirm readiness within deadline";
+            updateLoaderState({
+              stage: "fallback",
+              message: "Continuing in editorial view",
+              decodedStartupFrames: preloadOutcome.decodedOpeningCount,
+              targetStartupFrames: 0,
+              startupBytes: preloadOutcome.startupBytes,
+              startupMs: Math.round(performance.now() - startupStartedAt),
+            });
+            setLoaderVisible(false);
+            modeRef.current = "editorial";
+            setMode("editorial");
+            syncStageAttributes("editorial");
+            publishDiagnostics();
+          }
+          return;
+        }
+
+        // Draw frame 0 onto canvas synchronously BEFORE revealing cinematic hero (no blank canvas)
+        modeRef.current = selectedTier;
+        setMode(selectedTier);
+        resizeCanvasForTier(selectedTier);
+
+        const canvas = canvasRef.current;
+        const frameZero = scheduler.cache.get(0);
+        if (canvas && frameZero && canvas.width > 0 && canvas.height > 0) {
+          const ctx = canvas.getContext("2d", { alpha: false });
+          if (ctx) {
+            const drawStart = performance.now();
+            drawCoverFit(ctx, frameZero, canvas.width, canvas.height);
+            const drawMs = performance.now() - drawStart;
+            lastDrawMsRef.current = drawMs;
+            drawSamplesRef.current.push(drawMs);
+            framesPresentedRef.current += 1;
+            presentationTimestampsRef.current.push(performance.now());
+            drawnFrameRef.current = 0;
+            setHasDrawnFrame(true);
+          }
+        }
+
+        const totalStartupMs = Math.round(performance.now() - startupStartedAt);
+        updateLoaderState({
+          stage: "ready",
+          message: `Opening buffer ready (${selectedTier})`,
+          decodedStartupFrames: preloadOutcome.decodedOpeningCount,
+          targetStartupFrames: preloadOutcome.decodedOpeningCount,
+          startupBytes: preloadOutcome.startupBytes,
+          startupMs: totalStartupMs,
+        });
+
+        // Stage 9: Seamless fade-out into active hero + synchronized ScrollTrigger
+        setLoaderVisible(false);
+
         scrollTriggerRef.current = ScrollTrigger.create({
           trigger: stageEl,
           start: "top top",
           end: `+=${SCROLL_TRACK_PX}`,
           pin: true,
-          scrub: true, // Synchronized cleanly with Lenis without double smoothing
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
+            const now = performance.now();
             const nextProgress = clampProgress(self.progress);
             directionRef.current = self.direction < 0 ? -1 : self.direction > 0 ? 1 : 0;
             progressRef.current = nextProgress;
@@ -683,31 +889,42 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
                 activeManifest.frame_count,
                 duration
               );
-              schedulerRef.current.requestAround(targetIndex, directionRef.current);
+              const dtSec = Math.max(0.016, (now - lastUpdateAtRef.current) / 1000);
+              const velocity =
+                lastUpdateAtRef.current > 0
+                  ? Math.abs(targetIndex - lastTargetIndexRef.current) / dtSec
+                  : 0;
+              lastUpdateAtRef.current = now;
+              lastTargetIndexRef.current = targetIndex;
+
+              schedulerRef.current.requestAround(
+                targetIndex,
+                directionRef.current,
+                velocity
+              );
               dirtyRef.current = true;
             }
           },
         });
 
-        const initialSourceTime = progressToSourceTime(
-          progressRef.current,
-          selectedManifest.source_duration
-        );
-        const initialTarget = sourceTimeToFrameIndex(
-          initialSourceTime,
-          selectedManifest.fps,
-          selectedManifest.frame_count,
-          selectedManifest.source_duration
-        );
-        scheduler.requestAround(initialTarget, 1);
-        dirtyRef.current = true;
+        syncStageAttributes(selectedTier);
         coordinator.refresh();
         publishDiagnostics();
         rafIdRef.current = window.requestAnimationFrame(renderTick);
       } catch (error) {
+        window.clearTimeout(deadlineTimer);
         if (disposed || initController.signal.aborted) return;
         fallbackReasonRef.current =
           error instanceof Error ? error.message : "Failed to initialize cinematic mode";
+        updateLoaderState({
+          stage: "fallback",
+          message: fallbackReasonRef.current,
+          decodedStartupFrames: 0,
+          targetStartupFrames: 0,
+          startupBytes: wireMonitor.snapshot().wireBytes,
+          startupMs: Math.round(performance.now() - startupStartedAt),
+        });
+        setLoaderVisible(false);
         modeRef.current = "editorial";
         setMode("editorial");
         syncStageAttributes("editorial");
@@ -742,6 +959,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     return () => {
       disposed = true;
       window.clearInterval(diagInterval);
+      window.removeEventListener("keydown", onKeyDown);
       initController.abort();
       if (rafIdRef.current !== null) {
         window.cancelAnimationFrame(rafIdRef.current);
@@ -760,14 +978,8 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         titleElRef.current.style.pointerEvents = "auto";
       }
     };
-  }, [
-    publishDiagnostics,
-    resizeCanvasForTier,
-    stageId,
-    switchMode,
-    syncStageAttributes,
-    updateTitleOpacity,
-  ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stageId]);
 
   const handleToggleSimulateFailure = useCallback(() => {
     setSimulateFailure((prev) => {
@@ -782,6 +994,12 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
 
   return (
     <>
+      <CinematicLoader
+        telemetry={loaderTelemetry}
+        visible={loaderVisible}
+        onSkip={handleSkipCinematic}
+      />
+
       <canvas
         ref={canvasRef}
         aria-hidden="true"
@@ -794,7 +1012,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         }`}
       />
 
-      {mode !== "editorial" && (
+      {mode !== "editorial" && !loaderVisible && (
         <button
           type="button"
           data-skip-cinematic

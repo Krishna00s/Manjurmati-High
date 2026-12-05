@@ -1,5 +1,6 @@
 export type PresentationMode = "editorial" | "30fps" | "60fps";
 export type CinematicTier = "30fps" | "60fps";
+export type LoaderStage = "assessing" | "buffering" | "ready" | "fallback";
 
 export interface FrameManifest {
   readonly fps: 30 | 60;
@@ -47,15 +48,19 @@ export interface EligibilityReport {
   readonly eligible: boolean;
   readonly reason:
     | "ok"
-    | "viewport-mobile"
-    | "coarse-pointer-phone"
+    | "viewport-below-desktop"
+    | "coarse-or-no-fine-pointer"
+    | "no-hover-capability"
     | "reduced-motion"
     | "save-data"
     | "slow-connection"
     | "no-image-bitmap";
+  readonly minDesktopWidthPx: number;
   readonly viewportWidth: number;
   readonly viewportHeight: number;
+  readonly finePointer: boolean;
   readonly coarsePointer: boolean;
+  readonly canHover: boolean;
   readonly reducedMotion: boolean;
   readonly saveData: boolean;
   readonly effectiveType: string | null;
@@ -90,7 +95,17 @@ export interface BenchmarkMetrics {
   };
 }
 
+export interface LoaderTelemetry {
+  readonly stage: LoaderStage;
+  readonly message: string;
+  readonly decodedStartupFrames: number;
+  readonly targetStartupFrames: number;
+  readonly startupBytes: number;
+  readonly startupMs: number | null;
+}
+
 export interface EngineDiagnostics {
+  readonly renderer: "canvas-webp";
   readonly mode: PresentationMode;
   readonly sourceTargetFps: 0 | 30 | 60;
   readonly achievedPresentFps: number;
@@ -104,13 +119,18 @@ export interface EngineDiagnostics {
   readonly sourceFrame: number;
   readonly targetFrameIndex: number;
   readonly drawnFrameIndex: number | null;
+  readonly frameLag: number | null;
   readonly currentShot: ShotSegment;
   readonly currentChapter: ChapterDefinition;
   readonly cacheSize: number;
   readonly cacheCapacity: number;
+  readonly compressedCacheCount: number;
+  readonly compressedCacheMB: number;
+  readonly anchorCount: number;
   readonly estimatedDecodedMiB: number;
   readonly memoryCacheHits: number;
   readonly memoryCacheMisses: number;
+  readonly compressedCacheHits: number;
   readonly httpCacheHits: number;
   readonly uniqueFramesRequested: number;
   readonly framesPresented: number;
@@ -123,12 +143,15 @@ export interface EngineDiagnostics {
   readonly projectedWireBytes: number;
   readonly compressedProcessedBytes: number;
   readonly wireBudgetBytes: number | null;
+  readonly remainingBudgetBytes: number | null;
   readonly budgetExceeded: boolean;
+  readonly throughputMbps: number | null;
   readonly lastDecodeMs: number | null;
   readonly p95DecodeMs: number | null;
   readonly lastDrawMs: number | null;
   readonly p95DrawMs: number | null;
   readonly canvasResolution: { readonly width: number; readonly height: number };
+  readonly loader: LoaderTelemetry;
   readonly benchmark: BenchmarkMetrics | null;
   readonly fallbackReason: string | null;
 }
