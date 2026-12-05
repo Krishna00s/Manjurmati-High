@@ -61,50 +61,76 @@ function p95(values: readonly number[]): number | null {
   return sorted[idx] ?? null;
 }
 
+interface SampleBatchResult {
+  readonly samples: SampleFrameResult[];
+  readonly wallFetchMs: number;
+}
+
 async function fetchAndDecodeSample(
   basePath: string,
   manifest: FrameManifest,
   indices: readonly number[],
   signal: AbortSignal,
   runningTransferBytes: { total: number }
-): Promise<SampleFrameResult[]> {
-  const results: SampleFrameResult[] = [];
-
-  for (const rawIndex of indices) {
-    if (signal.aborted || runningTransferBytes.total >= BENCHMARK_MAX_BYTES) {
-      break;
-    }
-    const index = Math.min(manifest.frame_count - 1, Math.max(0, rawIndex));
-    const url = formatFrameUrl(basePath, manifest, index);
-    const fetchStart = performance.now();
-    const response = await fetch(url, { signal, cache: "force-cache" });
-    if (!response.ok) {
-      throw new Error(`Sample fetch failed (${response.status}): ${url}`);
-    }
-    const blob = await response.blob();
-    const fetchMs = performance.now() - fetchStart;
-    const transfer = measureLatestResourceTransfer(url);
-    runningTransferBytes.total += transfer ? transfer.wireBytes : blob.size;
-
-    const decodeStart = performance.now();
-    const bitmap = await createImageBitmap(blob);
-    const decodeMs = performance.now() - decodeStart;
-
-    if (signal.aborted) {
-      bitmap.close();
-      break;
-    }
-
-    results.push({
-      index,
-      bitmap,
-      byteSize: blob.size,
-      fetchMs,
-      decodeMs,
-    });
+): Promise<SampleBatchResult> {
+  const normalized = indices.map((raw) =>
+    Math.min(manifest.frame_count - 1, Math.max(0, raw))
+  );
+  if (
+    normalized.length === 0 ||
+    signal.aborted ||
+    runningTransferBytes.total >= BENCHMARK_MAX_BYTES
+  ) {
+    return { samples: [], wallFetchMs: 0 };
   }
 
-  return results;
+  // Probe frames concurrently (matching FrameScheduler HTTP/2–HTTP/3 pipelining)
+  // so measured throughput reflects parallel CDN delivery rather than sequential RTT.
+  const batchFetchStart = performance.now();
+  let maxFetchEnd = batchFetchStart;
+
+  const settled = await Promise.all(
+    normalized.map(async (index): Promise<SampleFrameResult | null> => {
+      if (signal.aborted || runningTransferBytes.total >= BENCHMARK_MAX_BYTES) {
+        return null;
+      }
+      const url = formatFrameUrl(basePath, manifest, index);
+      const fetchStart = performance.now();
+      const response = await fetch(url, { signal, cache: "force-cache" });
+      if (!response.ok) {
+        throw new Error(`Sample fetch failed (${response.status}): ${url}`);
+      }
+      const blob = await response.blob();
+      const fetchDone = performance.now();
+      if (fetchDone > maxFetchEnd) {
+        maxFetchEnd = fetchDone;
+      }
+      const fetchMs = fetchDone - fetchStart;
+      const transfer = measureLatestResourceTransfer(url);
+      runningTransferBytes.total += transfer ? transfer.wireBytes : blob.size;
+
+      const decodeStart = performance.now();
+      const bitmap = await createImageBitmap(blob);
+      const decodeMs = performance.now() - decodeStart;
+
+      if (signal.aborted) {
+        bitmap.close();
+        return null;
+      }
+
+      return {
+        index,
+        bitmap,
+        byteSize: blob.size,
+        fetchMs,
+        decodeMs,
+      };
+    })
+  );
+
+  const results = settled.filter((s): s is SampleFrameResult => s !== null);
+  const wallFetchMs = Math.max(1, maxFetchEnd - batchFetchStart);
+  return { samples: results, wallFetchMs };
 }
 
 async function measureCanvasDrawIntervals(
@@ -193,14 +219,15 @@ export async function runAdaptiveBenchmark(
   let samples60: SampleFrameResult[] = [];
 
   try {
-    // Step 1: Probe 3 representative 1080p/30fps frames (~400 KB total) across distinct shots.
-    samples30 = await fetchAndDecodeSample(
+    // Step 1: Probe 3 representative 1080p/30fps frames (~400 KB total) concurrently across distinct shots.
+    const batch30 = await fetchAndDecodeSample(
       manifests["30fps"].basePath,
       manifests["30fps"].manifest,
       [0, 353, 900],
       controller.signal,
       transferTracker
     );
+    samples30 = batch30.samples;
 
     if (samples30.length < 2 || controller.signal.aborted) {
       closeSampleList(samples30);
@@ -236,10 +263,9 @@ export async function runAdaptiveBenchmark(
       controller.signal
     );
     const decode30 = samples30.map((s) => s.decodeMs);
-    const fetch30TotalMs = samples30.reduce((sum, s) => sum + s.fetchMs, 0);
     const bytes30 = samples30.reduce((sum, s) => sum + s.byteSize, 0);
     const throughput30Mbps =
-      fetch30TotalMs > 0 ? (bytes30 * 8) / (fetch30TotalMs * 1000) : null;
+      batch30.wallFetchMs > 0 ? (bytes30 * 8) / (batch30.wallFetchMs * 1000) : null;
     const decode30Median = median(decode30);
     const decode30P95 = p95(decode30);
     const draw30P95 = p95(drawIntervals30);
@@ -289,13 +315,14 @@ export async function runAdaptiveBenchmark(
       (throughput30Mbps === null || throughput30Mbps >= MIN_60FPS_THROUGHPUT_MBPS);
 
     if (hintsAllow60 && manifests["60fps"]) {
-      samples60 = await fetchAndDecodeSample(
+      const batch60 = await fetchAndDecodeSample(
         manifests["60fps"].basePath,
         manifests["60fps"].manifest,
         [0, 1800],
         controller.signal,
         transferTracker
       );
+      samples60 = batch60.samples;
 
       if (samples60.length >= 2 && !controller.signal.aborted) {
         const drawIntervals60 = await measureCanvasDrawIntervals(
@@ -303,10 +330,9 @@ export async function runAdaptiveBenchmark(
           controller.signal
         );
         const decode60 = samples60.map((s) => s.decodeMs);
-        const fetch60TotalMs = samples60.reduce((sum, s) => sum + s.fetchMs, 0);
         const bytes60 = samples60.reduce((sum, s) => sum + s.byteSize, 0);
         const throughput60Mbps =
-          fetch60TotalMs > 0 ? (bytes60 * 8) / (fetch60TotalMs * 1000) : null;
+          batch60.wallFetchMs > 0 ? (bytes60 * 8) / (batch60.wallFetchMs * 1000) : null;
         const decode60Median = median(decode60);
         const decode60P95 = p95(decode60);
         const draw60P95 = p95(drawIntervals60);

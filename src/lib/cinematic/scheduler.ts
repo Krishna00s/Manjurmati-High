@@ -161,8 +161,7 @@ export class FrameScheduler {
     const maxIndex = this.manifest.frame_count - 1;
     const openingIndices = [0, 1, 2, 3, 4, 5].filter((i) => i <= maxIndex);
     const openingSet = new Set(openingIndices);
-    const anchorIndices: number[] = [];
-
+    const rawAnchors: number[] = [];
     for (let s = 1; s < SHOT_BOUNDARIES.length - 1; s += 1) {
       const startSrc = SHOT_BOUNDARIES[s]!;
       const endSrc = SHOT_BOUNDARIES[s + 1]!;
@@ -171,10 +170,15 @@ export class FrameScheduler {
         maxIndex,
         Math.max(0, Math.round(midSrc / this.manifest.source_frame_stride))
       );
-      if (!openingSet.has(tierIdx) && !anchorIndices.includes(tierIdx)) {
-        anchorIndices.push(tierIdx);
+      if (!openingSet.has(tierIdx) && !rawAnchors.includes(tierIdx)) {
+        rawAnchors.push(tierIdx);
       }
     }
+
+    // Interleave even/odd shot anchors so bounded startup preload spans the entire 49.45s arc first.
+    const anchorIndices: number[] = [];
+    for (let i = 0; i < rawAnchors.length; i += 2) anchorIndices.push(rawAnchors[i]!);
+    for (let i = 1; i < rawAnchors.length; i += 2) anchorIndices.push(rawAnchors[i]!);
 
     return { openingIndices, anchorIndices };
   }
@@ -259,40 +263,32 @@ export class FrameScheduler {
       }
     };
 
-    // Step 1: Frame 0 must succeed first before declaring entrance readiness.
-    const f0Ok = await fetchStartupOne(0, false);
-    if (!f0Ok || this.disposed || externalSignal.aborted) {
-      return {
-        ready: false,
-        startupBytes: this.wireMonitor.snapshot().wireBytes,
-        decodedOpeningCount: decodedCount,
-      };
-    }
-
-    // Step 2: Load remaining opening frames cleanly with bounded concurrency (max 3),
-    // targeting ~2-4 MB total while strictly staying under maxTotalStartupWireBytes (~5 MB).
-    const softStartupTargetBytes = Math.min(3_800_000, maxTotalStartupWireBytes - 600_000);
-    const remaining = [...openingIndices.filter((i) => i !== 0), ...anchorIndices];
+    // Launch bounded concurrent workers immediately (4 HTTP/2 streams, ~2.8 MB soft target
+    // strictly under maxTotalStartupWireBytes ~5 MB) so frame 0 + opening buffer + spread anchors complete fast.
+    const softStartupTargetBytes = Math.min(2_800_000, maxTotalStartupWireBytes - 600_000);
+    const remaining = [...openingIndices, ...anchorIndices];
     let cursor = 0;
 
     const worker = async () => {
       while (cursor < remaining.length && !this.disposed && !externalSignal.aborted) {
-        const snap = this.wireMonitor.snapshot();
-        const mustFinishOpening = cursor < openingIndices.length - 1;
-        if (!mustFinishOpening && snap.wireBytes >= softStartupTargetBytes) {
-          break;
-        }
-        if (snap.wireBytes >= maxTotalStartupWireBytes) {
-          break;
-        }
         const nextIdx = remaining[cursor];
         cursor += 1;
         if (nextIdx === undefined) break;
-        await fetchStartupOne(nextIdx, !openingSet.has(nextIdx));
+
+        const isOpening = openingSet.has(nextIdx);
+        const snap = this.wireMonitor.snapshot();
+        if (snap.wireBytes >= maxTotalStartupWireBytes && nextIdx > 0) {
+          if (isOpening) continue;
+          break;
+        }
+        if (!isOpening && snap.wireBytes >= softStartupTargetBytes) {
+          break;
+        }
+        await fetchStartupOne(nextIdx, !isOpening);
       }
     };
 
-    await Promise.all([worker(), worker(), worker()]);
+    await Promise.all([worker(), worker(), worker(), worker()]);
 
     const openingReadyCount = openingIndices.filter((i) => this.cache.has(i)).length;
     const ready = !this.disposed && !externalSignal.aborted && this.cache.has(0) && openingReadyCount >= 2;
