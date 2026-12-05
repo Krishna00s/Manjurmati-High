@@ -33,7 +33,7 @@ export function DiagnosticsPanel({
     <aside
       aria-label="Cinematic engine diagnostics"
       data-diagnostics-panel
-      className="fixed bottom-4 right-4 z-50 w-84 max-w-[calc(100vw-2rem)] border border-[var(--color-white)]/20 bg-[var(--color-ink)]/95 p-3.5 text-xs text-[var(--color-paper)] shadow-2xl"
+      className="fixed bottom-4 right-4 z-50 w-92 max-w-[calc(100vw-2rem)] border border-[var(--color-white)]/20 bg-[var(--color-ink)]/95 p-3.5 text-xs text-[var(--color-paper)] shadow-2xl"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-medium uppercase tracking-[0.14em] text-[var(--color-mist)]">
@@ -84,88 +84,94 @@ export function DiagnosticsPanel({
           </div>
 
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] leading-tight">
-            <dt className="text-[var(--color-mist)]/75">Mode / Lenis</dt>
+            <dt className="text-[var(--color-mist)]/75">Renderer / Tier</dt>
             <dd className="font-mono">
-              {diagnostics.mode} / {diagnostics.lenisActive ? "active" : "native"}
+              {diagnostics.renderer} / {diagnostics.mode}
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Target / Present</dt>
+            <dt className="text-[var(--color-mist)]/75">Lenis / Progress</dt>
             <dd className="font-mono">
-              {diagnostics.sourceTargetFps} FPS cap / {diagnostics.achievedPresentFps} FPS
+              {diagnostics.lenisActive ? "active" : "native"} /{" "}
+              {(diagnostics.progress * 100).toFixed(1)}%
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Progress / Time</dt>
+            <dt className="text-[var(--color-mist)]/75">Target / Present Rate</dt>
             <dd className="font-mono">
-              {(diagnostics.progress * 100).toFixed(1)}% / {diagnostics.sourceTime.toFixed(2)}s
+              {diagnostics.sourceTargetFps} cap / {diagnostics.achievedPresentFps} FPS
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Src / Drawn Frame</dt>
+            <dt className="text-[var(--color-mist)]/75">Req / Drawn / Lag</dt>
             <dd className="font-mono">
-              {diagnostics.sourceFrame} / {diagnostics.drawnFrameIndex ?? "—"} (tgt{" "}
-              {diagnostics.targetFrameIndex})
+              {diagnostics.targetFrameIndex} / {diagnostics.drawnFrameIndex ?? "—"} / Δ
+              {diagnostics.frameLag ?? "—"}
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Req / Presented</dt>
+            <dt className="text-[var(--color-mist)]/75">Shown / Unique Req</dt>
             <dd className="font-mono">
-              {diagnostics.uniqueFramesRequested} req / {diagnostics.framesPresented} shown
+              {diagnostics.framesPresented} shown / {diagnostics.uniqueFramesRequested} req
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Shot / Chapter</dt>
-            <dd className="truncate">
-              S{diagnostics.currentShot.shot}: {diagnostics.currentShot.subject}
+            <dt className="text-[var(--color-mist)]/75">Shot / Time</dt>
+            <dd className="truncate font-mono">
+              S{diagnostics.currentShot.shot} ({diagnostics.sourceTime.toFixed(2)}s)
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Wire / Budget</dt>
+            <dt className="text-[var(--color-mist)]/75">Wire / Remaining</dt>
             <dd className="font-mono">
               {formatBytes(diagnostics.wireTransferredBytes)} /{" "}
-              {diagnostics.wireBudgetBytes ? formatBytes(diagnostics.wireBudgetBytes) : "—"}
+              {diagnostics.remainingBudgetBytes !== null
+                ? formatBytes(diagnostics.remainingBudgetBytes)
+                : "—"}
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Processed Media</dt>
-            <dd className="font-mono">{formatBytes(diagnostics.compressedProcessedBytes)}</dd>
+            <dt className="text-[var(--color-mist)]/75">Processed / Net</dt>
+            <dd className="font-mono">
+              {formatBytes(diagnostics.compressedProcessedBytes)} /{" "}
+              {diagnostics.throughputMbps !== null
+                ? `${diagnostics.throughputMbps.toFixed(1)} Mbps`
+                : "—"}
+            </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Bitmap Memory</dt>
+            <dt className="text-[var(--color-mist)]/75">Bitmap Buffer / RAM</dt>
             <dd className="font-mono">
               {diagnostics.cacheSize}/{diagnostics.cacheCapacity} (
               {diagnostics.estimatedDecodedMiB.toFixed(1)} MiB)
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Mem Cache (H/M)</dt>
+            <dt className="text-[var(--color-mist)]/75">Blob / Anchors</dt>
             <dd className="font-mono">
-              {diagnostics.memoryCacheHits} / {diagnostics.memoryCacheMisses}
+              {diagnostics.compressedCacheCount} ({diagnostics.compressedCacheMB.toFixed(1)} MB) /{" "}
+              {diagnostics.anchorCount} anc
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">HTTP Cache Hits</dt>
-            <dd className="font-mono">{diagnostics.httpCacheHits}</dd>
+            <dt className="text-[var(--color-mist)]/75">Cache Hits (Mem/HTTP)</dt>
+            <dd className="font-mono">
+              {diagnostics.memoryCacheHits}+{diagnostics.compressedCacheHits} /{" "}
+              {diagnostics.httpCacheHits}
+            </dd>
+
+            <dt className="text-[var(--color-mist)]/75">Pending / Abort / Evict</dt>
+            <dd className="font-mono">
+              {diagnostics.inFlightCount} / {diagnostics.abortedCount} /{" "}
+              {diagnostics.evictedCount}
+            </dd>
 
             <dt className="text-[var(--color-mist)]/75">Decode / Draw p95</dt>
             <dd className="font-mono">
               {formatMs(diagnostics.p95DecodeMs)} / {formatMs(diagnostics.p95DrawMs)}
             </dd>
 
-            <dt className="text-[var(--color-mist)]/75">Queue / Evict</dt>
+            <dt className="text-[var(--color-mist)]/75">Loader Stage / Time</dt>
             <dd className="font-mono">
-              {diagnostics.inFlightCount} inflight / {diagnostics.abortedCount} abort /{" "}
-              {diagnostics.evictedCount} evict
-            </dd>
-
-            <dt className="text-[var(--color-mist)]/75">Canvas Size</dt>
-            <dd className="font-mono">
-              {diagnostics.canvasResolution.width}×{diagnostics.canvasResolution.height}
+              {diagnostics.loader.stage} /{" "}
+              {diagnostics.loader.startupMs !== null
+                ? `${diagnostics.loader.startupMs} ms`
+                : "—"}
             </dd>
           </dl>
 
-          {diagnostics.benchmark && (
-            <p className="border-t border-[var(--color-white)]/15 pt-2 text-[11px] text-[var(--color-mist)]">
-              Probe: {diagnostics.benchmark.selectedMode} (
-              {diagnostics.benchmark.elapsedMs.toFixed(0)} ms,{" "}
-              {diagnostics.benchmark.fetchThroughputMbps?.toFixed(1) ?? "—"} Mbps,{" "}
-              {formatBytes(diagnostics.benchmark.totalTransferBytes)})
-            </p>
-          )}
-
           {diagnostics.fallbackReason && (
-            <p className="text-[11px] text-[var(--color-brass)]">
+            <p className="border-t border-[var(--color-white)]/15 pt-1.5 text-[11px] text-[var(--color-brass)]">
               Note: {diagnostics.fallbackReason}
             </p>
           )}

@@ -4,7 +4,7 @@
 - Established the editorial-first Next.js App Router shell, Tailwind design tokens (`Cobalt & Paper`), verified opening still (`public/media/stills/entrance-gate.webp`), and semantic navigation reservation.
 - Integrated verified `Timeline 2.mov` (`49.45 s`, `1920×1080`, 12 shots) `1080p/60` (`2,967` WebP frames) and `1080p/30` (`1,484` WebP frames) collections.
 - Audited image formats and experimental video alternatives (archived historically in `FIDELITY-INVESTIGATION-REPORT.md` and `VIDEO-RENDERING-FEASIBILITY.md`), removed experimental video renderers and dev workbenches, and locked **Canvas-based independent WebP frame rendering** paired with **Lenis** smooth desktop scrolling + **GSAP / ScrollTrigger** synchronization.
-- Hardened diagnostic wire accounting (`WireTransferMonitor`), synchronous session wire budgets (`62 MB` Premium / `48 MB` Standard including in-flight reservations), `Skip Intro`, zero-request mobile/reduced-motion/Save-Data gating, and environment-dependent GitHub Pages static deployment (`GITHUB-PAGES-DEPLOYMENT.md`) preserving zero-effort Vercel migration.
+- Hardened `1024px` + fine-pointer + hover desktop eligibility (touch tablets/mobile strictly zero-request editorial), SVG/GSAP desktop loader (`5000 ms` readiness deadline, `<= 5 MB` startup budget with shot anchors), `24 MB` compressed Blob cache, directional anti-backward fallback, diagnostic wire accounting (`WireTransferMonitor`), synchronous session wire budgets (`62 MB` Premium / `48 MB` Standard), and Vercel / GitHub Pages static deployment (`GITHUB-PAGES-DEPLOYMENT.md`).
 - **Gate Status:** Phase 01 is complete. Stop and await explicit owner instructions before beginning Phase 02.
 
 ## Phase 02 — Pending Owner Creative Direction

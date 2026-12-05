@@ -32,17 +32,20 @@ export function CinematicGate({ stageId }: CinematicGateProps) {
 
     evaluate();
 
-    const reducedMotionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
-    const onMediaOrResize = () => evaluate();
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointerQuery = window.matchMedia("(pointer: fine)");
+    const hoverQuery = window.matchMedia("(hover: hover)");
 
-    reducedMotionQuery.addEventListener("change", onMediaOrResize);
-    window.addEventListener("resize", onMediaOrResize);
+    reducedMotionQuery.addEventListener("change", evaluate);
+    finePointerQuery.addEventListener("change", evaluate);
+    hoverQuery.addEventListener("change", evaluate);
+    window.addEventListener("resize", evaluate);
 
     return () => {
-      reducedMotionQuery.removeEventListener("change", onMediaOrResize);
-      window.removeEventListener("resize", onMediaOrResize);
+      reducedMotionQuery.removeEventListener("change", evaluate);
+      finePointerQuery.removeEventListener("change", evaluate);
+      hoverQuery.removeEventListener("change", evaluate);
+      window.removeEventListener("resize", evaluate);
     };
   }, [stageId]);
 

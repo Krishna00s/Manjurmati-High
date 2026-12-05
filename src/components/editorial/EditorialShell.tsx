@@ -11,8 +11,9 @@ export function EditorialShell() {
   return (
     <section
       id="editorial-arrival"
+      tabIndex={-1}
       aria-labelledby="arrival-heading"
-      className="relative z-10 border-t border-[var(--color-ink)]/10 bg-[var(--color-paper)] text-[var(--color-ink)]"
+      className="relative z-10 border-t border-[var(--color-ink)]/10 bg-[var(--color-paper)] text-[var(--color-ink)] focus:outline-none"
     >
       <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">

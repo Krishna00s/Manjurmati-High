@@ -1,6 +1,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { checkCinematicEligibility } from "./eligibility";
 
 export interface SmoothScrollCoordinator {
   readonly lenisActive: boolean;
@@ -11,11 +12,10 @@ export interface SmoothScrollCoordinator {
 
 export function shouldEnableDesktopLenis(): boolean {
   if (typeof window === "undefined") return false;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   const param = new URLSearchParams(window.location.search).get("smooth");
   if (param === "0" || param === "off" || param === "native") return false;
-  return !reducedMotion && !coarsePointer && window.innerWidth >= 768;
+  const eligibility = checkCinematicEligibility();
+  return eligibility.eligible;
 }
 
 export function createSmoothScrollCoordinator(enableLenis: boolean): SmoothScrollCoordinator {
