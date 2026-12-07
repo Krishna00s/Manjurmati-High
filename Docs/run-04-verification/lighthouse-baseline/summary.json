@@ -1,0 +1,2317 @@
+{
+  "timestamp": "2026-12-07T19:52:44.635Z",
+  "baseUrl": "http://127.0.0.1:3110",
+  "runsPerRouteProfile": 3,
+  "results": [
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3110/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 205,
+          "min": 205,
+          "max": 207,
+          "runs": [
+            207,
+            205,
+            205
+          ]
+        },
+        "lcpMs": {
+          "median": 205,
+          "min": 205,
+          "max": 207,
+          "runs": [
+            207,
+            205,
+            205
+          ]
+        },
+        "siMs": {
+          "median": 218,
+          "min": 218,
+          "max": 303,
+          "runs": [
+            218,
+            303,
+            218
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0.005,
+          "min": 0.005,
+          "max": 0.005,
+          "runs": [
+            0.005,
+            0.005,
+            0.005
+          ]
+        },
+        "ttfbMs": {
+          "median": 3,
+          "min": 2,
+          "max": 3,
+          "runs": [
+            3,
+            3,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 1274,
+          "min": 1274,
+          "max": 1274,
+          "runs": [
+            1274,
+            1274,
+            1274
+          ]
+        },
+        "jsBootupMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4,
+            4,
+            4
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 154,
+          "min": 154,
+          "max": 186,
+          "runs": [
+            154,
+            186,
+            154
+          ]
+        },
+        "requestCount": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33,
+            33,
+            33
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 580 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3110/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 755,
+          "min": 754,
+          "max": 755,
+          "runs": [
+            754,
+            755,
+            755
+          ]
+        },
+        "lcpMs": {
+          "median": 755,
+          "min": 754,
+          "max": 755,
+          "runs": [
+            754,
+            755,
+            755
+          ]
+        },
+        "siMs": {
+          "median": 887,
+          "min": 856,
+          "max": 1216,
+          "runs": [
+            1216,
+            856,
+            887
+          ]
+        },
+        "tbtMs": {
+          "median": 10,
+          "min": 10,
+          "max": 11,
+          "runs": [
+            10,
+            11,
+            10
+          ]
+        },
+        "cls": {
+          "median": 0.0034,
+          "min": 0,
+          "max": 0.0034,
+          "runs": [
+            0,
+            0.0034,
+            0.0034
+          ]
+        },
+        "ttfbMs": {
+          "median": 3,
+          "min": 2,
+          "max": 3,
+          "runs": [
+            3,
+            2,
+            3
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 738,
+          "min": 738,
+          "max": 738,
+          "runs": [
+            738,
+            738,
+            738
+          ]
+        },
+        "jsBootupMs": {
+          "median": 152,
+          "min": 151,
+          "max": 152,
+          "runs": [
+            151,
+            152,
+            152
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 564,
+          "min": 492,
+          "max": 608,
+          "runs": [
+            492,
+            564,
+            608
+          ]
+        },
+        "requestCount": {
+          "median": 24,
+          "min": 24,
+          "max": 24,
+          "runs": [
+            24,
+            24,
+            24
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 66 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 50 ms"
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3110/heritage",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99,
+          "min": 99,
+          "max": 99,
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 206,
+          "min": 205,
+          "max": 206,
+          "runs": [
+            205,
+            206,
+            206
+          ]
+        },
+        "lcpMs": {
+          "median": 886,
+          "min": 885,
+          "max": 886,
+          "runs": [
+            885,
+            886,
+            886
+          ]
+        },
+        "siMs": {
+          "median": 265,
+          "min": 212,
+          "max": 280,
+          "runs": [
+            212,
+            265,
+            280
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0.0005,
+          "min": 0.0005,
+          "max": 0.0005,
+          "runs": [
+            0.0005,
+            0.0005,
+            0.0005
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 1243,
+          "min": 1243,
+          "max": 1243,
+          "runs": [
+            1243,
+            1243,
+            1243
+          ]
+        },
+        "jsBootupMs": {
+          "median": 4,
+          "min": 3,
+          "max": 5,
+          "runs": [
+            4,
+            3,
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 158,
+          "min": 144,
+          "max": 169,
+          "runs": [
+            158,
+            144,
+            169
+          ]
+        },
+        "requestCount": {
+          "median": 29,
+          "min": 29,
+          "max": 29,
+          "runs": [
+            29,
+            29,
+            29
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0,
+          "displayValue": "Est savings of 634 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3110/heritage",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 89,
+          "min": 86,
+          "max": 89,
+          "runs": [
+            89,
+            86,
+            89
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 756,
+          "min": 754,
+          "max": 756,
+          "runs": [
+            756,
+            754,
+            756
+          ]
+        },
+        "lcpMs": {
+          "median": 3831,
+          "min": 3831,
+          "max": 4279,
+          "runs": [
+            3831,
+            4279,
+            3831
+          ]
+        },
+        "siMs": {
+          "median": 850,
+          "min": 754,
+          "max": 874,
+          "runs": [
+            874,
+            754,
+            850
+          ]
+        },
+        "tbtMs": {
+          "median": 9,
+          "min": 9,
+          "max": 10,
+          "runs": [
+            9,
+            9,
+            10
+          ]
+        },
+        "cls": {
+          "median": 0.001,
+          "min": 0,
+          "max": 0.001,
+          "runs": [
+            0.001,
+            0,
+            0.001
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 3,
+          "runs": [
+            3,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 1232,
+          "min": 1232,
+          "max": 1232,
+          "runs": [
+            1232,
+            1232,
+            1232
+          ]
+        },
+        "jsBootupMs": {
+          "median": 141,
+          "min": 140,
+          "max": 142,
+          "runs": [
+            141,
+            142,
+            140
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 522,
+          "min": 503,
+          "max": 525,
+          "runs": [
+            522,
+            503,
+            525
+          ]
+        },
+        "requestCount": {
+          "median": 26,
+          "min": 26,
+          "max": 26,
+          "runs": [
+            26,
+            26,
+            26
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.54,
+          "displayValue": "3.8 s"
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.87,
+          "displayValue": "4.0 s"
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0,
+          "displayValue": "Est savings of 176 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 80 ms"
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3110/education",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 205,
+          "min": 205,
+          "max": 205,
+          "runs": [
+            205,
+            205,
+            205
+          ]
+        },
+        "lcpMs": {
+          "median": 425,
+          "min": 425,
+          "max": 425,
+          "runs": [
+            425,
+            425,
+            425
+          ]
+        },
+        "siMs": {
+          "median": 206,
+          "min": 205,
+          "max": 210,
+          "runs": [
+            205,
+            210,
+            206
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0.0005,
+          "min": 0.0005,
+          "max": 0.0005,
+          "runs": [
+            0.0005,
+            0.0005,
+            0.0005
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 589,
+          "min": 589,
+          "max": 589,
+          "runs": [
+            589,
+            589,
+            589
+          ]
+        },
+        "jsBootupMs": {
+          "median": 3,
+          "min": 3,
+          "max": 4,
+          "runs": [
+            3,
+            4,
+            3
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 152,
+          "min": 144,
+          "max": 159,
+          "runs": [
+            144,
+            159,
+            152
+          ]
+        },
+        "requestCount": {
+          "median": 31,
+          "min": 31,
+          "max": 31,
+          "runs": [
+            31,
+            31,
+            31
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 169 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3110/education",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99,
+          "min": 99,
+          "max": 99,
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 755,
+          "min": 755,
+          "max": 756,
+          "runs": [
+            755,
+            756,
+            755
+          ]
+        },
+        "lcpMs": {
+          "median": 1955,
+          "min": 1955,
+          "max": 1956,
+          "runs": [
+            1955,
+            1956,
+            1955
+          ]
+        },
+        "siMs": {
+          "median": 908,
+          "min": 890,
+          "max": 914,
+          "runs": [
+            890,
+            908,
+            914
+          ]
+        },
+        "tbtMs": {
+          "median": 10,
+          "min": 10,
+          "max": 11,
+          "runs": [
+            10,
+            10,
+            11
+          ]
+        },
+        "cls": {
+          "median": 0.001,
+          "min": 0.001,
+          "max": 0.001,
+          "runs": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 693,
+          "min": 693,
+          "max": 693,
+          "runs": [
+            693,
+            693,
+            693
+          ]
+        },
+        "jsBootupMs": {
+          "median": 157,
+          "min": 153,
+          "max": 157,
+          "runs": [
+            153,
+            157,
+            157
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 597,
+          "min": 516,
+          "max": 617,
+          "runs": [
+            516,
+            617,
+            597
+          ]
+        },
+        "requestCount": {
+          "median": 29,
+          "min": 29,
+          "max": 29,
+          "runs": [
+            29,
+            29,
+            29
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 70 ms"
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3110/campus-life",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99,
+          "min": 99,
+          "max": 99,
+          "runs": [
+            99,
+            99,
+            99
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 205,
+          "min": 205,
+          "max": 207,
+          "runs": [
+            205,
+            205,
+            207
+          ]
+        },
+        "lcpMs": {
+          "median": 865,
+          "min": 865,
+          "max": 867,
+          "runs": [
+            865,
+            865,
+            867
+          ]
+        },
+        "siMs": {
+          "median": 262,
+          "min": 205,
+          "max": 267,
+          "runs": [
+            262,
+            205,
+            267
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0.0005,
+          "min": 0,
+          "max": 0.0005,
+          "runs": [
+            0.0005,
+            0,
+            0.0005
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 1378,
+          "min": 1378,
+          "max": 1378,
+          "runs": [
+            1378,
+            1378,
+            1378
+          ]
+        },
+        "jsBootupMs": {
+          "median": 3,
+          "min": 0,
+          "max": 3,
+          "runs": [
+            3,
+            0,
+            3
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 137,
+          "min": 129,
+          "max": 143,
+          "runs": [
+            137,
+            129,
+            143
+          ]
+        },
+        "requestCount": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33,
+            33,
+            33
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0,
+          "displayValue": "Est savings of 731 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3110/campus-life",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 89,
+          "min": 84,
+          "max": 89,
+          "runs": [
+            89,
+            84,
+            89
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 754,
+          "min": 754,
+          "max": 755,
+          "runs": [
+            755,
+            754,
+            754
+          ]
+        },
+        "lcpMs": {
+          "median": 3830,
+          "min": 3829,
+          "max": 4504,
+          "runs": [
+            3830,
+            4504,
+            3829
+          ]
+        },
+        "siMs": {
+          "median": 877,
+          "min": 754,
+          "max": 877,
+          "runs": [
+            877,
+            754,
+            877
+          ]
+        },
+        "tbtMs": {
+          "median": 10,
+          "min": 9,
+          "max": 10,
+          "runs": [
+            10,
+            10,
+            9
+          ]
+        },
+        "cls": {
+          "median": 0.001,
+          "min": 0.001,
+          "max": 0.001,
+          "runs": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 1269,
+          "min": 1269,
+          "max": 1269,
+          "runs": [
+            1269,
+            1269,
+            1269
+          ]
+        },
+        "jsBootupMs": {
+          "median": 149,
+          "min": 147,
+          "max": 155,
+          "runs": [
+            149,
+            155,
+            147
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 514,
+          "min": 484,
+          "max": 518,
+          "runs": [
+            484,
+            518,
+            514
+          ]
+        },
+        "requestCount": {
+          "median": 26,
+          "min": 26,
+          "max": 26,
+          "runs": [
+            26,
+            26,
+            26
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.54,
+          "displayValue": "3.8 s"
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.87,
+          "displayValue": "4.0 s"
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0,
+          "displayValue": "Est savings of 140 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 80 ms"
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3110/admissions",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 205,
+          "min": 203,
+          "max": 205,
+          "runs": [
+            205,
+            203,
+            205
+          ]
+        },
+        "lcpMs": {
+          "median": 585,
+          "min": 583,
+          "max": 585,
+          "runs": [
+            585,
+            583,
+            585
+          ]
+        },
+        "siMs": {
+          "median": 208,
+          "min": 203,
+          "max": 270,
+          "runs": [
+            208,
+            203,
+            270
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0.0005,
+          "min": 0.0005,
+          "max": 0.0005,
+          "runs": [
+            0.0005,
+            0.0005,
+            0.0005
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 1005,
+          "min": 1005,
+          "max": 1005,
+          "runs": [
+            1005,
+            1005,
+            1005
+          ]
+        },
+        "jsBootupMs": {
+          "median": 3,
+          "min": 2,
+          "max": 4,
+          "runs": [
+            4,
+            2,
+            3
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 150,
+          "min": 139,
+          "max": 160,
+          "runs": [
+            160,
+            139,
+            150
+          ]
+        },
+        "requestCount": {
+          "median": 28,
+          "min": 28,
+          "max": 28,
+          "runs": [
+            28,
+            28,
+            28
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 542 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3110/admissions",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 97,
+          "min": 96,
+          "max": 98,
+          "runs": [
+            97,
+            98,
+            96
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 755,
+          "min": 754,
+          "max": 755,
+          "runs": [
+            754,
+            755,
+            755
+          ]
+        },
+        "lcpMs": {
+          "median": 2629,
+          "min": 2480,
+          "max": 2705,
+          "runs": [
+            2629,
+            2480,
+            2705
+          ]
+        },
+        "siMs": {
+          "median": 755,
+          "min": 754,
+          "max": 841,
+          "runs": [
+            754,
+            841,
+            755
+          ]
+        },
+        "tbtMs": {
+          "median": 9,
+          "min": 9,
+          "max": 11,
+          "runs": [
+            9,
+            9,
+            11
+          ]
+        },
+        "cls": {
+          "median": 0.001,
+          "min": 0.001,
+          "max": 0.001,
+          "runs": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 683,
+          "min": 683,
+          "max": 683,
+          "runs": [
+            683,
+            683,
+            683
+          ]
+        },
+        "jsBootupMs": {
+          "median": 151,
+          "min": 147,
+          "max": 154,
+          "runs": [
+            147,
+            151,
+            154
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 569,
+          "min": 490,
+          "max": 590,
+          "runs": [
+            569,
+            490,
+            590
+          ]
+        },
+        "requestCount": {
+          "median": 23,
+          "min": 23,
+          "max": 23,
+          "runs": [
+            23,
+            23,
+            23
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.85,
+          "displayValue": "2.7 s"
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0,
+          "displayValue": "Est savings of 38 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 80 ms"
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3110/contact",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 204,
+          "min": 204,
+          "max": 205,
+          "runs": [
+            204,
+            205,
+            204
+          ]
+        },
+        "lcpMs": {
+          "median": 484,
+          "min": 484,
+          "max": 485,
+          "runs": [
+            484,
+            485,
+            484
+          ]
+        },
+        "siMs": {
+          "median": 266,
+          "min": 252,
+          "max": 277,
+          "runs": [
+            252,
+            277,
+            266
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0.0536,
+          "min": 0.0536,
+          "max": 0.0536,
+          "runs": [
+            0.0536,
+            0.0536,
+            0.0536
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 696,
+          "min": 696,
+          "max": 696,
+          "runs": [
+            696,
+            696,
+            696
+          ]
+        },
+        "jsBootupMs": {
+          "median": 3,
+          "min": 2,
+          "max": 5,
+          "runs": [
+            3,
+            5,
+            2
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 140,
+          "min": 127,
+          "max": 163,
+          "runs": [
+            127,
+            163,
+            140
+          ]
+        },
+        "requestCount": {
+          "median": 26,
+          "min": 26,
+          "max": 26,
+          "runs": [
+            26,
+            26,
+            26
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 295 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3110/contact",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99,
+          "min": 98,
+          "max": 99,
+          "runs": [
+            99,
+            99,
+            98
+          ]
+        },
+        "accessibility": {
+          "median": 96,
+          "min": 96,
+          "max": 96,
+          "runs": [
+            96,
+            96,
+            96
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 754,
+          "min": 754,
+          "max": 754,
+          "runs": [
+            754,
+            754,
+            754
+          ]
+        },
+        "lcpMs": {
+          "median": 2254,
+          "min": 2254,
+          "max": 2404,
+          "runs": [
+            2254,
+            2254,
+            2404
+          ]
+        },
+        "siMs": {
+          "median": 754,
+          "min": 754,
+          "max": 868,
+          "runs": [
+            868,
+            754,
+            754
+          ]
+        },
+        "tbtMs": {
+          "median": 8,
+          "min": 8,
+          "max": 9,
+          "runs": [
+            8,
+            9,
+            8
+          ]
+        },
+        "cls": {
+          "median": 0.001,
+          "min": 0.001,
+          "max": 0.001,
+          "runs": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "ttfbMs": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "runs": [
+            2,
+            2,
+            2
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 681,
+          "min": 681,
+          "max": 681,
+          "runs": [
+            681,
+            681,
+            681
+          ]
+        },
+        "jsBootupMs": {
+          "median": 142,
+          "min": 140,
+          "max": 145,
+          "runs": [
+            140,
+            142,
+            145
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 532,
+          "min": 497,
+          "max": 551,
+          "runs": [
+            497,
+            551,
+            532
+          ]
+        },
+        "requestCount": {
+          "median": 22,
+          "min": 22,
+          "max": 22,
+          "runs": [
+            22,
+            22,
+            22
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "title": "Elements with visible text labels do not have matching accessible names.",
+          "score": 0
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0,
+          "displayValue": "Est savings of 11 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 80 ms"
+        }
+      ]
+    }
+  ]
+}

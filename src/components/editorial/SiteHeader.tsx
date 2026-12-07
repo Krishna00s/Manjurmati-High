@@ -160,10 +160,10 @@ export function SiteHeader() {
           <div className="flex justify-center pt-1 lg:pt-0">
             <Link
               href="/"
-              aria-label={`${SCHOOL_CONTENT.institutionName} Home`}
               className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)]"
             >
               <InstitutionalMark variant="hero" tone="light" />
+              <span className="sr-only"> — Home</span>
             </Link>
           </div>
 
@@ -251,10 +251,10 @@ export function SiteHeader() {
             <Link
               href="/"
               tabIndex={isSticky ? 0 : -1}
-              aria-label={`${SCHOOL_CONTENT.institutionName} Home`}
               className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
             >
               <InstitutionalMark variant="sticky" tone="dark" />
+              <span className="sr-only"> — Home</span>
             </Link>
           </div>
 

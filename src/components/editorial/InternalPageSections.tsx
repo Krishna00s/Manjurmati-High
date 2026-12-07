@@ -4,8 +4,8 @@ import type {
   InstitutionalStatementData,
   RelatedPageDestination,
 } from "@/content/school";
-import { withBasePath } from "@/lib/site/paths";
 import { CircleArrow } from "./CircleArrow";
+import { EditorialPicture } from "./EditorialPicture";
 import { SiteFooter } from "./SiteFooter";
 
 export type EditorialSurface =
@@ -44,14 +44,10 @@ export function InstitutionalPageHero({
       aria-label={heading}
       className="internal-hero-shell relative flex w-full items-end overflow-hidden bg-[var(--color-ink)]"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={withBasePath(banner.src)}
-        alt={banner.alt}
-        width={banner.width}
-        height={banner.height}
-        fetchPriority="high"
-        decoding="async"
+      <EditorialPicture
+        variant="hero"
+        priority
+        image={banner}
         className="hero-zoom-active absolute inset-0 h-full w-full object-cover object-center"
       />
 
@@ -70,7 +66,7 @@ export function InstitutionalPageHero({
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-2 max-w-[18ch] font-display text-[42px] font-normal uppercase leading-[1.06] tracking-[0.025em] text-[var(--color-white)] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] min-[390px]:text-[45px] min-[390px]:leading-[1.07] sm:text-[62px] md:text-[78px] lg:text-[90px] xl:text-[100px] xl:leading-[1.08]">
+        <h1 className="mt-2 max-w-[320px] font-display text-[42px] font-normal uppercase leading-[1.06] tracking-[0.025em] text-[var(--color-white)] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] min-[390px]:max-w-[360px] min-[390px]:text-[45px] min-[390px]:leading-[1.07] sm:max-w-[540px] sm:text-[62px] md:max-w-[700px] md:text-[78px] lg:max-w-[820px] lg:text-[90px] xl:max-w-[900px] xl:text-[100px] xl:leading-[1.08]">
           {heading}
         </h1>
       </div>
@@ -220,14 +216,9 @@ export function SquareFeature({
             }`}
           >
             <div className="aspect-square w-full max-w-[600px] overflow-hidden bg-[var(--color-mist)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={withBasePath(image.src)}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                loading="lazy"
-                decoding="async"
+              <EditorialPicture
+                image={image}
+                sizes="(min-width: 1024px) 600px, 94vw"
                 className="h-full w-full object-cover object-center"
               />
             </div>
@@ -315,14 +306,9 @@ export function AsymmetricPhotoFeature({
     >
       <div className="mx-auto mb-9 w-full max-w-[1360px] px-5 lg:hidden">
         <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={withBasePath(images.mainSquare.src)}
-            alt={images.mainSquare.alt}
-            width={images.mainSquare.width}
-            height={images.mainSquare.height}
-            loading="lazy"
-            decoding="async"
+          <EditorialPicture
+            image={images.mainSquare}
+            sizes="94vw"
             className="h-full w-full object-cover object-center"
           />
         </div>
@@ -333,14 +319,9 @@ export function AsymmetricPhotoFeature({
           <div className="col-span-4 -ml-10 min-[1360px]:-ml-[max(2.5rem,calc((100vw-1280px)/2))]">
             <div className="w-[300px] xl:w-[360px]">
               <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--color-mist)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(images.topLeft.src)}
-                  alt={images.topLeft.alt}
-                  width={images.topLeft.width}
-                  height={images.topLeft.height}
-                  loading="lazy"
-                  decoding="async"
+                <EditorialPicture
+                  image={images.topLeft}
+                  sizes="(min-width: 1280px) 360px, 300px"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -350,14 +331,9 @@ export function AsymmetricPhotoFeature({
           <div className="col-span-4 col-start-7 -mt-6">
             <div className="w-[240px] xl:w-[288px]">
               <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(images.topMid.src)}
-                  alt={images.topMid.alt}
-                  width={images.topMid.width}
-                  height={images.topMid.height}
-                  loading="lazy"
-                  decoding="async"
+                <EditorialPicture
+                  image={images.topMid}
+                  sizes="(min-width: 1280px) 288px, 240px"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -401,26 +377,16 @@ export function AsymmetricPhotoFeature({
 
             <div className="mt-10 grid grid-cols-2 gap-4 lg:hidden">
               <div className="aspect-[4/3] overflow-hidden bg-[var(--color-mist)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(images.topLeft.src)}
-                  alt={images.topLeft.alt}
-                  width={images.topLeft.width}
-                  height={images.topLeft.height}
-                  loading="lazy"
-                  decoding="async"
+                <EditorialPicture
+                  image={images.topLeft}
+                  sizes="46vw"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
               <div className="aspect-square overflow-hidden bg-[var(--color-mist)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(images.topMid.src)}
-                  alt={images.topMid.alt}
-                  width={images.topMid.width}
-                  height={images.topMid.height}
-                  loading="lazy"
-                  decoding="async"
+                <EditorialPicture
+                  image={images.topMid}
+                  sizes="46vw"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -434,14 +400,9 @@ export function AsymmetricPhotoFeature({
                 className="absolute inset-y-0 right-0 left-1/4 bg-[var(--color-ink)]"
               />
               <div className="relative z-10 aspect-square w-full max-w-[600px] overflow-hidden bg-[var(--color-ink)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(images.mainSquare.src)}
-                  alt={images.mainSquare.alt}
-                  width={images.mainSquare.width}
-                  height={images.mainSquare.height}
-                  loading="lazy"
-                  decoding="async"
+                <EditorialPicture
+                  image={images.mainSquare}
+                  sizes="600px"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -469,14 +430,9 @@ export function InstitutionalQuote({
     >
       <div className="mx-auto flex w-full max-w-[1060px] flex-col items-center px-5 text-center lg:px-10">
         <div className="h-[216px] w-[256px] overflow-hidden bg-[var(--color-mist)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={withBasePath(statement.portrait.src)}
-            alt={statement.portrait.alt}
-            width={statement.portrait.width}
-            height={statement.portrait.height}
-            loading="lazy"
-            decoding="async"
+          <EditorialPicture
+            image={statement.portrait}
+            sizes="256px"
             className="h-full w-full object-cover object-top"
           />
         </div>
@@ -532,14 +488,9 @@ export function PhotographicGrid({
                 className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
               >
                 <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={withBasePath(card.image.src)}
-                    alt={card.image.alt}
-                    width={card.image.width}
-                    height={card.image.height}
-                    loading="lazy"
-                    decoding="async"
+                  <EditorialPicture
+                    image={card.image}
+                    sizes="(min-width: 1024px) 410px, 94vw"
                     className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.025]"
                   />
                 </div>
@@ -598,14 +549,9 @@ export function RelatedPages({
                 className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
               >
                 <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={withBasePath(dest.image.src)}
-                    alt={dest.image.alt}
-                    width={dest.image.width}
-                    height={dest.image.height}
-                    loading="lazy"
-                    decoding="async"
+                  <EditorialPicture
+                    image={dest.image}
+                    sizes="(min-width: 1024px) 410px, 94vw"
                     className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.025]"
                   />
                 </div>

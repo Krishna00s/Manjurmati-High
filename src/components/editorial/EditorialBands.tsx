@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SCHOOL_CONTENT } from "@/content/school";
-import { withBasePath } from "@/lib/site/paths";
 import { CircleArrow } from "./CircleArrow";
+import { EditorialPicture } from "./EditorialPicture";
 import {
   AsymmetricPhotoFeature,
   InstitutionalQuote,
@@ -96,14 +96,9 @@ export function SchoolLifeBand() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <div className="aspect-square w-full max-w-[600px] overflow-hidden bg-[var(--color-ink)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={withBasePath(image.src)}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                loading="lazy"
-                decoding="async"
+              <EditorialPicture
+                image={image}
+                sizes="(min-width: 1024px) 600px, 94vw"
                 className="h-full w-full object-cover object-center"
               />
             </div>
@@ -173,14 +168,9 @@ export function ExtraCurricularBand() {
           {items.map((item) => (
             <article key={item.id} className="group flex flex-col">
               <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(item.image.src)}
-                  alt={item.image.alt}
-                  width={item.image.width}
-                  height={item.image.height}
-                  loading="lazy"
-                  decoding="async"
+                <EditorialPicture
+                  image={item.image}
+                  sizes="(min-width: 1024px) 410px, 94vw"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -222,14 +212,9 @@ export function AlumniVoicesBand() {
           {items.map((profile) => (
             <article key={profile.id} className="flex flex-col">
               <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={withBasePath(profile.portrait.src)}
-                  alt={profile.portrait.alt}
-                  width={profile.portrait.width}
-                  height={profile.portrait.height}
-                  loading="lazy"
-                  decoding="async"
+                <EditorialPicture
+                  image={profile.portrait}
+                  sizes="(min-width: 1024px) 300px, 94vw"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
@@ -275,14 +260,9 @@ export function LatestNewsBand() {
             <article key={notice.id}>
               {notice.image && (
                 <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={withBasePath(notice.image.src)}
-                    alt={notice.image.alt}
-                    width={notice.image.width}
-                    height={notice.image.height}
-                    loading="lazy"
-                    decoding="async"
+                  <EditorialPicture
+                    image={notice.image}
+                    sizes="(min-width: 1024px) 300px, 94vw"
                     className="h-full w-full object-cover"
                   />
                 </div>

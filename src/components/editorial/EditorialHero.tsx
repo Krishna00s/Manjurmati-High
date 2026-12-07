@@ -1,5 +1,5 @@
 import { SCHOOL_CONTENT } from "@/content/school";
-import { withBasePath } from "@/lib/site/paths";
+import { EditorialPicture } from "./EditorialPicture";
 
 /**
  * Band 0 — Full-viewport Institutional Opening Hero.
@@ -15,24 +15,12 @@ export function EditorialHero() {
       aria-label="Manjurmati High School Entrance"
       className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-start overflow-hidden bg-[var(--color-ink)] sm:justify-center"
     >
-      <picture>
-        {SCHOOL_CONTENT.heroPoster.mobileSrc && (
-          <source
-            media="(max-width: 639px)"
-            srcSet={withBasePath(SCHOOL_CONTENT.heroPoster.mobileSrc)}
-            type="image/webp"
-          />
-        )}
-        <img
-          src={withBasePath(SCHOOL_CONTENT.heroPoster.src)}
-          alt={SCHOOL_CONTENT.heroPoster.alt}
-          width={SCHOOL_CONTENT.heroPoster.width}
-          height={SCHOOL_CONTENT.heroPoster.height}
-          fetchPriority="high"
-          decoding="async"
-          className="hero-zoom-active absolute inset-0 h-full w-full object-cover object-center"
-        />
-      </picture>
+      <EditorialPicture
+        variant="hero"
+        priority
+        image={SCHOOL_CONTENT.heroPoster}
+        className="hero-zoom-active absolute inset-0 h-full w-full object-cover object-center"
+      />
 
       {/* Neutral gradient edge scrim preserving natural gate colours in the middle */}
       <div
