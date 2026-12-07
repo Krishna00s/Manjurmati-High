@@ -33,6 +33,8 @@ function percentile(values: readonly number[], p: number): number | null {
   return sorted[idx] ?? null;
 }
 
+const MAX_CONCURRENT_DECODES = 3;
+
 export class FrameScheduler {
   public readonly cache: FrameCache;
   public readonly compressedCache: CompressedBlobCache;
@@ -45,8 +47,10 @@ export class FrameScheduler {
   private dynamicConcurrency: number;
   private throughputHintMbps: number | null;
   private scrollVelocityFps = 0;
+  private lastScrollUpdateAt = 0;
 
   private targetIndex = 0;
+  private presentedIndex: number | null = null;
   private scrollDirection: -1 | 0 | 1 = 1;
   private readonly inFlight = new Map<number, InFlightRequest>();
   private readonly decodingBlobs = new Set<number>();
@@ -75,10 +79,10 @@ export class FrameScheduler {
     this.basePath = basePath;
     this.manifest = manifest;
     this.cache = new FrameCache(cacheCapacity);
-    this.compressedCache = new CompressedBlobCache(24_000_000);
+    this.compressedCache = new CompressedBlobCache(40_000_000);
     this.throughputHintMbps = initialThroughputMbps;
     this.dynamicConcurrency =
-      initialThroughputMbps !== null && initialThroughputMbps < 12 ? 2 : 3;
+      initialThroughputMbps !== null && initialThroughputMbps < 8 ? 4 : 6;
     this.wireMonitor = wireMonitor;
     this.wireBudgetBytes = wireBudgetBytes;
     this.callbacks = callbacks;
@@ -123,13 +127,20 @@ export class FrameScheduler {
     return percentile(this.decodeSamples, 0.95);
   }
 
-  seedFrame(index: number, bitmap: ImageBitmap, byteSize: number): void {
+  seedFrame(index: number, bitmap: ImageBitmap, byteSize: number, blob?: Blob): void {
     if (this.disposed) {
       bitmap.close();
       return;
     }
     this.uniqueRequested.add(index);
-    this.cache.set(index, bitmap, byteSize, this.targetIndex, this.scrollDirection);
+    if (blob) {
+      this.compressedCache.set(index, blob, true, this.targetIndex, this.scrollDirection);
+    }
+    if (index <= 10) {
+      this.cache.set(index, bitmap, byteSize, this.targetIndex, this.scrollDirection);
+    } else {
+      bitmap.close();
+    }
   }
 
   resetTier(
@@ -159,9 +170,16 @@ export class FrameScheduler {
     readonly anchorIndices: number[];
   } {
     const maxIndex = this.manifest.frame_count - 1;
-    const openingIndices = [0, 1, 2, 3, 4, 5].filter((i) => i <= maxIndex);
+    const openingIndices = [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => i <= maxIndex);
     const openingSet = new Set(openingIndices);
-    const rawAnchors: number[] = [];
+
+    // Progressive early S1 runway + distributed shot anchors S2..S12 (interleaved)
+    // so early scroll has zero gap while dynamic HTTP/2 pipelining warms up.
+    const earlyRunway = [12, 20, 32, 48, 72, 108, 160].map((src) =>
+      Math.min(maxIndex, Math.max(0, Math.round(src / this.manifest.source_frame_stride)))
+    );
+
+    const shotAnchors: number[] = [];
     for (let s = 1; s < SHOT_BOUNDARIES.length - 1; s += 1) {
       const startSrc = SHOT_BOUNDARIES[s]!;
       const endSrc = SHOT_BOUNDARIES[s + 1]!;
@@ -170,15 +188,21 @@ export class FrameScheduler {
         maxIndex,
         Math.max(0, Math.round(midSrc / this.manifest.source_frame_stride))
       );
-      if (!openingSet.has(tierIdx) && !rawAnchors.includes(tierIdx)) {
-        rawAnchors.push(tierIdx);
+      if (!openingSet.has(tierIdx) && !shotAnchors.includes(tierIdx)) {
+        shotAnchors.push(tierIdx);
       }
     }
 
-    // Interleave even/odd shot anchors so bounded startup preload spans the entire 49.45s arc first.
+    const interleavedShots: number[] = [];
+    for (let i = 0; i < shotAnchors.length; i += 2) interleavedShots.push(shotAnchors[i]!);
+    for (let i = 1; i < shotAnchors.length; i += 2) interleavedShots.push(shotAnchors[i]!);
+
     const anchorIndices: number[] = [];
-    for (let i = 0; i < rawAnchors.length; i += 2) anchorIndices.push(rawAnchors[i]!);
-    for (let i = 1; i < rawAnchors.length; i += 2) anchorIndices.push(rawAnchors[i]!);
+    for (const idx of [...earlyRunway.slice(0, 3), ...interleavedShots, ...earlyRunway.slice(3)]) {
+      if (!openingSet.has(idx) && !anchorIndices.includes(idx)) {
+        anchorIndices.push(idx);
+      }
+    }
 
     return { openingIndices, anchorIndices };
   }
@@ -236,7 +260,7 @@ export class FrameScheduler {
         if (this.disposed || externalSignal.aborted) return false;
 
         downloadedCount += 1;
-        this.compressedCache.set(idx, blob, isAnchor);
+        this.compressedCache.set(idx, blob, isAnchor, 0, 1);
 
         if (openingSet.has(idx) || idx === 0) {
           const tDec = performance.now();
@@ -263,9 +287,12 @@ export class FrameScheduler {
       }
     };
 
-    // Launch bounded concurrent workers immediately (4 HTTP/2 streams, ~2.8 MB soft target
-    // strictly under maxTotalStartupWireBytes ~5 MB) so frame 0 + opening buffer + spread anchors complete fast.
-    const softStartupTargetBytes = Math.min(2_800_000, maxTotalStartupWireBytes - 600_000);
+    // Launch bounded concurrent workers immediately (4 HTTP/2 streams, ~2.9 MB soft target
+    // strictly under maxTotalStartupWireBytes ~5 MB and wireBudgetBytes) so opening frames + anchors load fast.
+    const softStartupTargetBytes = Math.max(
+      900_000,
+      Math.min(2_900_000, this.wireBudgetBytes - 200_000, maxTotalStartupWireBytes - 600_000)
+    );
     const remaining = [...openingIndices, ...anchorIndices];
     let cursor = 0;
 
@@ -300,10 +327,113 @@ export class FrameScheduler {
     };
   }
 
+  private getEffectiveDeliveryRate(effectiveVelocityFps: number): {
+    stride: number;
+    leadOffset: number;
+    lookaheadCount: number;
+  } {
+    const avgLatency = this.averageFetchMs;
+    const effectiveFetchMs = Math.max(
+      45,
+      Math.min(
+        450,
+        avgLatency ??
+          (this.throughputHintMbps !== null && this.throughputHintMbps >= 20
+            ? 110
+            : 180)
+      )
+    );
+
+    if (
+      effectiveFetchMs > 260 ||
+      (this.throughputHintMbps !== null && this.throughputHintMbps < 8)
+    ) {
+      this.dynamicConcurrency = 4;
+    } else {
+      this.dynamicConcurrency = 6;
+    }
+
+    const deliveryFps = (1000 / effectiveFetchMs) * this.dynamicConcurrency;
+
+    if (effectiveVelocityFps <= deliveryFps * 1.15) {
+      return {
+        stride: 1,
+        leadOffset: 0,
+        lookaheadCount: 14,
+      };
+    }
+
+    // Fast scrub: aim downloads at predicted arrival window with bounded even stride
+    // so new frames land continuously at ~25-33 Hz instead of expiring in flight.
+    const leadOffset = Math.min(
+      36,
+      Math.max(
+        2,
+        Math.round(effectiveVelocityFps * Math.min(0.24, effectiveFetchMs / 1000) * 0.42)
+      )
+    );
+    const stride = Math.max(
+      2,
+      Math.min(10, Math.round(effectiveVelocityFps / Math.max(20, deliveryFps)))
+    );
+    return {
+      stride,
+      leadOffset,
+      lookaheadCount: 12,
+    };
+  }
+
+  private isWorthDecoding(index: number): boolean {
+    const dir = this.scrollDirection === 0 ? 1 : this.scrollDirection;
+    const aheadOfTarget = (index - this.targetIndex) * dir;
+    if (aheadOfTarget >= -4 && aheadOfTarget <= 20) return true;
+    // Also decode if this frame moves presentation strictly closer to targetIndex than what's on screen!
+    if (this.presentedIndex !== null) {
+      const aheadOfDrawn = (index - this.presentedIndex) * dir;
+      if (aheadOfDrawn > 0 && aheadOfTarget <= 20) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Called by the rAF presentation loop without overwriting the active smoothed scroll velocity.
+   */
+  notifyRenderDemand(
+    targetIndex: number,
+    direction: -1 | 0 | 1,
+    presentedIndex: number | null = null
+  ): void {
+    if (this.disposed || this.budgetTripped) return;
+    const now = performance.now();
+    if (now - this.lastScrollUpdateAt > 140) {
+      this.scrollVelocityFps *= 0.5;
+      if (this.scrollVelocityFps < 2) this.scrollVelocityFps = 0;
+    }
+    this.targetIndex = Math.min(
+      this.manifest.frame_count - 1,
+      Math.max(0, targetIndex)
+    );
+    if (presentedIndex !== null) {
+      this.presentedIndex = presentedIndex;
+    }
+    this.scrollDirection = direction;
+
+    this.pumpDecodeAhead();
+
+    if (
+      !this.cache.has(this.targetIndex) &&
+      !this.compressedCache.has(this.targetIndex) &&
+      !this.inFlight.has(this.targetIndex)
+    ) {
+      this.scheduleFetchQueue(this.scrollVelocityFps);
+    }
+  }
+
   requestAround(
     targetIndex: number,
     direction: -1 | 0 | 1,
-    velocityFramesPerSec = 0
+    velocityFramesPerSec = 0,
+    presentedIndex: number | null = null
   ): void {
     if (this.disposed || this.budgetTripped) return;
 
@@ -311,65 +441,89 @@ export class FrameScheduler {
       this.manifest.frame_count - 1,
       Math.max(0, targetIndex)
     );
+    if (presentedIndex !== null) {
+      this.presentedIndex = presentedIndex;
+    }
     this.scrollDirection = direction;
-    this.scrollVelocityFps = velocityFramesPerSec;
+    const cappedV = Math.min(600, Math.max(0, velocityFramesPerSec));
+    this.scrollVelocityFps =
+      this.lastScrollUpdateAt > 0
+        ? this.scrollVelocityFps * 0.55 + cappedV * 0.45
+        : cappedV;
+    this.lastScrollUpdateAt = performance.now();
     this.uniqueRequested.add(this.targetIndex);
 
-    // If compressed Blob cache already has the target frame, decode locally immediately (0 wire bytes)
-    if (!this.cache.has(this.targetIndex) && this.compressedCache.has(this.targetIndex)) {
-      void this.decodeFromCompressedCache(this.targetIndex);
-    }
+    this.pumpDecodeAhead();
+    this.scheduleFetchQueue(this.scrollVelocityFps);
+  }
 
-    // Adapt concurrency based on measured latency & scroll velocity
-    const avgLatency = this.averageFetchMs;
-    if (avgLatency !== null && avgLatency > 140) {
-      this.dynamicConcurrency = 2;
-    } else if (
-      this.scrollVelocityFps > 35 &&
-      (this.throughputHintMbps === null || this.throughputHintMbps >= 20)
-    ) {
-      this.dynamicConcurrency = 4;
-    } else {
-      this.dynamicConcurrency = 3;
-    }
+  private scheduleFetchQueue(effectiveVelocityFps: number): void {
+    const dir = this.scrollDirection === 0 ? 1 : this.scrollDirection;
+    const { stride, lookaheadCount } =
+      this.getEffectiveDeliveryRate(effectiveVelocityFps);
+    const effectiveFetchMs = Math.max(
+      45,
+      Math.min(
+        450,
+        this.averageFetchMs ??
+          (this.throughputHintMbps !== null && this.throughputHintMbps >= 20
+            ? 110
+            : 180)
+      )
+    );
+    const predictedLead =
+      stride > 1
+        ? Math.min(
+            85,
+            Math.max(
+              stride,
+              Math.round(effectiveVelocityFps * Math.min(0.4, effectiveFetchMs / 1000) * 0.72)
+            )
+          )
+        : 0;
 
-    // Generous hysteresis window prevents scheduler starvation from overly eager aborts
-    const staleThreshold = this.manifest.fps === 60 ? 28 : 16;
+    // Never cancel active forward in-flight requests along the scroll corridor (-160 .. +260):
+    // aborting mid-RTT wastes TCP/HTTP bandwidth, starves delivery, and prevents warm caching.
+    // Abort ONLY after major direction reversals or teleports far outside the active corridor.
     for (const [idx, req] of this.inFlight.entries()) {
       const elapsed = performance.now() - req.startedAt;
-      if (
-        idx !== this.targetIndex &&
-        Math.abs(idx - this.targetIndex) > staleThreshold &&
-        elapsed > 30
-      ) {
+      const ahead = (idx - this.targetIndex) * dir;
+      if (idx !== this.targetIndex && elapsed > 120 && (ahead < -160 || ahead > 300)) {
         req.controller.abort();
         this.inFlight.delete(idx);
         this.abortedCount += 1;
       }
     }
 
-    const dir = direction === 0 ? 1 : direction;
-    const lookaheadDepth =
-      avgLatency !== null && avgLatency > 140
-        ? 2
-        : this.scrollVelocityFps > 35
-          ? 4
-          : 2;
-
     const candidates: number[] = [];
-    if (!this.cache.has(this.targetIndex)) {
+    if (
+      stride === 1 ||
+      effectiveVelocityFps < 75 ||
+      this.compressedCache.has(this.targetIndex)
+    ) {
       candidates.push(this.targetIndex);
     }
-    for (let step = 1; step <= lookaheadDepth; step += 1) {
-      candidates.push(this.targetIndex + dir * step);
+
+    for (let step = 0; step < lookaheadCount; step += 1) {
+      const offset = predictedLead + step * stride;
+      if (offset === 0 && candidates.includes(this.targetIndex)) continue;
+      candidates.push(this.targetIndex + dir * offset);
     }
-    // Keep 1 opposite-direction frame only when stationary or slow reverse
-    if (this.scrollVelocityFps < 15) {
+
+    if (effectiveVelocityFps < 20) {
       candidates.push(this.targetIndex - dir);
     }
 
     const seen = new Set<number>();
     const nextQueue: number[] = [];
+    const wireRatio = this.wireMonitor.snapshot().wireBytes / Math.max(1, this.wireBudgetBytes);
+    const conservationRadius =
+      this.wireBudgetBytes >= 20_000_000 && wireRatio >= 0.72
+        ? this.manifest.fps === 60
+          ? 12
+          : 6
+        : 0;
+
     for (const candidate of candidates) {
       if (
         candidate >= 0 &&
@@ -377,19 +531,60 @@ export class FrameScheduler {
         !seen.has(candidate) &&
         !this.cache.has(candidate) &&
         !this.inFlight.has(candidate) &&
-        !this.decodingBlobs.has(candidate)
+        !this.decodingBlobs.has(candidate) &&
+        !this.compressedCache.has(candidate)
       ) {
-        seen.add(candidate);
-        if (this.compressedCache.has(candidate)) {
-          void this.decodeFromCompressedCache(candidate);
-        } else {
-          nextQueue.push(candidate);
+        if (
+          conservationRadius > 0 &&
+          this.hasCompressedNear(candidate, conservationRadius)
+        ) {
+          continue;
         }
+        seen.add(candidate);
+        nextQueue.push(candidate);
       }
     }
 
     this.queuedIndices = nextQueue;
     this.pumpQueue();
+  }
+
+  private hasCompressedNear(index: number, radius: number): boolean {
+    for (let d = 1; d <= radius; d += 1) {
+      if (this.compressedCache.has(index - d) || this.compressedCache.has(index + d)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Level 1 -> Level 2 proactive decode-ahead: decodes compressed blobs ahead of targetIndex
+   * into ImageBitmaps before presentation needs them (zero network traffic).
+   */
+  private pumpDecodeAhead(): void {
+    if (this.disposed || this.budgetTripped) return;
+    if (this.decodingBlobs.size >= MAX_CONCURRENT_DECODES) return;
+
+    const dir = this.scrollDirection === 0 ? 1 : this.scrollDirection;
+    const decodePlan: number[] = [this.targetIndex];
+    for (let s = 1; s <= 18; s += 1) {
+      decodePlan.push(this.targetIndex + dir * s);
+    }
+    decodePlan.push(this.targetIndex - dir, this.targetIndex - dir * 2);
+
+    for (const candidate of decodePlan) {
+      if (this.decodingBlobs.size >= MAX_CONCURRENT_DECODES) break;
+      if (
+        candidate >= 0 &&
+        candidate < this.manifest.frame_count &&
+        !this.cache.has(candidate) &&
+        !this.decodingBlobs.has(candidate) &&
+        this.compressedCache.has(candidate)
+      ) {
+        void this.decodeFromCompressedCache(candidate);
+      }
+    }
   }
 
   private async decodeFromCompressedCache(index: number): Promise<void> {
@@ -414,6 +609,7 @@ export class FrameScheduler {
       this.callbacks.onStateChanged?.();
     } finally {
       this.decodingBlobs.delete(index);
+      this.pumpDecodeAhead();
     }
   }
 
@@ -500,13 +696,28 @@ export class FrameScheduler {
 
       this.fetchLatenciesMs.push(fetchElapsed);
       if (this.fetchLatenciesMs.length > 24) this.fetchLatenciesMs.shift();
-      this.compressedCache.set(index, blob, false);
+      this.compressedCache.set(
+        index,
+        blob,
+        false,
+        this.targetIndex,
+        this.scrollDirection
+      );
 
       const postFetchSnap = this.wireMonitor.snapshot();
       if (postFetchSnap.wireBytes >= this.wireBudgetBytes) {
         this.tripBudget(
           `Session wire budget reached (${(postFetchSnap.wireBytes / 1e6).toFixed(2)} MB / ${(this.wireBudgetBytes / 1e6).toFixed(1)} MB)`
         );
+        return;
+      }
+
+      this.consecutiveStalls = 0;
+
+      // Decode immediately whenever within active window or strictly advancing presentation
+      // closer to targetIndex; otherwise keep Blob warm in CompressedBlobCache.
+      if (!this.isWorthDecoding(index)) {
+        this.pumpDecodeAhead();
         return;
       }
 
@@ -524,7 +735,6 @@ export class FrameScheduler {
       if (this.decodeSamples.length > 40) {
         this.decodeSamples.shift();
       }
-      this.consecutiveStalls = 0;
 
       this.cache.set(
         index,
@@ -534,6 +744,7 @@ export class FrameScheduler {
         this.scrollDirection
       );
       this.callbacks.onFrameReady(index);
+      this.pumpDecodeAhead();
     } catch (error) {
       if (
         controller.signal.aborted ||

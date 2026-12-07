@@ -30,12 +30,13 @@ const MAX_60FPS_DRAW_P95_MS = 18.5;
 export interface BenchmarkOutcome {
   readonly metrics: BenchmarkMetrics;
   readonly selectedTier: CinematicTier | null;
-  readonly seededFrames: Map<number, { bitmap: ImageBitmap; byteSize: number }>;
+  readonly seededFrames: Map<number, { bitmap: ImageBitmap; blob: Blob; byteSize: number }>;
 }
 
 interface SampleFrameResult {
   readonly index: number;
   readonly bitmap: ImageBitmap;
+  readonly blob: Blob;
   readonly byteSize: number;
   readonly fetchMs: number;
   readonly decodeMs: number;
@@ -121,6 +122,7 @@ async function fetchAndDecodeSample(
       return {
         index,
         bitmap,
+        blob,
         byteSize: blob.size,
         fetchMs,
         decodeMs,
@@ -351,10 +353,14 @@ export async function runAdaptiveBenchmark(
           closeSampleList(samples30);
           const seeded = new Map<
             number,
-            { bitmap: ImageBitmap; byteSize: number }
+            { bitmap: ImageBitmap; blob: Blob; byteSize: number }
           >();
           for (const s of samples60) {
-            seeded.set(s.index, { bitmap: s.bitmap, byteSize: s.byteSize });
+            seeded.set(s.index, {
+              bitmap: s.bitmap,
+              blob: s.blob,
+              byteSize: s.byteSize,
+            });
           }
           return {
             selectedTier: "60fps",
@@ -388,9 +394,16 @@ export async function runAdaptiveBenchmark(
       samples60 = [];
     }
 
-    const seeded30 = new Map<number, { bitmap: ImageBitmap; byteSize: number }>();
+    const seeded30 = new Map<
+      number,
+      { bitmap: ImageBitmap; blob: Blob; byteSize: number }
+    >();
     for (const s of samples30) {
-      seeded30.set(s.index, { bitmap: s.bitmap, byteSize: s.byteSize });
+      seeded30.set(s.index, {
+        bitmap: s.bitmap,
+        blob: s.blob,
+        byteSize: s.byteSize,
+      });
     }
     return {
       selectedTier: "30fps",

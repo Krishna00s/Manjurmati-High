@@ -77,7 +77,8 @@ function getStartupDeadlineMs(): number {
 
 function getCacheCapacityForTier(tier: CinematicTier): number {
   const mem = getDeviceMemoryGb();
-  return tier === "60fps" && (mem === null || mem >= 8) ? 10 : 8;
+  const hasHeadroom = mem === null || mem >= 8;
+  return tier === "60fps" ? (hasHeadroom ? 18 : 14) : hasHeadroom ? 14 : 10;
 }
 
 function getForcedModeParam(): PresentationMode | null {
@@ -175,6 +176,8 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
   const lastDrawMsRef = useRef<number | null>(null);
   const drawSamplesRef = useRef<number[]>([]);
   const lastDowngradeAtRef = useRef(0);
+  const lastDiagPublishedAtRef = useRef(0);
+  const canvasNeedsRedrawRef = useRef(true);
   const budgetExceededRef = useRef(false);
   const benchmarkRef = useRef<BenchmarkMetrics | null>(null);
   const fallbackReasonRef = useRef<string | null>(null);
@@ -266,6 +269,12 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       const sourceFrame = sourceTimeToSourceFrame(sourceTime, duration, SOURCE_FPS, SOURCE_FRAME_COUNT);
       const wireSnap = wireMonitorRef.current?.snapshot();
 
+      const manifest = activeMode === "editorial" ? null : manifestsRef.current[activeMode];
+      const targetFrameIndex = manifest
+        ? sourceTimeToFrameIndex(sourceTime, manifest.fps, manifest.frame_count, duration)
+        : sourceFrame;
+      const scheduler = schedulerRef.current;
+
       stageEl.setAttribute("data-cinematic-mode", activeMode);
       stageEl.setAttribute("data-cinematic-loader-stage", loaderRef.current.stage);
       stageEl.setAttribute(
@@ -275,10 +284,17 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       stageEl.setAttribute("data-cinematic-progress", progressRef.current.toFixed(4));
       stageEl.setAttribute("data-cinematic-time", sourceTime.toFixed(3));
       stageEl.setAttribute("data-cinematic-frame", String(sourceFrame));
+      stageEl.setAttribute("data-cinematic-target-frame", String(targetFrameIndex));
       stageEl.setAttribute(
         "data-cinematic-drawn-frame",
         drawnFrameRef.current === null ? "" : String(drawnFrameRef.current)
       );
+      stageEl.setAttribute("data-cinematic-cache-size", String(scheduler?.cache.size ?? 0));
+      stageEl.setAttribute(
+        "data-cinematic-compressed-count",
+        String(scheduler?.compressedCache.size ?? 0)
+      );
+      stageEl.setAttribute("data-cinematic-aborted", String(scheduler?.abortedCount ?? 0));
       stageEl.setAttribute("data-cinematic-wire-bytes", String(wireSnap?.wireBytes ?? 0));
       stageEl.setAttribute(
         "data-cinematic-processed-bytes",
@@ -301,8 +317,14 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     return recent.length;
   }, []);
 
-  const publishDiagnostics = useCallback(() => {
-    const activeMode = modeRef.current;
+  const publishDiagnostics = useCallback(
+    (force = false) => {
+      if (process.env.NODE_ENV !== "development") return;
+      const now = performance.now();
+      if (!force && now - lastDiagPublishedAtRef.current < 90) return;
+      lastDiagPublishedAtRef.current = now;
+
+      const activeMode = modeRef.current;
     const manifest = activeMode === "editorial" ? null : manifestsRef.current[activeMode];
     const duration = getActiveDuration();
     const sourceTime = progressToSourceTime(progressRef.current, duration);
@@ -383,7 +405,9 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
       benchmark: benchmarkRef.current,
       fallbackReason: fallbackReasonRef.current,
     });
-  }, [computeAchievedPresentFps, getActiveDuration]);
+    },
+    [computeAchievedPresentFps, getActiveDuration]
+  );
 
   const resizeCanvasForTier = useCallback((nextMode: CinematicTier | null) => {
     const canvas = canvasRef.current;
@@ -411,6 +435,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
       canvas.height = targetH;
+      canvasNeedsRedrawRef.current = true;
       dirtyRef.current = true;
     }
   }, []);
@@ -588,7 +613,11 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
           let drawnIndex = targetIndex;
 
           if (!bitmap) {
-            scheduler.requestAround(targetIndex, directionRef.current, 0);
+            scheduler.notifyRenderDemand(
+              targetIndex,
+              directionRef.current,
+              drawnFrameRef.current
+            );
             const nearest = scheduler.cache.findNearest(
               targetIndex,
               directionRef.current,
@@ -598,9 +627,18 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
               bitmap = nearest.bitmap;
               drawnIndex = nearest.index;
             }
+          } else {
+            scheduler.notifyRenderDemand(
+              targetIndex,
+              directionRef.current,
+              drawnIndex
+            );
           }
 
-          if (bitmap) {
+          if (
+            bitmap &&
+            (drawnFrameRef.current !== drawnIndex || canvasNeedsRedrawRef.current)
+          ) {
             const ctx = canvas.getContext("2d", { alpha: false });
             if (ctx) {
               const drawStart = performance.now();
@@ -617,6 +655,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
                 presentationTimestampsRef.current.push(performance.now());
               }
               drawnFrameRef.current = drawnIndex;
+              canvasNeedsRedrawRef.current = false;
               setHasDrawnFrame(true);
             }
           }
@@ -690,7 +729,10 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         manifestsRef.current = { "30fps": manifest30, "60fps": manifest60 };
 
         let selectedTier: CinematicTier | null = null;
-        let seededFrames = new Map<number, { bitmap: ImageBitmap; byteSize: number }>();
+        let seededFrames = new Map<
+          number,
+          { bitmap: ImageBitmap; blob: Blob; byteSize: number }
+        >();
 
         if (forcedMode === "60fps" || forcedMode === "30fps") {
           selectedTier = manifestsRef.current[forcedMode] ? forcedMode : "30fps";
@@ -781,7 +823,7 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
         );
 
         for (const [idx, item] of seededFrames.entries()) {
-          scheduler.seedFrame(idx, item.bitmap, item.byteSize);
+          scheduler.seedFrame(idx, item.bitmap, item.byteSize, item.blob);
         }
         schedulerRef.current = scheduler;
 
@@ -900,7 +942,8 @@ export default function CinematicEngine({ stageId }: CinematicEngineProps) {
               schedulerRef.current.requestAround(
                 targetIndex,
                 directionRef.current,
-                velocity
+                velocity,
+                drawnFrameRef.current
               );
               dirtyRef.current = true;
             }
