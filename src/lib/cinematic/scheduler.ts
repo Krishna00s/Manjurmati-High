@@ -517,11 +517,34 @@ export class FrameScheduler {
     const seen = new Set<number>();
     const nextQueue: number[] = [];
     const wireRatio = this.wireMonitor.snapshot().wireBytes / Math.max(1, this.wireBudgetBytes);
+    const isProductionBudget = this.wireBudgetBytes >= 20_000_000;
+
+    if (isProductionBudget && wireRatio >= 0.88) {
+      // Conservation ceiling: preserve session playback indefinitely from the 40 MB compressed buffer
+      // instead of tripping editorial fallback during repeat scrolls; allow endpoint settle & calm rests.
+      const atBoundary =
+        this.targetIndex <= 12 || this.targetIndex >= this.manifest.frame_count - 12;
+      if (
+        wireRatio < 0.95 &&
+        (effectiveVelocityFps < 35 || atBoundary) &&
+        !this.cache.has(this.targetIndex) &&
+        !this.inFlight.has(this.targetIndex) &&
+        !this.decodingBlobs.has(this.targetIndex) &&
+        !this.compressedCache.has(this.targetIndex) &&
+        (atBoundary || !this.hasCompressedNear(this.targetIndex, this.manifest.fps === 60 ? 20 : 12))
+      ) {
+        nextQueue.push(this.targetIndex);
+      }
+      this.queuedIndices = nextQueue;
+      this.pumpQueue();
+      return;
+    }
+
     const conservationRadius =
-      this.wireBudgetBytes >= 20_000_000 && wireRatio >= 0.72
+      isProductionBudget && wireRatio >= 0.65
         ? this.manifest.fps === 60
-          ? 12
-          : 6
+          ? 20
+          : 12
         : 0;
 
     for (const candidate of candidates) {
