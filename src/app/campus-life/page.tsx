@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import { ExtraCurricularBand } from "@/components/editorial/EditorialBands";
+import {
+  AsymmetricPhotoFeature,
+  EditorialIntroduction,
+  InstitutionalPageFooter,
+  InstitutionalPageHero,
+  RelatedPages,
+  SquareFeature,
+} from "@/components/editorial/InternalPageSections";
+import { SiteHeader } from "@/components/editorial/SiteHeader";
+import { SCHOOL_CONTENT } from "@/content/school";
+
+const pageData = SCHOOL_CONTENT.pages.campusLife;
+
+export const metadata: Metadata = {
+  title: pageData.title,
+  description: pageData.metaDescription,
+  openGraph: {
+    title: `${pageData.title} | ${SCHOOL_CONTENT.institutionName}`,
+    description: pageData.metaDescription,
+  },
+};
+
+export default function CampusLifePage() {
+  return (
+    <main className="relative bg-[var(--color-paper)] text-[var(--color-ink)]">
+      <SiteHeader />
+
+      <InstitutionalPageHero
+        eyebrow={pageData.eyebrow}
+        heading={pageData.heroHeading}
+        banner={pageData.heroBanner}
+      />
+
+      <EditorialIntroduction statement={pageData.introStatement} />
+
+      <SquareFeature
+        heading={pageData.communityFeature.heading}
+        subheading={pageData.communityFeature.subheading}
+        paragraphs={pageData.communityFeature.paragraphs}
+        image={pageData.communityFeature.image}
+        imagePosition="left"
+        surface="white"
+      />
+
+      <AsymmetricPhotoFeature
+        heading={pageData.groundsFeature.heading}
+        subheading={pageData.groundsFeature.subheading}
+        paragraphs={pageData.groundsFeature.paragraphs}
+        images={pageData.groundsFeature.images}
+        surface="lab-sage"
+        ctaLabel="Visit the Campus"
+        ctaHref="/contact"
+      />
+
+      {/* Code-ready Extra-curricular band kept unpublished cleanly until verified activities arrive */}
+      <ExtraCurricularBand />
+
+      <RelatedPages
+        destinations={[
+          SCHOOL_CONTENT.relatedDestinations.education,
+          SCHOOL_CONTENT.relatedDestinations.heritage,
+          SCHOOL_CONTENT.relatedDestinations.admissions,
+        ]}
+        surface="paper"
+      />
+
+      <InstitutionalPageFooter />
+    </main>
+  );
+}

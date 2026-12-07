@@ -1,0 +1,19 @@
+# Editorial-only deployment optimization: exclude large cinematic frame sequences
+# (Reversible: remove this entry and set EDITORIAL_ONLY_DEPLOY=false when re-enabling cinematic mode)
+public/media/cinematic
+
+# Build outputs & local caches
+node_modules
+.next
+.next-pages
+.pages-build-stash
+.pages-build-staging
+out
+dist
+
+# Heavy documentation archives, raw footage & verification screenshots
+Docs/*.mov
+Docs/*.zip
+Docs/run-*
+Docs/winchester-*
+Docs/Revised

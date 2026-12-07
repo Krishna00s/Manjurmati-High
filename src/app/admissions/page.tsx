@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import {
+  EditorialIntroduction,
+  EditorialTextBlock,
+  InstitutionalPageFooter,
+  InstitutionalPageHero,
+  PhotographicGrid,
+  RelatedPages,
+} from "@/components/editorial/InternalPageSections";
+import { SiteHeader } from "@/components/editorial/SiteHeader";
+import { SCHOOL_CONTENT } from "@/content/school";
+
+const pageData = SCHOOL_CONTENT.pages.admissions;
+
+export const metadata: Metadata = {
+  title: pageData.title,
+  description: pageData.metaDescription,
+  openGraph: {
+    title: `${pageData.title} | ${SCHOOL_CONTENT.institutionName}`,
+    description: pageData.metaDescription,
+  },
+};
+
+export default function AdmissionsPage() {
+  return (
+    <main className="relative bg-[var(--color-paper)] text-[var(--color-ink)]">
+      <SiteHeader />
+
+      <InstitutionalPageHero
+        eyebrow={pageData.eyebrow}
+        heading={pageData.heroHeading}
+        banner={pageData.heroBanner}
+      />
+
+      <EditorialIntroduction statement={pageData.introStatement} />
+
+      <PhotographicGrid
+        id="admissions-pathways"
+        heading={SCHOOL_CONTENT.admissions.heading}
+        items={SCHOOL_CONTENT.admissions.pathways}
+        surface="white"
+      />
+
+      <EditorialTextBlock
+        id="office-guidance"
+        heading={pageData.officeGuidance.heading}
+        paragraphs={pageData.officeGuidance.paragraphs}
+        surface="mist"
+      />
+
+      <RelatedPages
+        destinations={[
+          SCHOOL_CONTENT.relatedDestinations.contact,
+          SCHOOL_CONTENT.relatedDestinations.education,
+          SCHOOL_CONTENT.relatedDestinations.campusLife,
+        ]}
+        surface="paper"
+      />
+
+      <InstitutionalPageFooter />
+    </main>
+  );
+}

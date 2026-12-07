@@ -1,27 +1,98 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Libre_Baskerville } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SCHOOL_CONTENT } from "@/content/school";
 
-const libreBaskerville = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+const cormorantGaramond = localFont({
+  src: [
+    {
+      path: "../fonts/cormorant-garamond-latin-300-normal.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../fonts/cormorant-garamond-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/cormorant-garamond-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../fonts/cormorant-garamond-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/cormorant-garamond-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const libreBaskerville = localFont({
+  src: [
+    {
+      path: "../fonts/libre-baskerville-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/libre-baskerville-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../fonts/libre-baskerville-latin-700-normal.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-serif",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: [
+    {
+      path: "../fonts/inter-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/inter-latin-500-normal.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../fonts/inter-latin-600-normal.woff2",
+      weight: "600",
+      style: "normal",
+    },
+  ],
   variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: SCHOOL_CONTENT.institutionName,
+  title: {
+    default: SCHOOL_CONTENT.institutionName,
+    template: `%s | ${SCHOOL_CONTENT.institutionName}`,
+  },
   description: SCHOOL_CONTENT.metaDescription,
-  // Temporary preview guard while hosted on GitHub Pages prior to public launch.
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SCHOOL_CONTENT.institutionName,
+    title: SCHOOL_CONTENT.institutionName,
+    description: SCHOOL_CONTENT.metaDescription,
+  },
+  // Staging indexing guard remains active until public launch authorization.
   robots: {
     index: false,
     follow: false,
@@ -51,14 +122,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${libreBaskerville.variable} ${inter.variable}`}
+      className={`${cormorantGaramond.variable} ${libreBaskerville.variable} ${inter.variable}`}
     >
       <body className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] selection:bg-[var(--color-cobalt)] selection:text-[var(--color-white)]">
         <a
-          href="#editorial-arrival"
+          href="#main-content"
           className="sr-only sr-only-focusable text-sm font-medium tracking-wide"
         >
-          Skip to school overview
+          Skip to main content
         </a>
         {children}
       </body>
