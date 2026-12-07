@@ -17,15 +17,15 @@ const BENCHMARK_MAX_BYTES = 1_000_000; // 1 MB provisional sample cap
 // Thresholds calibrated for dual-1080p tiers (1080p/30fps ~200 KB/f, 1080p/60fps ~136 KB/f,
 // 7.91 MiB decoded RGBA per frame in either tier).
 const MIN_30FPS_THROUGHPUT_MBPS = 5.0;
-const MIN_60FPS_THROUGHPUT_MBPS = 15.0;
+const MIN_60FPS_THROUGHPUT_MBPS = 35.0;
 // createImageBitmap runs off the main thread with bounded concurrency (3 workers).
-// Calibrated on real 1080p WebPs (avg ~136-200 KB; cold first-frame decode ~20-32ms).
+// High-quality 1080p/30fps (~200 KB/f) is the default desktop tier; 60fps enhancement requires verified headroom.
 const MAX_30FPS_DECODE_MEDIAN_MS = 25;
 const MAX_30FPS_DECODE_P95_MS = 45;
 const MAX_30FPS_DRAW_P95_MS = 35;
-const MAX_60FPS_DECODE_MEDIAN_MS = 14;
-const MAX_60FPS_DECODE_P95_MS = 24;
-const MAX_60FPS_DRAW_P95_MS = 18.5;
+const MAX_60FPS_DECODE_MEDIAN_MS = 10;
+const MAX_60FPS_DECODE_P95_MS = 18;
+const MAX_60FPS_DRAW_P95_MS = 17.5;
 
 export interface BenchmarkOutcome {
   readonly metrics: BenchmarkMetrics;
@@ -306,21 +306,23 @@ export async function runAdaptiveBenchmark(
       };
     }
 
-    // Step 2: Probe 1080p/60fps only when optional hardware hints + measured 30fps throughput show headroom.
-    // NetworkInformation.downlink is treated as an advisory hint only; measured throughput governs.
+    // Step 2: Retain 1080p/60fps as an optional adaptive enhancement ONLY when strict hardware
+    // and sustained ultra-high bandwidth (>= 35 Mbps across 3 spread frames) justify it.
+    // Otherwise high-quality 1080p/30fps remains the default desktop experience.
     const hintsAllow60 =
       manifests["60fps"] !== null &&
       (deviceHints.deviceMemoryGb === null || deviceHints.deviceMemoryGb >= 8) &&
       (deviceHints.hardwareConcurrency === null ||
-        deviceHints.hardwareConcurrency >= 4) &&
+        deviceHints.hardwareConcurrency >= 8) &&
       deviceHints.effectiveType !== "3g" &&
-      (throughput30Mbps === null || throughput30Mbps >= MIN_60FPS_THROUGHPUT_MBPS);
+      throughput30Mbps !== null &&
+      throughput30Mbps >= MIN_60FPS_THROUGHPUT_MBPS;
 
     if (hintsAllow60 && manifests["60fps"]) {
       const batch60 = await fetchAndDecodeSample(
         manifests["60fps"].basePath,
         manifests["60fps"].manifest,
-        [0, 1800],
+        [0, 900, 2100],
         controller.signal,
         transferTracker
       );
@@ -346,7 +348,7 @@ export async function runAdaptiveBenchmark(
           (decode60Median === null || decode60Median <= MAX_60FPS_DECODE_MEDIAN_MS) &&
           (decode60P95 === null || decode60P95 <= MAX_60FPS_DECODE_P95_MS) &&
           (draw60P95 === null || draw60P95 <= MAX_60FPS_DRAW_P95_MS) &&
-          droppedOver16 <= 1 &&
+          droppedOver16 === 0 &&
           (throughput60Mbps === null || throughput60Mbps >= MIN_60FPS_THROUGHPUT_MBPS);
 
         if (viable60) {
