@@ -98,7 +98,7 @@ export function DiscoveryCarousel({
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[var(--color-ink)]/85 via-[var(--color-ink)]/40 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/72 via-black/28 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-[var(--color-white)]">
                 <p className="font-ui-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-paper)]/85">

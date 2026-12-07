@@ -276,11 +276,10 @@ export const SCHOOL_CONTENT = {
 
   educationFeature: {
     heading: "A MANJURMATI EDUCATION",
-    subheading: "Classrooms, laboratory study, and daily academic work",
+    subheading: "Classrooms and Atal Tinkering Lab study",
     paragraphs: [
-      "Teaching at Manjurmati High School takes place across two-storey classroom wings framing the courtyard at Mahadev Ashram in Lohardaga.",
-      "Alongside regular lessons leading toward annual secondary board examinations, students have access to the campus Atal Tinkering Lab established under the NITI Aayog Atal Innovation Mission.",
-      "Inside the laboratory and science rooms, students examine astronomical instruments, geometric solids, working irrigation prototypes, and programmable robotics apparatus.",
+      "Daily teaching spans the classroom wings and the campus Atal Tinkering Lab established under NITI Aayog's Atal Innovation Mission.",
+      "Inside the laboratory, students work directly with robotics kits, irrigation models, geometric solids, and an astronomical telescope.",
     ],
     ctaLabel: "A Manjurmati Education",
     ctaHref: "/education",
@@ -312,8 +311,8 @@ export const SCHOOL_CONTENT = {
   schoolLifeFeature: {
     heading: "LIFE AT MANJURMATI",
     paragraphs: [
-      "Manjurmati High School serves co-educational day scholars travelling in daily from Lohardaga and nearby settlements.",
-      "Mornings gather students into the central courtyard between the academic blocks before lessons move into upstairs balconies, ground-floor verandas, and science rooms.",
+      "Manjurmati High School serves co-educational day scholars arriving daily from across Lohardaga and neighbouring settlements.",
+      "Morning courtyard gatherings open each school day before lessons move into shaded ground-floor verandas, upstairs rooms, and science workbenches.",
     ],
     links: [
       { label: "Life at Manjurmati", href: "/campus-life" },
@@ -420,56 +419,55 @@ export const SCHOOL_CONTENT = {
     heritage: {
       title: "History",
       metaDescription:
-        "History and campus setting of Manjurmati High School, established on 17 January 1971 at Mahadev Ashram, Lohardaga.",
+        "History of Manjurmati High School, established on 17 January 1971 at Mahadev Ashram, Lohardaga.",
       eyebrow: "Welcome",
       heroHeading: "History",
       heroBanner: {
         src: "/media/editorial/banner-heritage.webp",
         width: 1600,
         height: 800,
-        alt: "Central stone courtyard walkway flanked by two-storey academic wings toward the courtyard shrine portico at Manjurmati High School",
+        alt: "Central courtyard walkway flanked by two-storey academic wings at Manjurmati High School",
       },
       introStatement:
         "Manjurmati High School was established on 17 January 1971 at Mahadev Ashram, Lohardaga.",
       identityFeature: {
-        heading: "Establishment and Institutional Identity",
-        subheading: "Mahadev Ashram, Lohardaga",
+        heading: "Since 1971",
+        subheading: undefined as string | undefined,
         paragraphs: [
-          "At the main iron entrance gate, the bilingual signboard records the founding date of 17 January 1971 together with permanent recognition for Manjurmati High School.",
-          "The campus stands at Mahadev Ashram in Lohardaga, where two-storey academic blocks frame an open central courtyard and shaded verandas.",
+          "The gatehouse signboard records permanent institutional recognition and the school's founding year.",
+          "Further historical records and archival family photographs will be published here as school documentation is assembled.",
         ],
         image: {
           src: "/media/editorial/feature-shrine-11.webp",
           width: 960,
           height: 960,
-          alt: "Courtyard walkway between Manjurmati High School classroom blocks looking toward the courtyard portico",
+          alt: "Courtyard walkway between Manjurmati High School wings looking toward the campus portico",
         },
       },
       architectureFeature: {
-        heading: "The Campus Setting",
-        subheading: "Two-storey academic blocks around a central courtyard",
+        heading: "Campus Grounds",
+        subheading: undefined as string | undefined,
         paragraphs: [
-          "Painted in cobalt blue, white, and sage plaster, the ground-floor pillars, iron window grilles, and upstairs balconies organize classrooms around shared light and air.",
-          "Further verified historical documents and archival photographs will be incorporated directly into this record as family and school archives are assembled.",
+          "Academic blocks surround an open courtyard connected by covered walkways and first-floor balconies.",
         ],
         images: {
           topLeft: {
             src: "/media/editorial/campus-terrace-43.webp",
             width: 720,
             height: 540,
-            alt: "Upper terrace balcony overlooking the two-storey classroom wing and campus palm trees",
+            alt: "Upper terrace balcony overlooking the classroom wing and campus palm trees",
           },
           topMid: {
             src: "/media/editorial/feature-window-43.webp",
             width: 720,
             height: 540,
-            alt: "Wrought-iron window grille framing the green school grounds",
+            alt: "Classroom wrought-iron grille looking out toward the courtyard trees",
           },
           mainSquare: {
             src: "/media/editorial/admissions-information.webp",
             width: 800,
             height: 800,
-            alt: "Cobalt and brass entrance gates opening from Mahadev Ashram into the school courtyard",
+            alt: "Cobalt blue and brass entrance gates opening into the school grounds",
           },
         },
       },
@@ -478,37 +476,36 @@ export const SCHOOL_CONTENT = {
     education: {
       title: "A Manjurmati Education",
       metaDescription:
-        "Classroom instruction and hands-on learning inside the Atal Tinkering Lab at Manjurmati High School, Lohardaga.",
+        "Classrooms and Atal Tinkering Lab work at Manjurmati High School, Lohardaga.",
       eyebrow: "Academics",
       heroHeading: "A Manjurmati Education",
       heroBanner: {
         src: "/media/editorial/banner-education.webp",
         width: 1600,
         height: 800,
-        alt: "Interior of the science and Atal Tinkering Lab room with blue curtains, wall charts, and instrument benches",
+        alt: "Interior of the science and Atal Tinkering Lab room with blue curtains and wall charts",
       },
       introStatement:
-        "Everyday classroom lessons sit alongside practical observation and model building in the school science rooms and Atal Tinkering Lab.",
+        "Classroom instruction is paired with practical observation and model building in the Atal Tinkering Lab.",
       classroomFeature: {
-        heading: "Classroom Environment",
-        subheading: "Study rooms across two floors",
+        heading: "Classrooms",
+        subheading: undefined as string | undefined,
         paragraphs: [
-          "Academic rooms open off the verandas and upstairs walkways overlooking the central courtyard.",
-          "Wall diagrams covering human anatomy, earth sciences, and general inquiry anchor visual explanation alongside regular desk study.",
+          "Subject wall diagrams and demonstration desks accompany regular classroom instruction across the academic wings.",
         ],
         image: {
-          src: "/media/editorial/education-main.webp",
-          width: 1080,
-          height: 1080,
-          alt: "Classroom laboratory space with educational wall posters, refracting telescope, and apparatus tables",
+          src: "/media/editorial/feature-charts-11.webp",
+          width: 960,
+          height: 960,
+          alt: "Classroom wall science diagrams above wooden geometric solids and refracting telescope",
         },
       },
       atlFeature: {
         heading: "Atal Tinkering Lab",
         subheading: "Atal Innovation Mission · NITI Aayog",
         paragraphs: [
-          "Manjurmati High School houses a designated Atal Tinkering Lab recorded on the exterior AIM and NITI Aayog plaque at Mahadev Ashram.",
-          "Inside the laboratory, workbenches carry articulated robotics arms, wheeled Arduino ultrasonic prototypes, student water irrigation models, astronomical optics, and wooden geometric solids.",
+          "Recognised by the AIM and NITI Aayog wall plaque at the campus entrance, the Atal Tinkering Lab provides apparatus for applied experimentation.",
+          "Lab tables hold articulated robotics arms, Arduino ultrasonic vehicles, student irrigation models, optical instruments, and wooden geometric solids.",
         ],
         images: {
           topLeft: {
@@ -521,7 +518,7 @@ export const SCHOOL_CONTENT = {
             src: "/media/editorial/feature-plaque-11.webp",
             width: 800,
             height: 800,
-            alt: "Black stone Atal Tinkering Labs AIM NITI Aayog plaque mounted at Manjurmati High School",
+            alt: "Atal Tinkering Labs AIM NITI Aayog plaque mounted at Manjurmati High School",
           },
           mainSquare: {
             src: "/media/editorial/feature-robotics-11.webp",
@@ -534,7 +531,7 @@ export const SCHOOL_CONTENT = {
       instrumentsFeature: {
         heading: "Practical Inquiry",
         paragraphs: [
-          "Working physical apparatus gives pupils direct contact with measurement, mechanical assembly, spatial geometry, and field observation.",
+          "Students engage directly with measurement, mechanical assembly, geometry, and basic astronomical observation.",
         ],
         image: {
           src: "/media/editorial/feature-astronomy-11.webp",
@@ -548,23 +545,23 @@ export const SCHOOL_CONTENT = {
     campusLife: {
       title: "Life at Manjurmati",
       metaDescription:
-        "Daily campus life, courtyards, verandas, and shared school spaces at Manjurmati High School, Mahadev Ashram, Lohardaga.",
+        "School life, courtyard arrival, and shared spaces at Manjurmati High School, Lohardaga.",
       eyebrow: "School Life",
       heroHeading: "Life at Manjurmati",
       heroBanner: {
         src: "/media/editorial/banner-campus-life.webp",
         width: 1600,
         height: 800,
-        alt: "Upper terrace walkway looking across the cobalt-and-white two-storey academic block and coconut palms",
+        alt: "Upper terrace walkway looking across the classroom block and coconut palms",
       },
       introStatement:
-        "Daily school life moves through shaded verandas, open courtyards, and active classrooms across Mahadev Ashram.",
+        "Daily life gathers day scholars into shared courtyards, shaded verandas, and active classrooms.",
       communityFeature: {
-        heading: "Courtyard and Daily Arrival",
-        subheading: "Co-educational day school in Lohardaga",
+        heading: "School Life",
+        subheading: "Co-educational day school",
         paragraphs: [
-          "Students arrive on foot and by bicycle each morning, parking neatly along the courtyard trees before lessons begin.",
-          "The central open court between the main academic wings forms the shared point of gathering before pupils scatter across classrooms and laboratory rooms.",
+          "Students arrive on foot and by bicycle each morning, parking neatly beside the courtyard trees before lessons begin.",
+          "Covered ground-floor verandas and upstairs walkways connect classrooms across the open campus courtyard.",
         ],
         image: {
           src: "/media/editorial/life-campus.webp",
@@ -574,18 +571,17 @@ export const SCHOOL_CONTENT = {
         },
       },
       groundsFeature: {
-        heading: "Verandas, Balconies and Grounds",
-        subheading: "Architectural shelter from bright sun and monsoon rain",
+        heading: "Walkways and Balconies",
+        subheading: undefined as string | undefined,
         paragraphs: [
-          "Covered ground-floor walkways and wide upper-storey railings link both wings of the school across every season.",
-          "Coconut palms, broad courtyard shade trees, and quiet stone pathways sit directly inside the boundary walls behind the blue iron entrance gates.",
+          "Open upper balconies and shaded pillars connect both main wings across changing daylight and seasons.",
         ],
         images: {
           topLeft: {
             src: "/media/editorial/campus-terrace-43.webp",
             width: 720,
             height: 540,
-            alt: "Upstairs balcony wing overlooking campus trees and roofed hall",
+            alt: "Upstairs balcony wing overlooking campus trees",
           },
           topMid: {
             src: "/media/editorial/admissions-enquiries.webp",
@@ -606,22 +602,22 @@ export const SCHOOL_CONTENT = {
     admissions: {
       title: "Admissions",
       metaDescription:
-        "Admissions guidance, campus visits, and administration enquiries for Manjurmati High School, Mahadev Ashram, Lohardaga.",
+        "Admissions enquiries and school visit guidance for Manjurmati High School, Lohardaga.",
       eyebrow: "Joining the School",
       heroHeading: "Admissions",
       heroBanner: {
         src: "/media/editorial/banner-admissions.webp",
         width: 1600,
         height: 800,
-        alt: "Wide-open cobalt blue main iron gates opening from Mahadev Ashram into the school courtyard",
+        alt: "Open cobalt blue main entrance gates looking into the school courtyard",
       },
       introStatement:
-        "Parents and guardians considering Manjurmati High School may obtain current admissions guidance directly from the school office at Mahadev Ashram.",
+        "Parents and guardians seeking admission details may enquire directly with the school office.",
       officeGuidance: {
-        heading: "Office Guidance and Enquiries",
+        heading: "Office Guidance",
         paragraphs: [
-          "Verified details on available class vacancies, entry assessments, required transfer records, and annual admissions windows are confirmed directly by school administration during campus visits.",
-          "Families are invited to visit Mahadev Ashram in person to speak with the school office and see the campus buildings.",
+          "Class availability, entry assessments, required transfer documents, and registration schedules are confirmed directly by school administration.",
+          "Families are welcome to visit the campus in person to speak with the school office.",
         ],
       },
     },
@@ -629,35 +625,35 @@ export const SCHOOL_CONTENT = {
     contact: {
       title: "Contact & Visits",
       metaDescription:
-        "Campus address, location directions, and enquiry guidance for Manjurmati High School, Mahadev Ashram, Lohardaga.",
+        "Address and visit information for Manjurmati High School, Mahadev Ashram, Lohardaga.",
       eyebrow: "General Enquiries",
       heroHeading: "Contact & Visits",
       heroBanner: {
         src: "/media/editorial/banner-contact.webp",
         width: 1600,
         height: 800,
-        alt: "Ground-floor cobalt-pillared academic veranda corridor leading toward the main doorway",
+        alt: "Ground-floor cobalt-pillared academic veranda corridor",
       },
       introStatement:
-        "Manjurmati High School is located at Mahadev Ashram in Lohardaga, Jharkhand.",
+        "Manjurmati High School is situated at Mahadev Ashram in Lohardaga, Jharkhand.",
       records: [
         {
           id: "address",
-          label: "Postal Address",
+          label: "Address",
           value: "Manjurmati High School, Mahadev Ashram, Lohardaga, Jharkhand, India",
         },
         {
           id: "location",
-          label: "Directions & Map",
+          label: "Directions",
           value: "Mahadev Ashram, Lohardaga",
           href: "https://www.google.com/maps/search/?api=1&query=Manjurmati+High+School+Mahadev+Ashram+Lohardaga+Jharkhand",
-          actionText: "View location on Google Maps",
+          actionText: "Open location in Google Maps",
         },
         {
           id: "enquiries",
-          label: "School Office & Visits",
+          label: "Visits",
           value:
-            "In-person enquiries regarding admissions and school administration take place directly at the campus.",
+            "Enquiries regarding admissions and school records are received in person at the school office.",
         },
       ],
     },

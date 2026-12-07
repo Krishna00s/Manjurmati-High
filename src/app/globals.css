@@ -150,6 +150,33 @@
   }
 }
 
+/* Measured Winchester internal-page hero heights (mobile ~640px, desktop 720px, ultrawide 840px) */
+.internal-hero-shell {
+  height: 76svh;
+  min-height: 454px;
+  max-height: 640px;
+}
+
+@media (min-width: 768px) {
+  .internal-hero-shell {
+    height: 74svh;
+    max-height: 740px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .internal-hero-shell {
+    height: 720px;
+    max-height: none;
+  }
+}
+
+@media (min-width: 1920px) {
+  .internal-hero-shell {
+    height: 840px;
+  }
+}
+
 /* Landscape mobile short-viewport safety rules */
 @media (max-height: 460px) and (orientation: landscape) {
   .hero-content-safe {
@@ -157,7 +184,16 @@
     padding-bottom: 18px !important;
   }
   .hero-headline-safe {
-    font-size: 36px !important;
+    font-size: 34px !important;
     line-height: 1.05 !important;
+  }
+  .internal-hero-shell {
+    height: 100svh !important;
+    min-height: 360px !important;
+    max-height: none !important;
+  }
+  .internal-hero-content-safe {
+    padding-top: 132px !important;
+    padding-bottom: 24px !important;
   }
 }

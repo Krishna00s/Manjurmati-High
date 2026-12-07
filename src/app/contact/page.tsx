@@ -35,7 +35,7 @@ export default function ContactPage() {
 
       <EditorialTextBlock
         id="location-records"
-        heading="Campus Location and Enquiries"
+        heading="Contact"
         records={pageData.records}
         surface="white"
       />

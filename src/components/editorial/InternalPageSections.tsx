@@ -26,8 +26,8 @@ const SURFACE_STYLES: Record<EditorialSurface, string> = {
 };
 
 /**
- * Shared 2:1 Internal Page Photographic Banner reproducing Winchester's
- * 1440x720 desktop proportion, transparent header overlay, and bottom-left H1.
+ * Shared Internal Page Photographic Banner matching Winchester's mobile (~600–640px)
+ * and desktop (720px 2:1) framing, neutral scrims, and bottom-left H1 proportions.
  */
 export function InstitutionalPageHero({
   eyebrow,
@@ -42,7 +42,7 @@ export function InstitutionalPageHero({
     <section
       data-hero-banner
       aria-label={heading}
-      className="relative flex min-h-[480px] w-full items-end overflow-hidden bg-[var(--color-ink)] sm:min-h-[540px] lg:h-[720px] min-[1920px]:h-[840px]"
+      className="internal-hero-shell relative flex w-full items-end overflow-hidden bg-[var(--color-ink)]"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -60,17 +60,17 @@ export function InstitutionalPageHero({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(23, 34, 57, 0.72) 0%, rgba(23, 34, 57, 0.40) 28%, rgba(23, 34, 57, 0.25) 52%, rgba(23, 34, 57, 0.78) 100%)",
+            "linear-gradient(180deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.14) 28%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.28) 72%, rgba(0, 0, 0, 0.72) 100%)",
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 pt-[210px] pb-10 sm:px-8 sm:pt-[235px] sm:pb-12 lg:px-10 lg:pb-16">
+      <div className="internal-hero-content-safe relative z-10 mx-auto w-full max-w-[1360px] px-5 pt-[206px] pb-8 min-[390px]:pb-9 sm:px-8 sm:pt-[228px] md:pb-14 lg:px-10 lg:pb-24">
         {eyebrow && (
-          <p className="font-display text-[14px] font-medium uppercase tracking-[0.2em] text-[var(--color-paper)]/90 sm:text-[16px]">
+          <p className="font-ui-sans text-[13px] font-medium uppercase tracking-[0.2em] text-[var(--color-white)]/90 sm:text-[15px]">
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-2 max-w-[18ch] font-display text-[clamp(2.5rem,7.8vw,4.5rem)] font-normal uppercase leading-[1.04] tracking-[0.03em] text-[var(--color-white)] lg:text-[84px] xl:text-[100px] xl:leading-[1.06]">
+        <h1 className="mt-2 max-w-[18ch] font-display text-[42px] font-normal uppercase leading-[1.06] tracking-[0.025em] text-[var(--color-white)] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] min-[390px]:text-[45px] min-[390px]:leading-[1.07] sm:text-[62px] md:text-[78px] lg:text-[90px] xl:text-[100px] xl:leading-[1.08]">
           {heading}
         </h1>
       </div>
