@@ -56,6 +56,8 @@ export class FrameScheduler {
   private readonly decodingBlobs = new Set<number>();
   private readonly uniqueRequested = new Set<number>();
   private queuedIndices: number[] = [];
+  private idleRefinementTimer: number | null = null;
+  private isRunningIdleRefinement = false;
   private disposed = false;
   private simulateFailure = false;
   private budgetTripped = false;
@@ -82,7 +84,7 @@ export class FrameScheduler {
     this.compressedCache = new CompressedBlobCache(40_000_000);
     this.throughputHintMbps = initialThroughputMbps;
     this.dynamicConcurrency =
-      initialThroughputMbps !== null && initialThroughputMbps < 8 ? 4 : 6;
+      initialThroughputMbps !== null && initialThroughputMbps < 8 ? 4 : 8;
     this.wireMonitor = wireMonitor;
     this.wireBudgetBytes = wireBudgetBytes;
     this.callbacks = callbacks;
@@ -148,6 +150,8 @@ export class FrameScheduler {
     manifest: FrameManifest,
     wireBudgetBytes: number
   ): void {
+    this.cancelIdleRefinement();
+    this.isRunningIdleRefinement = false;
     this.abortAllInFlight();
     this.queuedIndices = [];
     this.decodingBlobs.clear();
@@ -319,6 +323,9 @@ export class FrameScheduler {
 
     const openingReadyCount = openingIndices.filter((i) => this.cache.has(i)).length;
     const ready = !this.disposed && !externalSignal.aborted && this.cache.has(0) && openingReadyCount >= 2;
+    if (ready) {
+      this.scheduleIdleRefinement(220);
+    }
 
     return {
       ready,
@@ -344,11 +351,11 @@ export class FrameScheduler {
       )
     );
 
-    if (
-      effectiveFetchMs > 260 ||
-      (this.throughputHintMbps !== null && this.throughputHintMbps < 8)
-    ) {
+    if (this.throughputHintMbps !== null && this.throughputHintMbps < 8) {
       this.dynamicConcurrency = 4;
+    } else if (effectiveFetchMs > 180) {
+      // Saturate HTTP/2 multiplexing when origin-miss CDN TTFB is high (e.g. 250-550ms).
+      this.dynamicConcurrency = 8;
     } else {
       this.dynamicConcurrency = 6;
     }
@@ -437,6 +444,9 @@ export class FrameScheduler {
   ): void {
     if (this.disposed || this.budgetTripped) return;
 
+    this.cancelIdleRefinement();
+    this.isRunningIdleRefinement = false;
+
     this.targetIndex = Math.min(
       this.manifest.frame_count - 1,
       Math.max(0, targetIndex)
@@ -482,13 +492,18 @@ export class FrameScheduler {
           )
         : 0;
 
-    // Never cancel active forward in-flight requests along the scroll corridor (-160 .. +260):
-    // aborting mid-RTT wastes TCP/HTTP bandwidth, starves delivery, and prevents warm caching.
-    // Abort ONLY after major direction reversals or teleports far outside the active corridor.
+    // Never cancel active forward in-flight requests along the scroll corridor (-95 .. +280):
+    // abort only slow (>220ms) stale requests >95 frames behind while slots are full,
+    // or major direction reversals / teleports (>300 frames away).
     for (const [idx, req] of this.inFlight.entries()) {
       const elapsed = performance.now() - req.startedAt;
       const ahead = (idx - this.targetIndex) * dir;
-      if (idx !== this.targetIndex && elapsed > 120 && (ahead < -160 || ahead > 300)) {
+      const stalledBehindBusy =
+        ahead < -95 &&
+        elapsed > 220 &&
+        this.inFlight.size >= this.dynamicConcurrency;
+      const farOffTrack = elapsed > 120 && (ahead < -160 || ahead > 300);
+      if (idx !== this.targetIndex && (stalledBehindBusy || farOffTrack)) {
         req.controller.abort();
         this.inFlight.delete(idx);
         this.abortedCount += 1;
@@ -569,6 +584,91 @@ export class FrameScheduler {
     }
 
     this.queuedIndices = nextQueue;
+    this.pumpQueue();
+    if (this.queuedIndices.length === 0) {
+      this.scheduleIdleRefinement(320);
+    }
+  }
+
+  private cancelIdleRefinement(): void {
+    if (this.idleRefinementTimer !== null && typeof window !== "undefined") {
+      window.clearTimeout(this.idleRefinementTimer);
+      this.idleRefinementTimer = null;
+    }
+  }
+
+  private scheduleIdleRefinement(delayMs = 280): void {
+    if (
+      typeof window === "undefined" ||
+      this.disposed ||
+      this.budgetTripped ||
+      this.simulateFailure ||
+      this.wireBudgetBytes < 20_000_000
+    ) {
+      return;
+    }
+    const wireRatio =
+      this.wireMonitor.snapshot().wireBytes / Math.max(1, this.wireBudgetBytes);
+    if (wireRatio >= 0.32) return;
+
+    this.cancelIdleRefinement();
+    this.idleRefinementTimer = window.setTimeout(() => {
+      this.idleRefinementTimer = null;
+      this.runIdleRefinementStep();
+    }, delayMs);
+  }
+
+  private runIdleRefinementStep(): void {
+    if (
+      this.disposed ||
+      this.budgetTripped ||
+      this.simulateFailure ||
+      this.wireBudgetBytes < 20_000_000
+    ) {
+      return;
+    }
+    if (this.queuedIndices.length > 0 || this.inFlight.size > 0) return;
+    const wireRatio =
+      this.wireMonitor.snapshot().wireBytes / Math.max(1, this.wireBudgetBytes);
+    if (wireRatio >= 0.32) return;
+
+    const dir = this.scrollDirection === 0 ? 1 : this.scrollDirection;
+    const stride = this.manifest.source_frame_stride;
+    const maxIdx = this.manifest.frame_count - 1;
+    const sectionStep = Math.max(4, Math.round(12 / stride));
+    const candidates: number[] = [];
+
+    // 1. Direction-aware upcoming section cushion ahead of current resting position
+    for (let k = 1; k <= 14; k += 1) {
+      const idx = this.targetIndex + dir * k * sectionStep;
+      if (idx >= 0 && idx <= maxIdx) candidates.push(idx);
+    }
+
+    // 2. Progressive timeline midpoint bisection across Shots 1..12
+    const minAnchorGap = this.manifest.fps === 60 ? 50 : 28;
+    const coarseStep = this.manifest.fps === 60 ? 90 : 45;
+    for (let idx = coarseStep; idx < maxIdx; idx += coarseStep) {
+      if (!this.hasCompressedNear(idx, Math.round(minAnchorGap * 0.5))) {
+        candidates.push(idx);
+      }
+    }
+
+    const batch: number[] = [];
+    for (const c of candidates) {
+      if (batch.length >= 3) break;
+      if (
+        !this.cache.has(c) &&
+        !this.compressedCache.has(c) &&
+        !this.inFlight.has(c) &&
+        !this.decodingBlobs.has(c)
+      ) {
+        batch.push(c);
+      }
+    }
+
+    if (batch.length === 0) return;
+    this.isRunningIdleRefinement = true;
+    this.queuedIndices = batch;
     this.pumpQueue();
   }
 
@@ -665,6 +765,8 @@ export class FrameScheduler {
 
   private tripBudget(reason: string): void {
     if (this.budgetTripped || this.disposed) return;
+    this.cancelIdleRefinement();
+    this.isRunningIdleRefinement = false;
     this.budgetTripped = true;
     this.queuedIndices = [];
     this.abortAllInFlight();
@@ -673,8 +775,11 @@ export class FrameScheduler {
 
   private pumpQueue(): void {
     if (this.disposed || this.budgetTripped) return;
+    const cap = this.isRunningIdleRefinement
+      ? Math.min(3, this.dynamicConcurrency)
+      : this.dynamicConcurrency;
     while (
-      this.inFlight.size < this.dynamicConcurrency &&
+      this.inFlight.size < cap &&
       this.queuedIndices.length > 0 &&
       !this.budgetTripped
     ) {
@@ -789,6 +894,14 @@ export class FrameScheduler {
         this.inFlight.delete(index);
       }
       this.pumpQueue();
+      if (
+        this.isRunningIdleRefinement &&
+        this.inFlight.size === 0 &&
+        this.queuedIndices.length === 0
+      ) {
+        this.isRunningIdleRefinement = false;
+        this.scheduleIdleRefinement(140);
+      }
     }
   }
 
@@ -802,6 +915,8 @@ export class FrameScheduler {
 
   dispose(): void {
     this.disposed = true;
+    this.cancelIdleRefinement();
+    this.isRunningIdleRefinement = false;
     this.queuedIndices = [];
     this.decodingBlobs.clear();
     this.abortAllInFlight();
