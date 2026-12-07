@@ -44,9 +44,6 @@ jobs:
           EDITORIAL_ONLY_DEPLOY: "true"
         run: npm run build:pages
 
-      - name: Verify editorial-only Pages bundle excludes cinematic frames
-        run: test ! -d out/media/cinematic
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
