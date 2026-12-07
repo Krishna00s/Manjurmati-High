@@ -4,7 +4,12 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "out");
+const PUBLIC_DIR = path.join(ROOT, "public");
+const CINEMATIC_DIR = path.join(PUBLIC_DIR, "media", "cinematic");
+const STASH_DIR = path.join(ROOT, ".pages-build-stash");
+const STASH_CINEMATIC = path.join(STASH_DIR, "cinematic-pages");
 const GITHUB_PAGES_HARD_LIMIT_BYTES = 1_073_741_824; // 1 GiB
+const isEditorialOnly = process.env.EDITORIAL_ONLY_DEPLOY !== "false";
 
 function rmSafe(target) {
   if (fs.existsSync(target)) {
@@ -66,22 +71,40 @@ function verifyOutBundle() {
     "out/media/cinematic-video should not exist"
   );
 
-  // Verify both approved WebP frame collections and opening poster exist
-  const m60Path = path.join(OUT_DIR, "media", "cinematic", "1080p-60fps", "manifest.json");
-  const m30Path = path.join(OUT_DIR, "media", "cinematic", "1080p-30fps", "manifest.json");
-  assert(fs.existsSync(path.join(OUT_DIR, "media", "stills", "entrance-gate.webp")), "Opening still missing");
-  assert(fs.existsSync(m60Path), "60fps manifest missing in out/");
-  assert(fs.existsSync(m30Path), "30fps manifest missing in out/");
+  // Editorial stills and HTML route checks
+  assert(
+    fs.existsSync(path.join(OUT_DIR, "media", "stills", "entrance-gate.webp")),
+    "Opening still missing"
+  );
+  for (const route of ["heritage", "education", "campus-life", "admissions", "contact"]) {
+    assert(
+      fs.existsSync(path.join(OUT_DIR, route, "index.html")),
+      `Exported internal route out/${route}/index.html missing`
+    );
+  }
 
-  const m60 = JSON.parse(fs.readFileSync(m60Path, "utf8"));
-  const m30 = JSON.parse(fs.readFileSync(m30Path, "utf8"));
-  assert(m60.frame_count === 2967, `Expected 2967 60fps frames, got ${m60.frame_count}`);
-  assert(m30.frame_count === 1484, `Expected 1484 30fps frames, got ${m30.frame_count}`);
+  const outCinematicDir = path.join(OUT_DIR, "media", "cinematic");
+  if (isEditorialOnly) {
+    assert(
+      !fs.existsSync(outCinematicDir),
+      "out/media/cinematic should be excluded in EDITORIAL_ONLY_DEPLOY mode"
+    );
+  } else {
+    const m60Path = path.join(outCinematicDir, "1080p-60fps", "manifest.json");
+    const m30Path = path.join(outCinematicDir, "1080p-30fps", "manifest.json");
+    assert(fs.existsSync(m60Path), "60fps manifest missing in out/");
+    assert(fs.existsSync(m30Path), "30fps manifest missing in out/");
 
-  const f60Count = fs.readdirSync(path.join(OUT_DIR, "media", "cinematic", "1080p-60fps", "frames")).length;
-  const f30Count = fs.readdirSync(path.join(OUT_DIR, "media", "cinematic", "1080p-30fps", "frames")).length;
-  assert(f60Count === 2967, `Exported 60fps frames=${f60Count} != 2967`);
-  assert(f30Count === 1484, `Exported 30fps frames=${f30Count} != 1484`);
+    const m60 = JSON.parse(fs.readFileSync(m60Path, "utf8"));
+    const m30 = JSON.parse(fs.readFileSync(m30Path, "utf8"));
+    assert(m60.frame_count === 2967, `Expected 2967 60fps frames, got ${m60.frame_count}`);
+    assert(m30.frame_count === 1484, `Expected 1484 30fps frames, got ${m30.frame_count}`);
+
+    const f60Count = fs.readdirSync(path.join(outCinematicDir, "1080p-60fps", "frames")).length;
+    const f30Count = fs.readdirSync(path.join(outCinematicDir, "1080p-30fps", "frames")).length;
+    assert(f60Count === 2967, `Exported 60fps frames=${f60Count} != 2967`);
+    assert(f30Count === 1484, `Exported 30fps frames=${f30Count} != 1484`);
+  }
 
   let maxSingleFileBytes = 0;
   const stats = walkStats(OUT_DIR, (full, name, sz) => {
@@ -100,21 +123,46 @@ function verifyOutBundle() {
   );
 
   console.log(
-    `Static export out/ verified cleanly: ${stats.count} files, ${(stats.bytes / 1e6).toFixed(2)} MB (${(stats.bytes / (1024 * 1024)).toFixed(2)} MiB), max single file ${(maxSingleFileBytes / 1024).toFixed(1)} KB, .nojekyll present, zero dev/experimental files.`
+    `Static export out/ (${isEditorialOnly ? "editorial-only" : "full-cinematic"}) verified cleanly: ${stats.count} files, ${(stats.bytes / 1e6).toFixed(2)} MB (${(stats.bytes / (1024 * 1024)).toFixed(2)} MiB), max single file ${(maxSingleFileBytes / 1024).toFixed(1)} KB, .nojekyll present, zero dev/experimental files.`
   );
 }
 
 function main() {
-  rmSafe(OUT_DIR);
-  execSync("npx next build", {
-    cwd: ROOT,
-    stdio: "inherit",
-    env: {
-      ...process.env,
-      GITHUB_PAGES: "true",
-    },
-  });
-  verifyOutBundle();
+  if (!fs.existsSync(CINEMATIC_DIR) && fs.existsSync(STASH_CINEMATIC)) {
+    fs.mkdirSync(path.dirname(CINEMATIC_DIR), { recursive: true });
+    fs.renameSync(STASH_CINEMATIC, CINEMATIC_DIR);
+  }
+
+  let stashed = false;
+  if (isEditorialOnly && fs.existsSync(CINEMATIC_DIR)) {
+    rmSafe(STASH_CINEMATIC);
+    fs.mkdirSync(STASH_DIR, { recursive: true });
+    fs.renameSync(CINEMATIC_DIR, STASH_CINEMATIC);
+    stashed = true;
+  }
+
+  try {
+    rmSafe(OUT_DIR);
+    rmSafe(path.join(ROOT, ".next"));
+    execSync("npx next build", {
+      cwd: ROOT,
+      stdio: "inherit",
+      env: {
+        ...process.env,
+        GITHUB_PAGES: "true",
+        EDITORIAL_ONLY_DEPLOY: isEditorialOnly ? "true" : "false",
+      },
+    });
+    if (isEditorialOnly) {
+      rmSafe(path.join(OUT_DIR, "media", "cinematic"));
+    }
+    verifyOutBundle();
+  } finally {
+    if (stashed && fs.existsSync(STASH_CINEMATIC) && !fs.existsSync(CINEMATIC_DIR)) {
+      fs.mkdirSync(path.dirname(CINEMATIC_DIR), { recursive: true });
+      fs.renameSync(STASH_CINEMATIC, CINEMATIC_DIR);
+    }
+  }
 }
 
 main();
