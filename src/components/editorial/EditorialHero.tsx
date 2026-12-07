@@ -3,8 +3,7 @@ import { withBasePath } from "@/lib/site/paths";
 
 /**
  * Band 0 — Full-viewport Institutional Opening Hero matching Winchester's framing,
- * gradient scrim discipline, fluid typography, and safe top clearance (no 320px overlap).
- * Note: Preserved CinematicGate component is intentionally decoupled/omitted in Run 1.
+ * scrims, locked copy, and generous header-to-H1 separation across all viewports.
  */
 export function EditorialHero() {
   return (
@@ -15,7 +14,6 @@ export function EditorialHero() {
       aria-label="Manjurmati High School Entrance"
       className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-center overflow-hidden bg-[var(--color-ink)]"
     >
-      {/* Responsive picture keeps verified entrance-gate.webp for desktop & lighter 960w on mobile */}
       <picture>
         {SCHOOL_CONTENT.heroPoster.mobileSrc && (
           <source
@@ -35,7 +33,6 @@ export function EditorialHero() {
         />
       </picture>
 
-      {/* Dual top/bottom gradient scrim protecting center identity & hero typography */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -45,8 +42,7 @@ export function EditorialHero() {
         }}
       />
 
-      {/* Safe top padding guarantees zero collision with tall over-hero SiteHeader down to 320x568 */}
-      <div className="hero-content-safe relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-[168px] pb-12 text-center text-[var(--color-white)] sm:px-8 sm:pt-[196px] lg:px-10 lg:pt-[200px] min-[1280px]:pt-[230px]">
+      <div className="hero-content-safe relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-[192px] pb-12 text-center text-[var(--color-white)] sm:px-8 sm:pt-[220px] lg:px-10 lg:pt-[225px] min-[1280px]:pt-[258px]">
         <h1 className="hero-headline-safe mx-auto font-display text-[clamp(2.35rem,7.2vw,4.15rem)] font-normal uppercase leading-[1.06] tracking-[0.045em] text-[var(--color-white)] [text-shadow:0_2px_20px_rgba(23,34,57,0.45)] min-[1280px]:text-[85px] min-[1280px]:leading-[1.04] min-[1920px]:text-[136px] min-[1920px]:leading-[1.03]">
           <span className="block">{SCHOOL_CONTENT.heroCopy.lineOne}</span>
           <span className="mt-1 block">{SCHOOL_CONTENT.heroCopy.lineTwo}</span>

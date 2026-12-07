@@ -49,7 +49,7 @@
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-/* Preserve existing cinematic viewport guard for deferred re-integration */
+/* Preserved cinematic viewport guard for deferred integration */
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
   [data-cinematic-stage] {
     min-height: 100svh;
@@ -91,7 +91,6 @@
   }
 }
 
-/* Preserved loader animation utility for future cinematic reactivation */
 @keyframes loader-sweep {
   0% {
     transform: translateX(-100%);
@@ -105,7 +104,6 @@
   animation: loader-sweep 1.25s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
-/* Measured Winchester drawer transitions */
 .drawer-overlay-fade {
   transition: opacity 300ms ease-in-out;
 }
@@ -114,7 +112,6 @@
   transition: transform 400ms cubic-bezier(0.33, 1, 0.68, 1);
 }
 
-/* Scrollbar hiding for horizontal carousel */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -124,9 +121,9 @@
   display: none;
 }
 
-/* Explicit measured Winchester dual-state initial header heights across breakpoints */
+/* Exact measured Winchester dual-state initial header heights across breakpoints */
 .hero-header-shell {
-  height: 176px;
+  height: 196px;
 }
 
 @media (min-width: 640px) {
@@ -153,10 +150,10 @@
   }
 }
 
-/* Landscape mobile short-viewport protection for opening hero */
+/* Landscape mobile short-viewport safety rules */
 @media (max-height: 460px) and (orientation: landscape) {
   .hero-content-safe {
-    padding-top: 108px !important;
+    padding-top: 118px !important;
     padding-bottom: 18px !important;
   }
   .hero-headline-safe {

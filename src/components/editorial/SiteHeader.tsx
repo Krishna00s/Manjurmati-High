@@ -1,10 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SCHOOL_CONTENT, type NavCategory } from "@/content/school";
 import { InstitutionalMark } from "./InstitutionalMark";
 
+function isActiveRoute(pathname: string, targetHref: string): boolean {
+  const cleanCurrent = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+  const cleanPath = (targetHref.split("#")[0] ?? "").replace(/\/+$/, "");
+  const cleanTarget = cleanPath === "" ? "/" : cleanPath;
+  return cleanCurrent === cleanTarget;
+}
+
 export function SiteHeader() {
+  const pathname = usePathname() || "/";
   const [isSticky, setIsSticky] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSubmenuId, setActiveSubmenuId] = useState<string | null>(null);
@@ -21,9 +31,11 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onScroll = () => {
-      const heroEl = document.getElementById("entrance");
+      const heroEl =
+        document.getElementById("entrance") ??
+        document.querySelector<HTMLElement>("[data-hero-banner]");
       const heroHeight = heroEl ? heroEl.offsetHeight : 640;
-      const threshold = Math.max(220, heroHeight - 130);
+      const threshold = Math.max(180, heroHeight - 130);
       setIsSticky(window.scrollY > threshold);
     };
 
@@ -34,7 +46,7 @@ export function SiteHeader() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -42,7 +54,6 @@ export function SiteHeader() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Move keyboard focus safely into drawer close button on open
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus();
     }, 30);
@@ -89,20 +100,22 @@ export function SiteHeader() {
     setDrawerOpen(true);
   };
 
-  const closeDrawerAndNavigate = () => {
+  const closeDrawer = () => {
     setDrawerOpen(false);
     setActiveSubmenuId(null);
   };
 
+  const admissionsActive = isActiveRoute(pathname, "/admissions");
+  const educationActive = isActiveRoute(pathname, "/education");
+
   return (
     <>
-      {/* Initial tall transparent over-hero header reproducing Winchester's exact pixel heights */}
+      {/* Initial tall transparent over-hero header matching Winchester proportions */}
       <header
         data-site-header="initial"
         className="hero-header-shell absolute inset-x-0 top-0 z-30 px-5 pt-6 text-[var(--color-white)] sm:px-8 lg:px-10 lg:pt-8 min-[1440px]:pt-10"
       >
         <div className="mx-auto grid h-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-start">
-          {/* Left: Hamburger toggle + desktop restrained uppercase quick links */}
           <div className="flex items-center gap-6 lg:gap-8">
             <button
               ref={openButtonRef}
@@ -111,7 +124,7 @@ export function SiteHeader() {
               aria-expanded={drawerOpen}
               aria-controls="manjurmati-navigation-drawer"
               onClick={() => openDrawerFrom(openButtonRef.current)}
-              className="group inline-flex h-[48px] w-[48px] -ml-2 items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)] lg:h-[56px] lg:w-[56px]"
+              className="group -ml-2 inline-flex h-[48px] w-[48px] items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)] lg:h-[56px] lg:w-[56px]"
             >
               <HamburgerIcon />
             </button>
@@ -120,58 +133,62 @@ export function SiteHeader() {
               aria-label="Primary quick links"
               className="hidden items-center gap-5 lg:flex"
             >
-              <a
-                href="#admissions"
-                className="font-display text-[17px] font-medium uppercase tracking-[0.12em] text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)] xl:text-[19px]"
+              <Link
+                href="/admissions"
+                aria-current={admissionsActive ? "page" : undefined}
+                className={`font-display text-[17px] font-medium uppercase tracking-[0.12em] text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)] xl:text-[19px] ${
+                  admissionsActive ? "underline underline-offset-8" : ""
+                }`}
               >
                 Admissions
-              </a>
+              </Link>
               <span className="text-[var(--color-white)]/60" aria-hidden="true">
                 –
               </span>
-              <a
-                href="#education"
-                className="font-display text-[17px] font-medium uppercase tracking-[0.12em] text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)] xl:text-[19px]"
+              <Link
+                href="/education"
+                aria-current={educationActive ? "page" : undefined}
+                className={`font-display text-[17px] font-medium uppercase tracking-[0.12em] text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)] xl:text-[19px] ${
+                  educationActive ? "underline underline-offset-8" : ""
+                }`}
               >
                 Education
-              </a>
+              </Link>
             </nav>
           </div>
 
-          {/* Center: Replaceable institutional identity block */}
           <div className="flex justify-center pt-1 lg:pt-0">
-            <a
-              href="#entrance"
-              aria-label={SCHOOL_CONTENT.institutionName}
+            <Link
+              href="/"
+              aria-label={`${SCHOOL_CONTENT.institutionName} Home`}
               className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)]"
             >
               <InstitutionalMark variant="hero" tone="light" />
-            </a>
+            </Link>
           </div>
 
-          {/* Right: Contact icon (all sizes) + Visit & Campus shortcuts (>= 768px) */}
           <div className="flex items-center justify-end gap-4 sm:gap-5">
-            <a
-              href="#footer-contact"
+            <Link
+              href="/contact"
               aria-label="Contact and campus location"
-              title="Contact and Location"
+              title="Contact & Visits"
               className="inline-flex h-10 w-10 items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)]"
             >
               <PhoneOutlineIcon />
-            </a>
-            <a
-              href="#discovery"
-              aria-label="Atal Tinkering Lab and practical discovery"
-              title="Learning through Discovery"
+            </Link>
+            <Link
+              href="/heritage"
+              aria-label="History and Mahadev Ashram campus"
+              title="History"
               className="hidden h-10 w-10 items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)] md:inline-flex"
             >
               <CampusLocationIcon />
-            </a>
+            </Link>
           </div>
         </div>
       </header>
 
-      {/* Fixed compact sticky Paper bar matching Winchester's 106px desktop transition */}
+      {/* Fixed compact sticky Paper header */}
       <div
         data-site-header="sticky"
         aria-hidden={!isSticky}
@@ -191,7 +208,7 @@ export function SiteHeader() {
               aria-expanded={drawerOpen}
               aria-controls="manjurmati-navigation-drawer"
               onClick={() => openDrawerFrom(stickyOpenButtonRef.current)}
-              className="inline-flex h-[48px] w-[48px] -ml-2 items-center justify-center text-[var(--color-ink)] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cobalt)]"
+              className="-ml-2 inline-flex h-[48px] w-[48px] items-center justify-center text-[var(--color-ink)] transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cobalt)]"
             >
               <HamburgerIcon />
             </button>
@@ -200,59 +217,69 @@ export function SiteHeader() {
               aria-label="Sticky quick links"
               className="hidden items-center gap-5 lg:flex"
             >
-              <a
-                href="#admissions"
+              <Link
+                href="/admissions"
                 tabIndex={isSticky ? 0 : -1}
-                className="font-display text-[17px] font-medium uppercase tracking-[0.12em] text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)] xl:text-[18px]"
+                aria-current={admissionsActive ? "page" : undefined}
+                className={`font-display text-[17px] font-medium uppercase tracking-[0.12em] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)] xl:text-[18px] ${
+                  admissionsActive
+                    ? "text-[var(--color-cobalt)] underline underline-offset-8"
+                    : "text-[var(--color-ink)]"
+                }`}
               >
                 Admissions
-              </a>
+              </Link>
               <span className="text-[var(--color-ink)]/40" aria-hidden="true">
                 –
               </span>
-              <a
-                href="#education"
+              <Link
+                href="/education"
                 tabIndex={isSticky ? 0 : -1}
-                className="font-display text-[17px] font-medium uppercase tracking-[0.12em] text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)] xl:text-[18px]"
+                aria-current={educationActive ? "page" : undefined}
+                className={`font-display text-[17px] font-medium uppercase tracking-[0.12em] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)] xl:text-[18px] ${
+                  educationActive
+                    ? "text-[var(--color-cobalt)] underline underline-offset-8"
+                    : "text-[var(--color-ink)]"
+                }`}
               >
                 Education
-              </a>
+              </Link>
             </nav>
           </div>
 
           <div className="flex justify-center">
-            <a
-              href="#entrance"
+            <Link
+              href="/"
               tabIndex={isSticky ? 0 : -1}
               aria-label={`${SCHOOL_CONTENT.institutionName} Home`}
               className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
             >
               <InstitutionalMark variant="sticky" tone="dark" />
-            </a>
+            </Link>
           </div>
 
           <div className="flex items-center justify-end gap-4 sm:gap-5">
-            <a
-              href="#footer-contact"
+            <Link
+              href="/contact"
               tabIndex={isSticky ? 0 : -1}
               aria-label="Contact and campus location"
               className="inline-flex h-10 w-10 items-center justify-center text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cobalt)]"
             >
               <PhoneOutlineIcon />
-            </a>
-            <a
-              href="#discovery"
+            </Link>
+            <Link
+              href="/heritage"
               tabIndex={isSticky ? 0 : -1}
-              aria-label="Learning through Discovery"
+              aria-label="History and Mahadev Ashram campus"
               className="hidden h-10 w-10 items-center justify-center text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cobalt)] md:inline-flex"
             >
               <CampusLocationIcon />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Full-height editorial navigation drawer with 300ms backdrop fade + 400ms panel slide */}
+      {/* Full-height editorial navigation drawer */}
       <div
         id="manjurmati-navigation-drawer"
         role="dialog"
@@ -260,18 +287,18 @@ export function SiteHeader() {
         aria-label="Institutional Navigation"
         aria-hidden={!drawerOpen}
         className={`fixed inset-0 z-50 ${
-          drawerOpen ? "pointer-events-auto visible" : "pointer-events-none invisible"
+          drawerOpen
+            ? "pointer-events-auto visible"
+            : "pointer-events-none invisible"
         }`}
       >
-        {/* Overlay backdrop */}
         <div
-          onClick={closeDrawerAndNavigate}
+          onClick={closeDrawer}
           className={`drawer-overlay-fade absolute inset-0 bg-[var(--color-ink)]/60 ${
             drawerOpen ? "opacity-100" : "opacity-0"
           }`}
         />
 
-        {/* Sliding Paper panel */}
         <aside
           className={`drawer-panel-slide relative flex h-full w-full max-w-[680px] flex-col overflow-y-auto bg-[var(--color-paper)] text-[var(--color-ink)] shadow-2xl ${
             drawerOpen ? "translate-x-0" : "-translate-x-full"
@@ -282,7 +309,7 @@ export function SiteHeader() {
               ref={closeButtonRef}
               type="button"
               aria-label="Close navigation menu"
-              onClick={closeDrawerAndNavigate}
+              onClick={closeDrawer}
               className="inline-flex h-11 items-center gap-3 font-ui-sans text-xs font-medium uppercase tracking-[0.2em] text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cobalt)]"
             >
               <CloseIcon />
@@ -294,9 +321,7 @@ export function SiteHeader() {
             </span>
           </div>
 
-          {/* Primary Menu / Nested Submenu Sliding Transition */}
           <div className="relative flex-1 overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
-            {/* Root Menu Level */}
             <nav
               aria-label="Main Categories"
               aria-hidden={Boolean(activeCategory)}
@@ -309,6 +334,7 @@ export function SiteHeader() {
               <ul className="divide-y divide-[var(--color-ink)]/10">
                 {SCHOOL_CONTENT.navigationCategories.map((category) => {
                   const hasChildren = Boolean(category.children?.length);
+                  const active = isActiveRoute(pathname, category.href);
                   return (
                     <li key={category.id} className="py-3.5 sm:py-4">
                       {hasChildren ? (
@@ -317,7 +343,13 @@ export function SiteHeader() {
                           onClick={() => setActiveSubmenuId(category.id)}
                           className="group flex w-full items-center justify-between text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
                         >
-                          <span className="font-display text-[26px] font-normal uppercase tracking-[0.06em] text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-cobalt)] sm:text-[32px]">
+                          <span
+                            className={`font-display text-[26px] font-normal uppercase tracking-[0.06em] transition-colors group-hover:text-[var(--color-cobalt)] sm:text-[32px] ${
+                              active
+                                ? "text-[var(--color-cobalt)]"
+                                : "text-[var(--color-ink)]"
+                            }`}
+                          >
                             {category.label}
                           </span>
                           <span
@@ -328,22 +360,22 @@ export function SiteHeader() {
                           </span>
                         </button>
                       ) : (
-                        <a
+                        <Link
                           href={category.href}
-                          onClick={closeDrawerAndNavigate}
+                          aria-current={active ? "page" : undefined}
+                          onClick={closeDrawer}
                           className="group flex w-full items-center justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
                         >
-                          <span>
-                            <span className="block font-display text-[26px] font-normal uppercase tracking-[0.06em] text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-cobalt)] sm:text-[32px]">
-                              {category.label}
-                            </span>
-                            {category.stagedNote && (
-                              <span className="mt-0.5 block font-ui-sans text-xs text-[var(--color-slate)]">
-                                {category.stagedNote}
-                              </span>
-                            )}
+                          <span
+                            className={`block font-display text-[26px] font-normal uppercase tracking-[0.06em] transition-colors group-hover:text-[var(--color-cobalt)] sm:text-[32px] ${
+                              active
+                                ? "text-[var(--color-cobalt)]"
+                                : "text-[var(--color-ink)]"
+                            }`}
+                          >
+                            {category.label}
                           </span>
-                        </a>
+                        </Link>
                       )}
                     </li>
                   );
@@ -351,7 +383,6 @@ export function SiteHeader() {
               </ul>
             </nav>
 
-            {/* Nested Submenu Panel with explicit Back trigger */}
             {activeCategory && (
               <div
                 aria-label={`${activeCategory.label} submenu`}
@@ -378,20 +409,18 @@ export function SiteHeader() {
                 <ul className="mt-8 divide-y divide-[var(--color-ink)]/10 border-t border-[var(--color-ink)]/10">
                   {activeCategory.children?.map((child) => (
                     <li key={child.id} className="py-4">
-                      <a
+                      <Link
                         href={child.href}
-                        onClick={closeDrawerAndNavigate}
+                        aria-current={
+                          isActiveRoute(pathname, child.href) ? "page" : undefined
+                        }
+                        onClick={closeDrawer}
                         className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
                       >
                         <span className="block font-editorial-serif text-xl text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-cobalt)]">
                           {child.label}
                         </span>
-                        {child.note && (
-                          <span className="mt-1 block font-ui-sans text-xs text-[var(--color-slate)]">
-                            {child.note}
-                          </span>
-                        )}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -403,9 +432,6 @@ export function SiteHeader() {
             <p className="font-medium text-[var(--color-ink)]">
               {SCHOOL_CONTENT.institutionName} · {SCHOOL_CONTENT.locationLabel}
             </p>
-            <p className="mt-1">
-              Full dedicated multi-page routes are scheduled for Run 2.
-            </p>
           </div>
         </aside>
       </div>
@@ -415,13 +441,7 @@ export function SiteHeader() {
 
 function HamburgerIcon() {
   return (
-    <svg
-      width="28"
-      height="18"
-      viewBox="0 0 28 18"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg width="28" height="18" viewBox="0 0 28 18" fill="none" aria-hidden="true">
       <line x1="0" y1="1.5" x2="28" y2="1.5" stroke="currentColor" strokeWidth="1.5" />
       <line x1="0" y1="9" x2="28" y2="9" stroke="currentColor" strokeWidth="1.5" />
       <line x1="0" y1="16.5" x2="28" y2="16.5" stroke="currentColor" strokeWidth="1.5" />

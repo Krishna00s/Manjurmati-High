@@ -4,7 +4,7 @@ interface InstitutionalMarkProps {
 }
 
 /**
- * Replaceable central identity block holding Winchester's crest proportion & alignment
+ * Replaceable central identity block holding Winchester's crest proportion & stature
  * using strictly authentic typeset typography until official crest artwork is supplied.
  */
 export function InstitutionalMark({
@@ -16,7 +16,7 @@ export function InstitutionalMark({
   const subColorClass =
     tone === "dark"
       ? "text-[var(--color-ink)]/75"
-      : "text-[var(--color-paper)]/85";
+      : "text-[var(--color-paper)]/90";
 
   if (variant === "sticky") {
     return (
@@ -24,7 +24,7 @@ export function InstitutionalMark({
         data-institutional-mark="sticky"
         className={`inline-flex flex-col items-center text-center leading-none ${colorClass}`}
       >
-        <span className="font-display text-[17px] font-medium uppercase tracking-[0.16em] sm:text-[20px]">
+        <span className="font-display text-[18px] font-medium uppercase tracking-[0.16em] sm:text-[21px]">
           Manjurmati
         </span>
         <span
@@ -42,15 +42,17 @@ export function InstitutionalMark({
         data-institutional-mark="footer"
         className={`inline-flex flex-col items-center text-center leading-none ${colorClass}`}
       >
-        <span className="font-display text-[22px] font-normal uppercase tracking-[0.18em] sm:text-[26px]">
+        <span className="font-display text-[26px] font-normal uppercase tracking-[0.18em] sm:text-[32px]">
           Manjurmati
         </span>
-        <span className="mt-1.5 font-display text-[14px] font-normal uppercase tracking-[0.26em] sm:text-[15px]">
+        <span className="mt-1.5 font-display text-[15px] font-normal uppercase tracking-[0.26em] sm:text-[17px]">
           High School
         </span>
         <span
-          className={`mt-2 h-px w-8 ${
-            tone === "dark" ? "bg-[var(--color-ink)]/35" : "bg-[var(--color-brass)]/75"
+          className={`mt-2.5 h-px w-10 ${
+            tone === "dark"
+              ? "bg-[var(--color-ink)]/35"
+              : "bg-[var(--color-brass)]/80"
           }`}
           aria-hidden="true"
         />
@@ -63,25 +65,26 @@ export function InstitutionalMark({
     );
   }
 
+  /* Run 2 stature refinement: enlarged desktop & mobile central institutional presence */
   return (
     <span
       data-institutional-mark="hero"
-      className={`inline-flex flex-col items-center text-center leading-none [text-shadow:0_2px_18px_rgba(23,34,57,0.82)] ${colorClass}`}
+      className={`inline-flex flex-col items-center text-center leading-none [text-shadow:0_2px_20px_rgba(23,34,57,0.88)] ${colorClass}`}
     >
-      <span className="font-display text-[18px] font-medium uppercase tracking-[0.2em] min-[480px]:text-[21px] sm:text-[24px] lg:text-[28px]">
+      <span className="font-display text-[21px] font-medium uppercase tracking-[0.18em] min-[480px]:text-[25px] sm:text-[30px] lg:text-[34px] min-[1440px]:text-[40px]">
         Manjurmati
       </span>
-      <span className="mt-1.5 font-display text-[11px] font-normal uppercase tracking-[0.28em] min-[480px]:text-[12px] lg:text-[14px]">
+      <span className="mt-1.5 font-display text-[12px] font-normal uppercase tracking-[0.28em] min-[480px]:text-[14px] sm:text-[15px] lg:text-[16px] min-[1440px]:text-[18px]">
         High School
       </span>
       <span
-        className="mt-2.5 h-px w-10 bg-[var(--color-brass)]/80"
+        className="mt-2.5 h-px w-12 bg-[var(--color-brass)]/85 lg:mt-3 lg:w-14"
         aria-hidden="true"
       />
       <span
-        className={`mt-2 font-ui-sans text-[9px] font-medium uppercase tracking-[0.24em] lg:text-[10px] ${subColorClass}`}
+        className={`mt-2 font-ui-sans text-[9px] font-medium uppercase tracking-[0.26em] sm:text-[10px] ${subColorClass}`}
       >
-        Lohardaga · Est. 1971
+        Mahadev Ashram · Est. 1971
       </span>
     </span>
   );

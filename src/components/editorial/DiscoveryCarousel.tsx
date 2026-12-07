@@ -11,7 +11,11 @@ import { CircleArrow } from "./CircleArrow";
  * Reproduces Winchester's right-bleed 395x593 card proportions, CSS scroll-snap,
  * touch swipe, keyboard arrow navigation, and circular controls.
  */
-export function DiscoveryCarousel() {
+export function DiscoveryCarousel({
+  id = "discovery",
+}: {
+  readonly id?: string;
+} = {}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -44,13 +48,13 @@ export function DiscoveryCarousel() {
 
   return (
     <section
-      id="discovery"
-      aria-labelledby="discovery-heading"
+      id={id}
+      aria-labelledby={`${id}-heading`}
       className="scroll-mt-[82px] overflow-x-clip bg-[var(--color-paper)] py-16 text-[var(--color-ink)] sm:py-20 lg:scroll-mt-[106px] lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
         <h2
-          id="discovery-heading"
+          id={`${id}-heading`}
           className="font-display text-[36px] font-normal tracking-[0.02em] text-[var(--color-ink)] sm:text-[42px] lg:text-[48px]"
         >
           {SCHOOL_CONTENT.discoveryCarousel.heading}
