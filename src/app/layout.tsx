@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Libre_Baskerville } from "next/font/google";
+import { Cormorant_Garamond, Inter, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 import { SCHOOL_CONTENT } from "@/content/school";
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const libreBaskerville = Libre_Baskerville({
   subsets: ["latin"],
@@ -21,7 +29,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: SCHOOL_CONTENT.institutionName,
   description: SCHOOL_CONTENT.metaDescription,
-  // Temporary preview guard while hosted on GitHub Pages prior to public launch.
+  // Temporary preview guard while hosted prior to public launch.
   robots: {
     index: false,
     follow: false,
@@ -51,14 +59,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${libreBaskerville.variable} ${inter.variable}`}
+      className={`${cormorantGaramond.variable} ${libreBaskerville.variable} ${inter.variable}`}
     >
       <body className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] selection:bg-[var(--color-cobalt)] selection:text-[var(--color-white)]">
         <a
-          href="#editorial-arrival"
+          href="#introduction"
           className="sr-only sr-only-focusable text-sm font-medium tracking-wide"
         >
-          Skip to school overview
+          Skip to main content
         </a>
         {children}
       </body>
