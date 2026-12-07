@@ -1,15 +1,19 @@
 import { EditorialHero } from "@/components/editorial/EditorialHero";
 import { EditorialShell } from "@/components/editorial/EditorialShell";
 import { SiteHeader } from "@/components/editorial/SiteHeader";
+import { StructuredData } from "@/components/seo/StructuredData";
+import { buildRouteMetadata } from "@/lib/seo/config";
+
+export const metadata = buildRouteMetadata("home");
 
 /**
- * Run 1 Editorial-First Homepage Architecture.
- * Preserved CinematicGate / Canvas engine is intentionally decoupled during Run 1
- * so zero cinematic scripts, manifests, or frames load during editorial browsing.
+ * Editorial-First Homepage Architecture.
+ * Preserved CinematicGate / Canvas engine remains decoupled during editorial browsing.
  */
 export default function HomePage() {
   return (
     <main className="relative bg-[var(--color-paper)] text-[var(--color-ink)]">
+      <StructuredData routeKey="home" />
       <SiteHeader />
       <EditorialHero />
       <EditorialShell />

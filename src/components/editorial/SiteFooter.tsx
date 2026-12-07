@@ -98,12 +98,32 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto w-full max-w-[1440px] overflow-hidden px-5 py-16 text-center sm:py-20 lg:px-10 lg:py-28">
-        <p
+        <svg
           aria-hidden="true"
-          className="font-display text-[clamp(2rem,6vw,5.75rem)] font-normal uppercase leading-[1.08] tracking-[0.12em] text-[var(--color-white)]/16"
+          focusable="false"
+          role="presentation"
+          viewBox="0 0 1280 210"
+          className="mx-auto w-full max-w-[1280px] select-none fill-[var(--color-white)]/16"
         >
-          {SCHOOL_CONTENT.footer.tonalMotif}
-        </p>
+          <text
+            x="640"
+            y="84"
+            textAnchor="middle"
+            className="font-display text-[88px] font-normal uppercase"
+            letterSpacing="10"
+          >
+            MANJURMATI HIGH
+          </text>
+          <text
+            x="640"
+            y="186"
+            textAnchor="middle"
+            className="font-display text-[88px] font-normal uppercase"
+            letterSpacing="10"
+          >
+            SCHOOL · SINCE 1971
+          </text>
+        </svg>
 
         <div className="mt-10 flex justify-center lg:mt-14">
           <InstitutionalMark variant="footer" tone="light" />

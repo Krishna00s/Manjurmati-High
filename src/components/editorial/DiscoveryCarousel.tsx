@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SCHOOL_CONTENT } from "@/content/school";
-import { withBasePath } from "@/lib/site/paths";
 import { CircleArrow } from "./CircleArrow";
+import { EditorialPicture } from "./EditorialPicture";
 
 /**
  * Band 6 — Learning through Discovery (2:3 Tall Portrait Carousel)
@@ -86,14 +86,9 @@ export function DiscoveryCarousel({
             className="group relative w-[74vw] max-w-[330px] shrink-0 snap-start sm:w-[330px] sm:max-w-none lg:w-[395px]"
           >
             <div className="relative aspect-[2/3] w-full overflow-hidden bg-[var(--color-ink)]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- Verified native 720x1080 portrait WebP */}
-              <img
-                src={withBasePath(card.image.src)}
-                alt={card.image.alt}
-                width={card.image.width}
-                height={card.image.height}
-                loading="lazy"
-                decoding="async"
+              <EditorialPicture
+                image={card.image}
+                sizes="(min-width: 1024px) 395px, 330px"
                 className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.025]"
               />
               <div

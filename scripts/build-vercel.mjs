@@ -15,6 +15,12 @@ const REMOTE_EXCLUDE_CINEMATIC = path.join(
 
 const isEditorialOnly = process.env.EDITORIAL_ONLY_DEPLOY !== "false";
 const isVercelRemote = process.env.VERCEL === "1";
+const resolvedSiteMode =
+  isVercelRemote && process.env.ALLOW_PUBLIC_INDEXING !== "true"
+    ? "presentation"
+    : process.env.SITE_MODE === "production"
+      ? "production"
+      : "presentation";
 
 function rmSafe(target) {
   if (fs.existsSync(target)) {
@@ -65,6 +71,7 @@ function main() {
       env: {
         ...process.env,
         EDITORIAL_ONLY_DEPLOY: isEditorialOnly ? "true" : "false",
+        SITE_MODE: resolvedSiteMode,
       },
     });
   } finally {

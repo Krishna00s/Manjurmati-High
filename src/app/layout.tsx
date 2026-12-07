@@ -2,37 +2,28 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SCHOOL_CONTENT } from "@/content/school";
+import {
+  buildRouteMetadata,
+  IS_PRODUCTION_SEO,
+  SITE_ORIGIN,
+} from "@/lib/seo/config";
 
 const cormorantGaramond = localFont({
   src: [
-    {
-      path: "../fonts/cormorant-garamond-latin-300-normal.woff2",
-      weight: "300",
-      style: "normal",
-    },
     {
       path: "../fonts/cormorant-garamond-latin-400-normal.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../fonts/cormorant-garamond-latin-400-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-    {
       path: "../fonts/cormorant-garamond-latin-500-normal.woff2",
       weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../fonts/cormorant-garamond-latin-600-normal.woff2",
-      weight: "600",
       style: "normal",
     },
   ],
   variable: "--font-display",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const libreBaskerville = localFont({
@@ -47,14 +38,10 @@ const libreBaskerville = localFont({
       weight: "400",
       style: "italic",
     },
-    {
-      path: "../fonts/libre-baskerville-latin-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
   ],
   variable: "--font-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const inter = localFont({
@@ -69,39 +56,22 @@ const inter = localFont({
       weight: "500",
       style: "normal",
     },
-    {
-      path: "../fonts/inter-latin-600-normal.woff2",
-      weight: "600",
-      style: "normal",
-    },
   ],
   variable: "--font-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
+const homeMetadata = buildRouteMetadata("home");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    IS_PRODUCTION_SEO ? SITE_ORIGIN : "https://manjurmati-high.vercel.app"
+  ),
+  ...homeMetadata,
   title: {
-    default: SCHOOL_CONTENT.institutionName,
-    template: `%s | ${SCHOOL_CONTENT.institutionName}`,
-  },
-  description: SCHOOL_CONTENT.metaDescription,
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: SCHOOL_CONTENT.institutionName,
-    title: SCHOOL_CONTENT.institutionName,
-    description: SCHOOL_CONTENT.metaDescription,
-  },
-  // Staging indexing guard remains active until public launch authorization.
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
+    default: "Manjurmati High School, Lohardaga | Since 1971",
+    template: `%s | ${SCHOOL_CONTENT.institutionName}, Lohardaga`,
   },
   icons: {
     icon: "data:,",
