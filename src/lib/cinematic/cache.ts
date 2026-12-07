@@ -22,7 +22,7 @@ export class CompressedBlobCache {
   public hits = 0;
   public misses = 0;
 
-  constructor(maxBytes = 24_000_000) {
+  constructor(maxBytes = 40_000_000) {
     this.maxBytes = maxBytes;
   }
 
@@ -58,7 +58,13 @@ export class CompressedBlobCache {
     return entry.blob;
   }
 
-  set(index: number, blob: Blob, isAnchor = false): void {
+  set(
+    index: number,
+    blob: Blob,
+    isAnchor = false,
+    targetIndex = index,
+    scrollDirection: -1 | 0 | 1 = 0
+  ): void {
     const existing = this.entries.get(index);
     if (existing) {
       this.accessTick += 1;
@@ -73,7 +79,7 @@ export class CompressedBlobCache {
     }
 
     while (this.totalBytes + blob.size > this.maxBytes && this.entries.size > 0) {
-      if (!this.evictOldestNonAnchor()) {
+      if (!this.evictFarthestNonAnchor(targetIndex, scrollDirection)) {
         this.evictOldestAny();
       }
     }
@@ -91,17 +97,28 @@ export class CompressedBlobCache {
     }
   }
 
-  private evictOldestNonAnchor(): boolean {
-    let oldest: CompressedEntry | null = null;
+  private evictFarthestNonAnchor(
+    targetIndex: number,
+    scrollDirection: -1 | 0 | 1
+  ): boolean {
+    let victim: CompressedEntry | null = null;
+    let highestScore = -Infinity;
     for (const entry of this.entries.values()) {
       if (entry.isAnchor) continue;
-      if (!oldest || entry.lastUsedAt < oldest.lastUsedAt) {
-        oldest = entry;
+      const delta = entry.index - targetIndex;
+      const distance = Math.abs(delta);
+      const isBehind =
+        scrollDirection !== 0 && Math.sign(delta) !== scrollDirection && distance > 12;
+      const lruAge = this.accessTick - entry.lastUsedAt;
+      const score = distance + (isBehind ? 180 : 0) + lruAge * 0.35;
+      if (score > highestScore) {
+        highestScore = score;
+        victim = entry;
       }
     }
-    if (!oldest) return false;
-    this.entries.delete(oldest.index);
-    this.totalBytes = Math.max(0, this.totalBytes - oldest.byteSize);
+    if (!victim) return false;
+    this.entries.delete(victim.index);
+    this.totalBytes = Math.max(0, this.totalBytes - victim.byteSize);
     return true;
   }
 
@@ -133,8 +150,8 @@ export class FrameCache {
   public misses = 0;
   public evictedCount = 0;
 
-  constructor(capacity = 10) {
-    this.capacity = Math.max(4, Math.min(12, capacity));
+  constructor(capacity = 16) {
+    this.capacity = Math.max(4, Math.min(24, capacity));
   }
 
   get maxCapacity(): number {
@@ -206,16 +223,22 @@ export class FrameCache {
   }
 
   /**
-   * Finds nearest decoded fallback frame while avoiding unintended backward visual jumps
-   * during forward scrolling (and vice versa during reverse scrolling).
+   * Finds nearest decoded fallback frame while avoiding backward jumps AND preventing
+   * premature forward leapfrogs onto far-ahead frames (such as startup anchors) past targetIndex.
    */
   findNearest(
     targetIndex: number,
     direction: -1 | 0 | 1 = 0,
     currentDrawnIndex: number | null = null
   ): { index: number; bitmap: ImageBitmap } | null {
-    let bestMonotonic: CacheEntry | null = null;
-    let bestMonotonicDist = Infinity;
+    let bestInRange: CacheEntry | null = null;
+    let bestInRangeDist = Infinity;
+
+    let bestSlightlyAhead: CacheEntry | null = null;
+    let bestSlightlyAheadDist = Infinity;
+
+    let bestBehindTarget: CacheEntry | null = null;
+    let bestBehindTargetDist = Infinity;
 
     let bestAny: CacheEntry | null = null;
     let bestAnyDist = Infinity;
@@ -227,19 +250,50 @@ export class FrameCache {
         bestAny = entry;
       }
 
-      const respectsDirection =
-        currentDrawnIndex === null ||
-        direction === 0 ||
-        (direction > 0 && targetIndex >= currentDrawnIndex && entry.index >= currentDrawnIndex) ||
-        (direction < 0 && targetIndex <= currentDrawnIndex && entry.index <= currentDrawnIndex);
-
-      if (respectsDirection && distance < bestMonotonicDist) {
-        bestMonotonicDist = distance;
-        bestMonotonic = entry;
+      if (direction > 0) {
+        const floor = currentDrawnIndex ?? -Infinity;
+        if (entry.index >= floor && entry.index <= targetIndex) {
+          if (distance < bestInRangeDist) {
+            bestInRangeDist = distance;
+            bestInRange = entry;
+          }
+        } else if (
+          entry.index > targetIndex &&
+          entry.index <= targetIndex + 24 &&
+          entry.index >= floor
+        ) {
+          if (distance < bestSlightlyAheadDist) {
+            bestSlightlyAheadDist = distance;
+            bestSlightlyAhead = entry;
+          }
+        } else if (entry.index <= targetIndex && distance < bestBehindTargetDist) {
+          bestBehindTargetDist = distance;
+          bestBehindTarget = entry;
+        }
+      } else if (direction < 0) {
+        const ceil = currentDrawnIndex ?? Infinity;
+        if (entry.index <= ceil && entry.index >= targetIndex) {
+          if (distance < bestInRangeDist) {
+            bestInRangeDist = distance;
+            bestInRange = entry;
+          }
+        } else if (
+          entry.index < targetIndex &&
+          entry.index >= targetIndex - 24 &&
+          entry.index <= ceil
+        ) {
+          if (distance < bestSlightlyAheadDist) {
+            bestSlightlyAheadDist = distance;
+            bestSlightlyAhead = entry;
+          }
+        } else if (entry.index >= targetIndex && distance < bestBehindTargetDist) {
+          bestBehindTargetDist = distance;
+          bestBehindTarget = entry;
+        }
       }
     }
 
-    const chosen = bestMonotonic ?? bestAny;
+    const chosen = bestInRange ?? bestSlightlyAhead ?? bestBehindTarget ?? bestAny;
     return chosen ? { index: chosen.index, bitmap: chosen.bitmap } : null;
   }
 
@@ -251,13 +305,22 @@ export class FrameCache {
       if (entry.index === targetIndex) {
         continue;
       }
-      const delta = entry.index - targetIndex;
-      const distance = Math.abs(delta);
-      const isBehindScroll =
-        scrollDirection !== 0 && Math.sign(delta) !== scrollDirection;
-      const directionPenalty = isBehindScroll ? 200 : 0;
+      const dir = scrollDirection === 0 ? 1 : scrollDirection;
+      const signedAhead = (entry.index - targetIndex) * dir;
+      const distance = Math.abs(signedAhead);
+
+      // Protect immediate lookahead runway (0..12 frames ahead) and micro-reversal tail (-3..0).
+      let zonePenalty = 0;
+      if (signedAhead > 0 && signedAhead <= 12) {
+        zonePenalty = -400;
+      } else if (signedAhead >= -3 && signedAhead <= 0) {
+        zonePenalty = -150;
+      } else if (signedAhead < -3) {
+        zonePenalty = 250;
+      }
+
       const recencyPenalty = (this.accessTick - entry.lastUsedAt) * 0.5;
-      const score = distance + directionPenalty + recencyPenalty;
+      const score = distance + zonePenalty + recencyPenalty;
 
       if (score > highestEvictScore) {
         highestEvictScore = score;
