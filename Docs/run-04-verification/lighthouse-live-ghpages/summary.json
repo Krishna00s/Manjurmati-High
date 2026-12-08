@@ -1,0 +1,1963 @@
+{
+  "timestamp": "2026-12-07T20:50:45.315Z",
+  "baseUrl": "https://krishna00s.github.io/Manjurmati-High",
+  "runsPerRouteProfile": 2,
+  "results": [
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "desktop",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 397,
+          "min": 292,
+          "max": 502,
+          "runs": [
+            502,
+            292
+          ]
+        },
+        "lcpMs": {
+          "median": 397,
+          "min": 292,
+          "max": 502,
+          "runs": [
+            502,
+            292
+          ]
+        },
+        "siMs": {
+          "median": 594.5,
+          "min": 453,
+          "max": 736,
+          "runs": [
+            736,
+            453
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0016,
+          "runs": [
+            0.0016,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 151.5,
+          "min": 43,
+          "max": 260,
+          "runs": [
+            260,
+            43
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 719,
+          "min": 719,
+          "max": 719,
+          "runs": [
+            719,
+            719
+          ]
+        },
+        "jsBootupMs": {
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "runs": [
+            4,
+            0
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 144,
+          "min": 118,
+          "max": 170,
+          "runs": [
+            170,
+            118
+          ]
+        },
+        "requestCount": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33,
+            33
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 555 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 97 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "mobile",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 909,
+          "min": 908,
+          "max": 910,
+          "runs": [
+            910,
+            908
+          ]
+        },
+        "lcpMs": {
+          "median": 909,
+          "min": 908,
+          "max": 910,
+          "runs": [
+            910,
+            908
+          ]
+        },
+        "siMs": {
+          "median": 1046,
+          "min": 943,
+          "max": 1149,
+          "runs": [
+            1149,
+            943
+          ]
+        },
+        "tbtMs": {
+          "median": 14.5,
+          "min": 13,
+          "max": 16,
+          "runs": [
+            13,
+            16
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 42.5,
+          "min": 42,
+          "max": 43,
+          "runs": [
+            43,
+            42
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 478,
+          "min": 478,
+          "max": 478,
+          "runs": [
+            478,
+            478
+          ]
+        },
+        "jsBootupMs": {
+          "median": 146,
+          "min": 145,
+          "max": 147,
+          "runs": [
+            145,
+            147
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 514.5,
+          "min": 506,
+          "max": 523,
+          "runs": [
+            506,
+            523
+          ]
+        },
+        "requestCount": {
+          "median": 24,
+          "min": 24,
+          "max": 24,
+          "runs": [
+            24,
+            24
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 377 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 34 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "desktop",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/heritage/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 258.5,
+          "min": 255,
+          "max": 262,
+          "runs": [
+            262,
+            255
+          ]
+        },
+        "lcpMs": {
+          "median": 465,
+          "min": 435,
+          "max": 495,
+          "runs": [
+            495,
+            435
+          ]
+        },
+        "siMs": {
+          "median": 464.5,
+          "min": 379,
+          "max": 550,
+          "runs": [
+            550,
+            379
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 152.5,
+          "min": 42,
+          "max": 263,
+          "runs": [
+            263,
+            42
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 649,
+          "min": 649,
+          "max": 649,
+          "runs": [
+            649,
+            649
+          ]
+        },
+        "jsBootupMs": {
+          "median": 1,
+          "min": 0,
+          "max": 2,
+          "runs": [
+            2,
+            0
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 123.5,
+          "min": 108,
+          "max": 139,
+          "runs": [
+            139,
+            108
+          ]
+        },
+        "requestCount": {
+          "median": 31,
+          "min": 31,
+          "max": 31,
+          "runs": [
+            31,
+            31
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0,
+          "displayValue": "Est savings of 493 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 76 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "mobile",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/heritage/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99.5,
+          "min": 99,
+          "max": 100,
+          "runs": [
+            99,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 1047,
+          "min": 951,
+          "max": 1143,
+          "runs": [
+            1143,
+            951
+          ]
+        },
+        "lcpMs": {
+          "median": 1915.5,
+          "min": 1836,
+          "max": 1995,
+          "runs": [
+            1995,
+            1836
+          ]
+        },
+        "siMs": {
+          "median": 1285,
+          "min": 951,
+          "max": 1619,
+          "runs": [
+            1619,
+            951
+          ]
+        },
+        "tbtMs": {
+          "median": 25,
+          "min": 10,
+          "max": 40,
+          "runs": [
+            40,
+            10
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 97,
+          "min": 41,
+          "max": 153,
+          "runs": [
+            153,
+            41
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 657,
+          "min": 657,
+          "max": 657,
+          "runs": [
+            657,
+            657
+          ]
+        },
+        "jsBootupMs": {
+          "median": 145.5,
+          "min": 138,
+          "max": 153,
+          "runs": [
+            138,
+            153
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 591.5,
+          "min": 505,
+          "max": 678,
+          "runs": [
+            678,
+            505
+          ]
+        },
+        "requestCount": {
+          "median": 27,
+          "min": 27,
+          "max": 27,
+          "runs": [
+            27,
+            27
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0,
+          "displayValue": "Est savings of 529 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 113 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "desktop",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/education/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 332.5,
+          "min": 294,
+          "max": 371,
+          "runs": [
+            294,
+            371
+          ]
+        },
+        "lcpMs": {
+          "median": 463,
+          "min": 463,
+          "max": 463,
+          "runs": [
+            463,
+            463
+          ]
+        },
+        "siMs": {
+          "median": 514.5,
+          "min": 478,
+          "max": 551,
+          "runs": [
+            551,
+            478
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0001,
+          "runs": [
+            0,
+            0.0001
+          ]
+        },
+        "ttfbMs": {
+          "median": 164,
+          "min": 63,
+          "max": 265,
+          "runs": [
+            265,
+            63
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 446,
+          "min": 446,
+          "max": 446,
+          "runs": [
+            446,
+            446
+          ]
+        },
+        "jsBootupMs": {
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "runs": [
+            0,
+            4
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 141.5,
+          "min": 116,
+          "max": 167,
+          "runs": [
+            116,
+            167
+          ]
+        },
+        "requestCount": {
+          "median": 31,
+          "min": 31,
+          "max": 31,
+          "runs": [
+            31,
+            31
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 306 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "mobile",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/education/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99.5,
+          "min": 99,
+          "max": 100,
+          "runs": [
+            99,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 1040.5,
+          "min": 930,
+          "max": 1151,
+          "runs": [
+            1151,
+            930
+          ]
+        },
+        "lcpMs": {
+          "median": 1595.5,
+          "min": 1352,
+          "max": 1839,
+          "runs": [
+            1839,
+            1352
+          ]
+        },
+        "siMs": {
+          "median": 1131.5,
+          "min": 936,
+          "max": 1327,
+          "runs": [
+            1327,
+            936
+          ]
+        },
+        "tbtMs": {
+          "median": 10.5,
+          "min": 9,
+          "max": 12,
+          "runs": [
+            12,
+            9
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0006,
+          "runs": [
+            0.0006,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 43.5,
+          "min": 42,
+          "max": 45,
+          "runs": [
+            42,
+            45
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 438,
+          "min": 438,
+          "max": 438,
+          "runs": [
+            438,
+            438
+          ]
+        },
+        "jsBootupMs": {
+          "median": 154,
+          "min": 148,
+          "max": 160,
+          "runs": [
+            160,
+            148
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 560.5,
+          "min": 493,
+          "max": 628,
+          "runs": [
+            628,
+            493
+          ]
+        },
+        "requestCount": {
+          "median": 29,
+          "min": 29,
+          "max": 29,
+          "runs": [
+            29,
+            29
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 326 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "desktop",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/campus-life/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 295,
+          "min": 250,
+          "max": 340,
+          "runs": [
+            250,
+            340
+          ]
+        },
+        "lcpMs": {
+          "median": 524,
+          "min": 507,
+          "max": 541,
+          "runs": [
+            541,
+            507
+          ]
+        },
+        "siMs": {
+          "median": 536,
+          "min": 514,
+          "max": 558,
+          "runs": [
+            514,
+            558
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0001,
+          "runs": [
+            0,
+            0.0001
+          ]
+        },
+        "ttfbMs": {
+          "median": 170,
+          "min": 87,
+          "max": 253,
+          "runs": [
+            253,
+            87
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 697,
+          "min": 697,
+          "max": 697,
+          "runs": [
+            697,
+            697
+          ]
+        },
+        "jsBootupMs": {
+          "median": 2.5,
+          "min": 0,
+          "max": 5,
+          "runs": [
+            0,
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 139,
+          "min": 109,
+          "max": 169,
+          "runs": [
+            109,
+            169
+          ]
+        },
+        "requestCount": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33,
+            33
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0,
+          "displayValue": "Est savings of 537 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 117 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "mobile",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/campus-life/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99.5,
+          "min": 99,
+          "max": 100,
+          "runs": [
+            99,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 1031,
+          "min": 904,
+          "max": 1158,
+          "runs": [
+            1158,
+            904
+          ]
+        },
+        "lcpMs": {
+          "median": 1662.5,
+          "min": 1429,
+          "max": 1896,
+          "runs": [
+            1896,
+            1429
+          ]
+        },
+        "siMs": {
+          "median": 1261,
+          "min": 910,
+          "max": 1612,
+          "runs": [
+            1612,
+            910
+          ]
+        },
+        "tbtMs": {
+          "median": 9,
+          "min": 9,
+          "max": 9,
+          "runs": [
+            9,
+            9
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 42,
+          "min": 41,
+          "max": 43,
+          "runs": [
+            43,
+            41
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 639,
+          "min": 639,
+          "max": 639,
+          "runs": [
+            639,
+            639
+          ]
+        },
+        "jsBootupMs": {
+          "median": 140,
+          "min": 140,
+          "max": 140,
+          "runs": [
+            140,
+            140
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 519,
+          "min": 453,
+          "max": 585,
+          "runs": [
+            585,
+            453
+          ]
+        },
+        "requestCount": {
+          "median": 26,
+          "min": 26,
+          "max": 26,
+          "runs": [
+            26,
+            26
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 527 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 140 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "desktop",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/admissions/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 290,
+          "min": 254,
+          "max": 326,
+          "runs": [
+            254,
+            326
+          ]
+        },
+        "lcpMs": {
+          "median": 426.5,
+          "min": 390,
+          "max": 463,
+          "runs": [
+            463,
+            390
+          ]
+        },
+        "siMs": {
+          "median": 504.5,
+          "min": 476,
+          "max": 533,
+          "runs": [
+            533,
+            476
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0.0001,
+          "max": 0.0001,
+          "runs": [
+            0.0001,
+            0.0001
+          ]
+        },
+        "ttfbMs": {
+          "median": 157.5,
+          "min": 44,
+          "max": 271,
+          "runs": [
+            271,
+            44
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 494,
+          "min": 494,
+          "max": 494,
+          "runs": [
+            494,
+            494
+          ]
+        },
+        "jsBootupMs": {
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "runs": [
+            0,
+            4
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 148,
+          "min": 137,
+          "max": 159,
+          "runs": [
+            137,
+            159
+          ]
+        },
+        "requestCount": {
+          "median": 29,
+          "min": 29,
+          "max": 29,
+          "runs": [
+            29,
+            29
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 351 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "mobile",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/admissions/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99.5,
+          "min": 99,
+          "max": 100,
+          "runs": [
+            99,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 1016.5,
+          "min": 941,
+          "max": 1092,
+          "runs": [
+            1092,
+            941
+          ]
+        },
+        "lcpMs": {
+          "median": 1634,
+          "min": 1434,
+          "max": 1834,
+          "runs": [
+            1834,
+            1434
+          ]
+        },
+        "siMs": {
+          "median": 1169.5,
+          "min": 962,
+          "max": 1377,
+          "runs": [
+            1377,
+            962
+          ]
+        },
+        "tbtMs": {
+          "median": 10,
+          "min": 10,
+          "max": 10,
+          "runs": [
+            10,
+            10
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0006,
+          "runs": [
+            0.0006,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 42.5,
+          "min": 42,
+          "max": 43,
+          "runs": [
+            42,
+            43
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 462,
+          "min": 462,
+          "max": 462,
+          "runs": [
+            462,
+            462
+          ]
+        },
+        "jsBootupMs": {
+          "median": 142.5,
+          "min": 142,
+          "max": 143,
+          "runs": [
+            142,
+            143
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 560,
+          "min": 516,
+          "max": 604,
+          "runs": [
+            604,
+            516
+          ]
+        },
+        "requestCount": {
+          "median": 24,
+          "min": 24,
+          "max": 24,
+          "runs": [
+            24,
+            24
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 351 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "desktop",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/contact/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 293.5,
+          "min": 254,
+          "max": 333,
+          "runs": [
+            254,
+            333
+          ]
+        },
+        "lcpMs": {
+          "median": 452.5,
+          "min": 445,
+          "max": 460,
+          "runs": [
+            445,
+            460
+          ]
+        },
+        "siMs": {
+          "median": 556.5,
+          "min": 520,
+          "max": 593,
+          "runs": [
+            520,
+            593
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0001,
+          "runs": [
+            0,
+            0.0001
+          ]
+        },
+        "ttfbMs": {
+          "median": 171,
+          "min": 75,
+          "max": 267,
+          "runs": [
+            267,
+            75
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 434,
+          "min": 434,
+          "max": 434,
+          "runs": [
+            434,
+            434
+          ]
+        },
+        "jsBootupMs": {
+          "median": 2.5,
+          "min": 0,
+          "max": 5,
+          "runs": [
+            0,
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 136.5,
+          "min": 101,
+          "max": 172,
+          "runs": [
+            101,
+            172
+          ]
+        },
+        "requestCount": {
+          "median": 27,
+          "min": 27,
+          "max": 27,
+          "runs": [
+            27,
+            27
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 296 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "mobile",
+      "targetUrl": "https://krishna00s.github.io/Manjurmati-High/contact/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 63,
+          "min": 63,
+          "max": 63,
+          "runs": [
+            63,
+            63
+          ]
+        },
+        "fcpMs": {
+          "median": 1019,
+          "min": 959,
+          "max": 1079,
+          "runs": [
+            1079,
+            959
+          ]
+        },
+        "lcpMs": {
+          "median": 1575.5,
+          "min": 1364,
+          "max": 1787,
+          "runs": [
+            1787,
+            1364
+          ]
+        },
+        "siMs": {
+          "median": 1188.5,
+          "min": 959,
+          "max": 1418,
+          "runs": [
+            1418,
+            959
+          ]
+        },
+        "tbtMs": {
+          "median": 9.5,
+          "min": 9,
+          "max": 10,
+          "runs": [
+            9,
+            10
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 97,
+          "min": 40,
+          "max": 154,
+          "runs": [
+            154,
+            40
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 449,
+          "min": 449,
+          "max": 449,
+          "runs": [
+            449,
+            449
+          ]
+        },
+        "jsBootupMs": {
+          "median": 135,
+          "min": 135,
+          "max": 135,
+          "runs": [
+            135,
+            135
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 498.5,
+          "min": 458,
+          "max": 539,
+          "runs": [
+            539,
+            458
+          ]
+        },
+        "requestCount": {
+          "median": 23,
+          "min": 23,
+          "max": 23,
+          "runs": [
+            23,
+            23
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 353 KiB"
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 40 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    }
+  ]
+}

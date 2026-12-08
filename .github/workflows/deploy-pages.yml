@@ -41,6 +41,7 @@ jobs:
       - name: Build Next.js static export for GitHub Pages (Editorial-Only)
         env:
           GITHUB_PAGES: "true"
+          NEXT_PUBLIC_BASE_PATH: "/Manjurmati-High"
           EDITORIAL_ONLY_DEPLOY: "true"
           SITE_MODE: "presentation"
         run: npm run build:pages

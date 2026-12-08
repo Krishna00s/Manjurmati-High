@@ -135,24 +135,38 @@ function main() {
 
   let stashed = false;
   if (isEditorialOnly && fs.existsSync(CINEMATIC_DIR)) {
-    rmSafe(STASH_CINEMATIC);
-    fs.mkdirSync(STASH_DIR, { recursive: true });
-    fs.renameSync(CINEMATIC_DIR, STASH_CINEMATIC);
-    stashed = true;
+    try {
+      rmSafe(STASH_CINEMATIC);
+      fs.mkdirSync(STASH_DIR, { recursive: true });
+      fs.renameSync(CINEMATIC_DIR, STASH_CINEMATIC);
+      stashed = true;
+    } catch {
+      console.warn(
+        "Notice: public/media/cinematic rename locked briefly on Windows; cleaning out/media/cinematic after export instead."
+      );
+    }
   }
 
+  const pagesDistDir = ".next-pages-build";
+  const pagesDistPath = path.join(ROOT, pagesDistDir);
   try {
     rmSafe(OUT_DIR);
-    rmSafe(path.join(ROOT, ".next"));
+    rmSafe(pagesDistPath);
     execSync("npx next build", {
       cwd: ROOT,
       stdio: "inherit",
       env: {
         ...process.env,
         GITHUB_PAGES: "true",
+        NEXT_PUBLIC_BASE_PATH: "/Manjurmati-High",
+        NEXT_DIST_DIR: pagesDistDir,
         EDITORIAL_ONLY_DEPLOY: isEditorialOnly ? "true" : "false",
       },
     });
+    if (!fs.existsSync(OUT_DIR) && fs.existsSync(pagesDistPath)) {
+      fs.renameSync(pagesDistPath, OUT_DIR);
+    }
+    rmSafe(pagesDistPath);
     if (isEditorialOnly) {
       rmSafe(path.join(OUT_DIR, "media", "cinematic"));
     }

@@ -32,13 +32,17 @@ export function EditorialHero() {
         }}
       />
 
-      <div className="hero-content-safe relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-[218px] pb-12 text-center text-[var(--color-white)] min-[390px]:pt-[248px] sm:px-8 sm:pt-[204px] lg:px-10 lg:pt-[216px] xl:pt-[236px]">
-        <h1 className="hero-headline-safe mx-auto font-display text-[36px] font-normal uppercase leading-[1.06] tracking-[0.025em] text-[var(--color-white)] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] min-[375px]:text-[41px] min-[390px]:text-[43px] min-[430px]:text-[48px] sm:text-[58px] md:text-[66px] lg:text-[76px] xl:text-[85px] xl:leading-[1.04] min-[1920px]:text-[136px] min-[1920px]:leading-[1.03]">
-          <span className="block">{SCHOOL_CONTENT.heroCopy.lineOne}</span>
-          <span className="mt-1 block">{SCHOOL_CONTENT.heroCopy.lineTwo}</span>
+      <div className="hero-content-safe relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-[218px] pb-12 text-center text-[var(--color-white)] min-[390px]:pt-[248px] sm:px-8 sm:pt-[156px] lg:px-10 lg:pt-[172px] xl:pt-[180px]">
+        <h1 className="hero-headline-safe mx-auto font-display text-[52px] font-normal uppercase leading-[1.08] tracking-[0.025em] text-[var(--color-white)] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] min-[375px]:text-[60px] min-[390px]:text-[65px] min-[390px]:leading-[1.12] sm:text-[62px] md:text-[68px] lg:text-[76px] xl:text-[85px] xl:leading-[1.04] min-[1920px]:text-[112px] min-[1920px]:leading-[1.03]">
+          <span className="block sm:inline">
+            {SCHOOL_CONTENT.heroCopy.lineOne}
+          </span>{" "}
+          <span className="mt-1 block sm:mt-0 sm:inline">
+            {SCHOOL_CONTENT.heroCopy.lineTwo}
+          </span>
         </h1>
 
-        <p className="mt-5 font-display text-[25px] font-normal uppercase leading-none tracking-[0.12em] text-[var(--color-white)] [text-shadow:0_2px_14px_rgba(0,0,0,0.45)] min-[390px]:text-[28px] sm:text-[36px] md:text-[42px] lg:text-[48px] xl:text-[52px] min-[1920px]:mt-7 min-[1920px]:text-[64px]">
+        <p className="mt-5 font-display text-[28px] font-normal uppercase leading-none tracking-[0.12em] text-[var(--color-white)] [text-shadow:0_2px_14px_rgba(0,0,0,0.45)] min-[390px]:text-[30px] sm:text-[36px] md:text-[44px] lg:text-[50px] xl:text-[55px] min-[1920px]:mt-7 min-[1920px]:text-[64px]">
           {SCHOOL_CONTENT.heroCopy.subline}
         </p>
       </div>

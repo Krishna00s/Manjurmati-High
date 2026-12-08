@@ -104,8 +104,8 @@ export const SCHOOL_CONTENT = {
   },
 
   heroCopy: {
-    lineOne: "WHERE WE BECOME",
-    lineTwo: "WHO WE ARE",
+    lineOne: "ORIGINAL",
+    lineTwo: "THINKING",
     subline: "SINCE 1971",
   },
 

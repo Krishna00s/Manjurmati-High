@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
         },
       }
     : {}),
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
