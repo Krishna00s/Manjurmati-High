@@ -1,0 +1,1900 @@
+{
+  "timestamp": "2026-12-07T20:46:05.513Z",
+  "baseUrl": "https://manjurmati-high.vercel.app",
+  "runsPerRouteProfile": 2,
+  "results": [
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "desktop",
+      "targetUrl": "https://manjurmati-high.vercel.app/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 316.5,
+          "min": 279,
+          "max": 354,
+          "runs": [
+            354,
+            279
+          ]
+        },
+        "lcpMs": {
+          "median": 316.5,
+          "min": 279,
+          "max": 354,
+          "runs": [
+            354,
+            279
+          ]
+        },
+        "siMs": {
+          "median": 497,
+          "min": 412,
+          "max": 582,
+          "runs": [
+            582,
+            412
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0001,
+          "runs": [
+            0.0001,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 78,
+          "min": 61,
+          "max": 95,
+          "runs": [
+            95,
+            61
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 709,
+          "min": 709,
+          "max": 709,
+          "runs": [
+            709,
+            709
+          ]
+        },
+        "jsBootupMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4,
+            4
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 152.5,
+          "min": 144,
+          "max": 161,
+          "runs": [
+            161,
+            144
+          ]
+        },
+        "requestCount": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33,
+            33
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 97 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "mobile",
+      "targetUrl": "https://manjurmati-high.vercel.app/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 1025,
+          "min": 1018,
+          "max": 1032,
+          "runs": [
+            1018,
+            1032
+          ]
+        },
+        "lcpMs": {
+          "median": 1025,
+          "min": 1018,
+          "max": 1032,
+          "runs": [
+            1018,
+            1032
+          ]
+        },
+        "siMs": {
+          "median": 1170.5,
+          "min": 1075,
+          "max": 1266,
+          "runs": [
+            1075,
+            1266
+          ]
+        },
+        "tbtMs": {
+          "median": 17,
+          "min": 11,
+          "max": 23,
+          "runs": [
+            11,
+            23
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0005,
+          "runs": [
+            0.0005,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 67.5,
+          "min": 61,
+          "max": 74,
+          "runs": [
+            61,
+            74
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 470,
+          "min": 470,
+          "max": 470,
+          "runs": [
+            470,
+            470
+          ]
+        },
+        "jsBootupMs": {
+          "median": 149.5,
+          "min": 144,
+          "max": 155,
+          "runs": [
+            144,
+            155
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 594,
+          "min": 558,
+          "max": 630,
+          "runs": [
+            558,
+            630
+          ]
+        },
+        "requestCount": {
+          "median": 24,
+          "min": 24,
+          "max": 24,
+          "runs": [
+            24,
+            24
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 34 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "desktop",
+      "targetUrl": "https://manjurmati-high.vercel.app/heritage",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 62,
+          "min": 58,
+          "max": 66,
+          "runs": [
+            66,
+            58
+          ]
+        },
+        "fcpMs": {
+          "median": 305.5,
+          "min": 294,
+          "max": 317,
+          "runs": [
+            317,
+            294
+          ]
+        },
+        "lcpMs": {
+          "median": 450.5,
+          "min": 441,
+          "max": 460,
+          "runs": [
+            441,
+            460
+          ]
+        },
+        "siMs": {
+          "median": 462,
+          "min": 441,
+          "max": 483,
+          "runs": [
+            483,
+            441
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0001,
+          "runs": [
+            0.0001,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 61.5,
+          "min": 61,
+          "max": 62,
+          "runs": [
+            61,
+            62
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 640,
+          "min": 640,
+          "max": 640,
+          "runs": [
+            640,
+            640
+          ]
+        },
+        "jsBootupMs": {
+          "median": 4,
+          "min": 3,
+          "max": 5,
+          "runs": [
+            3,
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 152.5,
+          "min": 136,
+          "max": 169,
+          "runs": [
+            136,
+            169
+          ]
+        },
+        "requestCount": {
+          "median": 31,
+          "min": 31,
+          "max": 31,
+          "runs": [
+            31,
+            31
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "robots-txt",
+          "title": "robots.txt is not valid",
+          "score": 0
+        },
+        {
+          "id": "llms-txt",
+          "title": "llms.txt does not follow recommendations",
+          "score": 0
+        },
+        {
+          "id": "ard-schema",
+          "title": "ARD manifest is invalid",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 76 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "mobile",
+      "targetUrl": "https://manjurmati-high.vercel.app/heritage",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99.5,
+          "min": 99,
+          "max": 100,
+          "runs": [
+            99,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 998.5,
+          "min": 962,
+          "max": 1035,
+          "runs": [
+            1035,
+            962
+          ]
+        },
+        "lcpMs": {
+          "median": 1755,
+          "min": 1541,
+          "max": 1969,
+          "runs": [
+            1969,
+            1541
+          ]
+        },
+        "siMs": {
+          "median": 1110,
+          "min": 962,
+          "max": 1258,
+          "runs": [
+            1258,
+            962
+          ]
+        },
+        "tbtMs": {
+          "median": 26,
+          "min": 7,
+          "max": 45,
+          "runs": [
+            45,
+            7
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 44.5,
+          "min": 42,
+          "max": 47,
+          "runs": [
+            42,
+            47
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 649,
+          "min": 649,
+          "max": 649,
+          "runs": [
+            649,
+            649
+          ]
+        },
+        "jsBootupMs": {
+          "median": 152.5,
+          "min": 147,
+          "max": 158,
+          "runs": [
+            158,
+            147
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 484,
+          "min": 406,
+          "max": 562,
+          "runs": [
+            562,
+            406
+          ]
+        },
+        "requestCount": {
+          "median": 27,
+          "min": 27,
+          "max": 27,
+          "runs": [
+            27,
+            27
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 113 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "desktop",
+      "targetUrl": "https://manjurmati-high.vercel.app/education",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 348,
+          "min": 283,
+          "max": 413,
+          "runs": [
+            283,
+            413
+          ]
+        },
+        "lcpMs": {
+          "median": 426.5,
+          "min": 351,
+          "max": 502,
+          "runs": [
+            351,
+            502
+          ]
+        },
+        "siMs": {
+          "median": 463.5,
+          "min": 346,
+          "max": 581,
+          "runs": [
+            346,
+            581
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0001,
+          "runs": [
+            0,
+            0.0001
+          ]
+        },
+        "ttfbMs": {
+          "median": 44,
+          "min": 43,
+          "max": 45,
+          "runs": [
+            43,
+            45
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 437,
+          "min": 437,
+          "max": 437,
+          "runs": [
+            437,
+            437
+          ]
+        },
+        "jsBootupMs": {
+          "median": 2.5,
+          "min": 0,
+          "max": 5,
+          "runs": [
+            0,
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 152.5,
+          "min": 109,
+          "max": 196,
+          "runs": [
+            109,
+            196
+          ]
+        },
+        "requestCount": {
+          "median": 31,
+          "min": 31,
+          "max": 31,
+          "runs": [
+            31,
+            31
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "mobile",
+      "targetUrl": "https://manjurmati-high.vercel.app/education",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 1077.5,
+          "min": 1015,
+          "max": 1140,
+          "runs": [
+            1140,
+            1015
+          ]
+        },
+        "lcpMs": {
+          "median": 1680.5,
+          "min": 1649,
+          "max": 1712,
+          "runs": [
+            1649,
+            1712
+          ]
+        },
+        "siMs": {
+          "median": 1170,
+          "min": 1081,
+          "max": 1259,
+          "runs": [
+            1259,
+            1081
+          ]
+        },
+        "tbtMs": {
+          "median": 10,
+          "min": 10,
+          "max": 10,
+          "runs": [
+            10,
+            10
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0006,
+          "runs": [
+            0.0006,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 54.5,
+          "min": 49,
+          "max": 60,
+          "runs": [
+            49,
+            60
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 430,
+          "min": 430,
+          "max": 430,
+          "runs": [
+            430,
+            430
+          ]
+        },
+        "jsBootupMs": {
+          "median": 148,
+          "min": 147,
+          "max": 149,
+          "runs": [
+            147,
+            149
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 631.5,
+          "min": 621,
+          "max": 642,
+          "runs": [
+            642,
+            621
+          ]
+        },
+        "requestCount": {
+          "median": 29,
+          "min": 29,
+          "max": 29,
+          "runs": [
+            29,
+            29
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "desktop",
+      "targetUrl": "https://manjurmati-high.vercel.app/campus-life",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 371,
+          "min": 289,
+          "max": 453,
+          "runs": [
+            289,
+            453
+          ]
+        },
+        "lcpMs": {
+          "median": 488.5,
+          "min": 429,
+          "max": 548,
+          "runs": [
+            429,
+            548
+          ]
+        },
+        "siMs": {
+          "median": 545,
+          "min": 410,
+          "max": 680,
+          "runs": [
+            410,
+            680
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0.0001,
+          "max": 0.0001,
+          "runs": [
+            0.0001,
+            0.0001
+          ]
+        },
+        "ttfbMs": {
+          "median": 59.5,
+          "min": 59,
+          "max": 60,
+          "runs": [
+            60,
+            59
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 688,
+          "min": 688,
+          "max": 688,
+          "runs": [
+            688,
+            688
+          ]
+        },
+        "jsBootupMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4,
+            4
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 162,
+          "min": 143,
+          "max": 181,
+          "runs": [
+            143,
+            181
+          ]
+        },
+        "requestCount": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33,
+            33
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 117 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "mobile",
+      "targetUrl": "https://manjurmati-high.vercel.app/campus-life",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 1003,
+          "min": 994,
+          "max": 1012,
+          "runs": [
+            1012,
+            994
+          ]
+        },
+        "lcpMs": {
+          "median": 1610.5,
+          "min": 1458,
+          "max": 1763,
+          "runs": [
+            1458,
+            1763
+          ]
+        },
+        "siMs": {
+          "median": 1092,
+          "min": 1047,
+          "max": 1137,
+          "runs": [
+            1047,
+            1137
+          ]
+        },
+        "tbtMs": {
+          "median": 11.5,
+          "min": 10,
+          "max": 13,
+          "runs": [
+            10,
+            13
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0.0006,
+          "max": 0.0006,
+          "runs": [
+            0.0006,
+            0.0006
+          ]
+        },
+        "ttfbMs": {
+          "median": 57.5,
+          "min": 57,
+          "max": 58,
+          "runs": [
+            58,
+            57
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 631,
+          "min": 631,
+          "max": 631,
+          "runs": [
+            631,
+            631
+          ]
+        },
+        "jsBootupMs": {
+          "median": 145.5,
+          "min": 140,
+          "max": 151,
+          "runs": [
+            140,
+            151
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 588.5,
+          "min": 568,
+          "max": 609,
+          "runs": [
+            568,
+            609
+          ]
+        },
+        "requestCount": {
+          "median": 26,
+          "min": 26,
+          "max": 26,
+          "runs": [
+            26,
+            26
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 140 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "desktop",
+      "targetUrl": "https://manjurmati-high.vercel.app/admissions",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 291.5,
+          "min": 291,
+          "max": 292,
+          "runs": [
+            291,
+            292
+          ]
+        },
+        "lcpMs": {
+          "median": 421,
+          "min": 419,
+          "max": 423,
+          "runs": [
+            419,
+            423
+          ]
+        },
+        "siMs": {
+          "median": 421,
+          "min": 419,
+          "max": 423,
+          "runs": [
+            423,
+            419
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0.0001,
+          "runs": [
+            0.0001,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "runs": [
+            60,
+            60
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 485,
+          "min": 485,
+          "max": 485,
+          "runs": [
+            485,
+            485
+          ]
+        },
+        "jsBootupMs": {
+          "median": 3.5,
+          "min": 3,
+          "max": 4,
+          "runs": [
+            3,
+            4
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 147.5,
+          "min": 137,
+          "max": 158,
+          "runs": [
+            158,
+            137
+          ]
+        },
+        "requestCount": {
+          "median": 29,
+          "min": 29,
+          "max": 29,
+          "runs": [
+            29,
+            29
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "mobile",
+      "targetUrl": "https://manjurmati-high.vercel.app/admissions",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 951.5,
+          "min": 940,
+          "max": 963,
+          "runs": [
+            963,
+            940
+          ]
+        },
+        "lcpMs": {
+          "median": 1465,
+          "min": 1465,
+          "max": 1465,
+          "runs": [
+            1465,
+            1465
+          ]
+        },
+        "siMs": {
+          "median": 972.5,
+          "min": 963,
+          "max": 982,
+          "runs": [
+            963,
+            982
+          ]
+        },
+        "tbtMs": {
+          "median": 11,
+          "min": 11,
+          "max": 11,
+          "runs": [
+            11,
+            11
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 46.5,
+          "min": 45,
+          "max": 48,
+          "runs": [
+            45,
+            48
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 454,
+          "min": 454,
+          "max": 454,
+          "runs": [
+            454,
+            454
+          ]
+        },
+        "jsBootupMs": {
+          "median": 158,
+          "min": 155,
+          "max": 161,
+          "runs": [
+            161,
+            155
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 451.5,
+          "min": 438,
+          "max": 465,
+          "runs": [
+            438,
+            465
+          ]
+        },
+        "requestCount": {
+          "median": 24,
+          "min": 24,
+          "max": 24,
+          "runs": [
+            24,
+            24
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "desktop",
+      "targetUrl": "https://manjurmati-high.vercel.app/contact",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 336,
+          "min": 260,
+          "max": 412,
+          "runs": [
+            260,
+            412
+          ]
+        },
+        "lcpMs": {
+          "median": 443,
+          "min": 348,
+          "max": 538,
+          "runs": [
+            348,
+            538
+          ]
+        },
+        "siMs": {
+          "median": 461,
+          "min": 386,
+          "max": 536,
+          "runs": [
+            386,
+            536
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0.0001,
+          "max": 0.0001,
+          "runs": [
+            0.0001,
+            0.0001
+          ]
+        },
+        "ttfbMs": {
+          "median": 46.5,
+          "min": 42,
+          "max": 51,
+          "runs": [
+            42,
+            51
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 425,
+          "min": 425,
+          "max": 425,
+          "runs": [
+            425,
+            425
+          ]
+        },
+        "jsBootupMs": {
+          "median": 2.5,
+          "min": 0,
+          "max": 5,
+          "runs": [
+            0,
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 147.5,
+          "min": 118,
+          "max": 177,
+          "runs": [
+            118,
+            177
+          ]
+        },
+        "requestCount": {
+          "median": 27,
+          "min": 27,
+          "max": 27,
+          "runs": [
+            27,
+            27
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "mobile",
+      "targetUrl": "https://manjurmati-high.vercel.app/contact",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99.5,
+          "min": 99,
+          "max": 100,
+          "runs": [
+            99,
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100,
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66,
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 1020.5,
+          "min": 942,
+          "max": 1099,
+          "runs": [
+            1099,
+            942
+          ]
+        },
+        "lcpMs": {
+          "median": 1599.5,
+          "min": 1392,
+          "max": 1807,
+          "runs": [
+            1807,
+            1392
+          ]
+        },
+        "siMs": {
+          "median": 1126,
+          "min": 956,
+          "max": 1296,
+          "runs": [
+            1296,
+            956
+          ]
+        },
+        "tbtMs": {
+          "median": 9.5,
+          "min": 9,
+          "max": 10,
+          "runs": [
+            9,
+            10
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0,
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 42,
+          "min": 42,
+          "max": 42,
+          "runs": [
+            42,
+            42
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 441,
+          "min": 441,
+          "max": 441,
+          "runs": [
+            441,
+            441
+          ]
+        },
+        "jsBootupMs": {
+          "median": 144.5,
+          "min": 136,
+          "max": 153,
+          "runs": [
+            136,
+            153
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 460,
+          "min": 389,
+          "max": 531,
+          "runs": [
+            531,
+            389
+          ]
+        },
+        "requestCount": {
+          "median": 23,
+          "min": 23,
+          "max": 23,
+          "runs": [
+            23,
+            23
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 40 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        }
+      ]
+    }
+  ]
+}
