@@ -53,18 +53,29 @@ function main() {
       );
     } else {
       // Local verification: stash atomically outside public/ during next build and always restore afterwards.
-      rmSafe(LOCAL_STASH_CINEMATIC);
-      fs.mkdirSync(LOCAL_STASH_DIR, { recursive: true });
-      fs.renameSync(CINEMATIC_DIR, LOCAL_STASH_CINEMATIC);
-      stashedPath = LOCAL_STASH_CINEMATIC;
-      console.log(
-        "Local editorial-only Vercel build: temporarily stashed public/media/cinematic/ during next build."
-      );
+      try {
+        rmSafe(LOCAL_STASH_CINEMATIC);
+        fs.mkdirSync(LOCAL_STASH_DIR, { recursive: true });
+        fs.renameSync(CINEMATIC_DIR, LOCAL_STASH_CINEMATIC);
+        stashedPath = LOCAL_STASH_CINEMATIC;
+        console.log(
+          "Local editorial-only Vercel build: temporarily stashed public/media/cinematic/ during next build."
+        );
+      } catch {
+        console.warn(
+          "Notice: public/media/cinematic rename locked briefly on Windows; continuing local verification build (next.config.ts outputFileTracingExcludes remains active)."
+        );
+      }
     }
   }
 
+  const targetDistDir =
+    !isVercelRemote && process.env.NEXT_DIST_DIR
+      ? process.env.NEXT_DIST_DIR
+      : ".next";
+
   try {
-    rmSafe(path.join(ROOT, ".next"));
+    rmSafe(path.join(ROOT, targetDistDir));
     execSync("npx next build", {
       cwd: ROOT,
       stdio: "inherit",
