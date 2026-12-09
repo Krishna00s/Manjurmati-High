@@ -8,6 +8,8 @@ import {
   SITE_ORIGIN,
 } from "@/lib/seo/config";
 
+import { withBasePath } from "@/lib/site/paths";
+
 const cormorantGaramond = localFont({
   src: [
     {
@@ -74,7 +76,19 @@ export const metadata: Metadata = {
     template: `%s | ${SCHOOL_CONTENT.institutionName}, Lohardaga`,
   },
   icons: {
-    icon: "data:,",
+    icon: [
+      {
+        url: withBasePath("/icon-wheel.svg"),
+        type: "image/svg+xml",
+      },
+    ],
+    apple: [
+      {
+        url: withBasePath("/apple-touch-icon.png"),
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
   },
 };
 

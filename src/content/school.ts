@@ -91,7 +91,7 @@ export const SCHOOL_CONTENT = {
   locationLabel: "Mahadev Ashram, Lohardaga",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Manjurmati+High+School+Mahadev+Ashram+Lohardaga+Jharkhand",
-  emblemAvailable: false,
+  emblemAvailable: true,
   metaDescription:
     "Manjurmati High School at Mahadev Ashram, Lohardaga. Established on 17 January 1971.",
 
@@ -104,8 +104,8 @@ export const SCHOOL_CONTENT = {
   },
 
   heroCopy: {
-    lineOne: "ORIGINAL",
-    lineTwo: "THINKING",
+    lineOne: "LEARN",
+    lineTwo: "TO RISE",
     subline: "SINCE 1971",
   },
 
