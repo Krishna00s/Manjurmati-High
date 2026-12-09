@@ -10,7 +10,7 @@ import {
 
 /**
  * Band 1 — Institutional Introduction
- * Surface: Paper (#F4F2ED) | Centered orientation statement.
+ * Surface: Paper (#F4F2ED) | Wide left-aligned editorial serif composition.
  */
 export function IntroductionBand() {
   return (
@@ -18,15 +18,24 @@ export function IntroductionBand() {
       id="main-content"
       tabIndex={-1}
       aria-label="Institutional Introduction"
-      className="flex min-h-[340px] scroll-mt-[82px] items-center bg-[var(--color-paper)] px-5 py-16 text-[var(--color-ink)] focus:outline-none sm:py-20 lg:min-h-[560px] lg:scroll-mt-[106px] lg:px-10 lg:py-28 min-[1440px]:min-h-[596px]"
+      className="scroll-mt-[82px] bg-[var(--color-paper)] py-16 text-[var(--color-ink)] focus:outline-none sm:py-22 lg:scroll-mt-[106px] lg:py-28 min-[1440px]:py-32"
     >
       <div
         id="introduction"
-        className="mx-auto w-full max-w-[1060px] scroll-mt-[106px] text-center"
+        className="mx-auto w-full max-w-[1360px] scroll-mt-[106px] px-5 lg:px-10"
       >
-        <p className="font-editorial-serif text-[27px] font-normal leading-[1.34] tracking-[-0.01em] text-[var(--color-ink)] sm:text-[34px] md:text-[42px] md:leading-[1.28] lg:text-[48px] lg:leading-[1.24]">
-          {SCHOOL_CONTENT.introduction.statement}
-        </p>
+        <div className="max-w-[1180px] space-y-6 text-left sm:space-y-7 lg:space-y-9">
+          {SCHOOL_CONTENT.introduction.paragraphs.map((paragraph, idx) => (
+            <p
+              key={idx}
+              data-editorial-reveal="block"
+              data-reveal-delay={idx > 0 ? String(Math.min(idx, 2)) : undefined}
+              className="intro-serif-copy font-editorial-serif font-normal text-[var(--color-ink)]"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -94,7 +103,7 @@ export function SchoolLifeBand() {
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6" data-editorial-reveal="photo">
             <div className="aspect-square w-full max-w-[600px] overflow-hidden bg-[var(--color-ink)]">
               <EditorialPicture
                 image={image}
@@ -108,18 +117,27 @@ export function SchoolLifeBand() {
             <div className="max-w-[520px]">
               <h2
                 id="school-life-heading"
+                data-editorial-reveal="heading"
                 className="font-display text-[40px] font-normal uppercase leading-[1.06] tracking-[0.03em] text-[var(--color-white)] sm:text-[48px] lg:text-[56px]"
               >
                 {heading}
               </h2>
 
-              <div className="mt-6 space-y-5 font-ui-sans text-[17px] font-normal leading-[1.52] text-[var(--color-paper)]/90 sm:text-[18px] lg:mt-7 lg:text-[20px] lg:leading-[1.45]">
+              <div
+                data-editorial-reveal="block"
+                data-reveal-delay="1"
+                className="mt-6 space-y-5 font-ui-sans text-[17px] font-normal leading-[1.52] text-[var(--color-paper)]/90 sm:text-[18px] lg:mt-7 lg:text-[20px] lg:leading-[1.45]"
+              >
                 {paragraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-6">
+              <div
+                data-editorial-reveal="caption"
+                data-reveal-delay="2"
+                className="mt-8 flex flex-wrap items-center gap-6"
+              >
                 {links.map((link) => (
                   <Link
                     key={link.label}
@@ -159,14 +177,20 @@ export function ExtraCurricularBand() {
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
         <h2
           id="extra-curricular-heading"
+          data-editorial-reveal="heading"
           className="font-display text-[36px] font-normal tracking-[0.02em] text-[var(--color-ink)] lg:text-[48px]"
         >
           {heading}
         </h2>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-3">
-          {items.map((item) => (
-            <article key={item.id} className="group flex flex-col">
+          {items.map((item, idx) => (
+            <article
+              key={item.id}
+              data-editorial-reveal="block"
+              data-reveal-delay={idx > 0 ? String(Math.min(idx, 2)) : undefined}
+              className="group flex flex-col"
+            >
               <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
                 <EditorialPicture
                   image={item.image}

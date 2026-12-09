@@ -117,8 +117,11 @@ export const SCHOOL_CONTENT = {
   },
 
   introduction: {
-    statement:
-      "Manjurmati High School was established on 17 January 1971 at Mahadev Ashram, Lohardaga.",
+    paragraphs: [
+      "Welcome to Manjurmati High School. Founded in 1971, Manjurmati is one of Lohardaga’s longest-established schools.",
+      "We offer English-medium education from Nursery to Class V at Bal Vidyavesham, followed by education for boys and girls from Classes VI to X at Manjurmati, with learning supported in both Hindi and English.",
+      "Discipline, character and the courage to face life lie at the heart of a Manjurmati education.",
+    ],
   },
 
   navigationCategories: [

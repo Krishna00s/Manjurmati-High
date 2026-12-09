@@ -8,7 +8,10 @@ import {
   SITE_ORIGIN,
 } from "@/lib/seo/config";
 
+import { EditorialMotionObserver } from "@/components/motion/EditorialMotionObserver";
 import { withBasePath } from "@/lib/site/paths";
+
+const EDITORIAL_MOTION_BOOTSTRAP = `(function(){try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){var r=document.documentElement;r.dataset.editorialMotion="ready";window.setTimeout(function(){if(!window.__editorialMotionBound){delete r.dataset.editorialMotion}},2000)}}catch(e){}})();`;
 
 const cormorantGaramond = localFont({
   src: [
@@ -106,9 +109,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${cormorantGaramond.variable} ${libreBaskerville.variable} ${inter.variable}`}
     >
       <body className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)] selection:bg-[var(--color-cobalt)] selection:text-[var(--color-white)]">
+        <script
+          dangerouslySetInnerHTML={{ __html: EDITORIAL_MOTION_BOOTSTRAP }}
+        />
+        <EditorialMotionObserver />
         <a
           href="#main-content"
           className="sr-only sr-only-focusable text-sm font-medium tracking-wide"

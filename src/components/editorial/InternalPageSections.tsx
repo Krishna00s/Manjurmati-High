@@ -48,7 +48,7 @@ export function InstitutionalPageHero({
         variant="hero"
         priority
         image={banner}
-        className="hero-zoom-active absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
       <div
@@ -60,7 +60,7 @@ export function InstitutionalPageHero({
         }}
       />
 
-      <div className="internal-hero-content-safe relative z-10 mx-auto w-full max-w-[1360px] px-5 pt-[206px] pb-8 min-[390px]:pb-9 sm:px-8 sm:pt-[228px] md:pb-14 lg:px-10 lg:pb-24">
+      <div className="internal-hero-content-safe internal-hero-reveal relative z-10 mx-auto w-full max-w-[1360px] px-5 pt-[206px] pb-8 min-[390px]:pb-9 sm:px-8 sm:pt-[228px] md:pb-14 lg:px-10 lg:pb-24">
         {eyebrow && (
           <p className="font-ui-sans text-[13px] font-medium uppercase tracking-[0.2em] text-[var(--color-white)]/90 sm:text-[15px]">
             {eyebrow}
@@ -90,7 +90,10 @@ export function EditorialIntroduction({
       className="scroll-mt-[82px] bg-[var(--color-paper)] py-14 text-[var(--color-ink)] focus:outline-none sm:py-20 lg:scroll-mt-[106px] lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
-        <p className="max-w-[920px] font-editorial-serif text-[25px] font-normal leading-[1.36] tracking-[-0.01em] text-[var(--color-ink)] sm:text-[32px] lg:text-[42px] lg:leading-[1.28]">
+        <p
+          data-editorial-reveal="block"
+          className="max-w-[920px] font-editorial-serif text-[25px] font-normal leading-[1.36] tracking-[-0.01em] text-[var(--color-ink)] sm:text-[32px] lg:text-[42px] lg:leading-[1.28]"
+        >
           {statement}
         </p>
       </div>
@@ -127,12 +130,19 @@ export function EditorialTextBlock({
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
         <div className="max-w-[780px]">
-          <h2 className="font-display text-[32px] font-normal uppercase leading-[1.1] tracking-[0.03em] sm:text-[40px] lg:text-[48px]">
+          <h2
+            data-editorial-reveal="heading"
+            className="font-display text-[32px] font-normal uppercase leading-[1.1] tracking-[0.03em] sm:text-[40px] lg:text-[48px]"
+          >
             {heading}
           </h2>
 
           {paragraphs && paragraphs.length > 0 && (
-            <div className="mt-6 space-y-5 font-ui-sans text-[17px] leading-[1.52] opacity-90 sm:text-[18px] lg:text-[20px] lg:leading-[1.45]">
+            <div
+              data-editorial-reveal="block"
+              data-reveal-delay="1"
+              className="mt-6 space-y-5 font-ui-sans text-[17px] leading-[1.52] opacity-90 sm:text-[18px] lg:text-[20px] lg:leading-[1.45]"
+            >
               {paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
@@ -211,6 +221,7 @@ export function SquareFeature({
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div
+            data-editorial-reveal="photo"
             className={`lg:col-span-6 ${
               imagePosition === "right" ? "lg:order-2 lg:col-start-7" : ""
             }`}
@@ -230,24 +241,39 @@ export function SquareFeature({
             }`}
           >
             <div className="max-w-[520px]">
-              <h2 className="font-display text-[36px] font-normal uppercase leading-[1.08] tracking-[0.03em] sm:text-[44px] lg:text-[52px]">
+              <h2
+                data-editorial-reveal="heading"
+                className="font-display text-[36px] font-normal uppercase leading-[1.08] tracking-[0.03em] sm:text-[44px] lg:text-[52px]"
+              >
                 {heading}
               </h2>
 
               {subheading && (
-                <p className="mt-4 font-editorial-serif text-[20px] italic leading-[1.35] opacity-90 sm:text-[23px] lg:text-[25px]">
+                <p
+                  data-editorial-reveal="block"
+                  data-reveal-delay="1"
+                  className="mt-4 font-editorial-serif text-[20px] italic leading-[1.35] opacity-90 sm:text-[23px] lg:text-[25px]"
+                >
                   {subheading}
                 </p>
               )}
 
-              <div className="mt-6 space-y-5 font-ui-sans text-[17px] leading-[1.52] opacity-90 sm:text-[18px] lg:text-[20px] lg:leading-[1.45]">
+              <div
+                data-editorial-reveal="block"
+                data-reveal-delay="1"
+                className="mt-6 space-y-5 font-ui-sans text-[17px] leading-[1.52] opacity-90 sm:text-[18px] lg:text-[20px] lg:leading-[1.45]"
+              >
                 {paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
 
               {ctaLabel && ctaHref && (
-                <div className="mt-8">
+                <div
+                  data-editorial-reveal="caption"
+                  data-reveal-delay="2"
+                  className="mt-8"
+                >
                   <Link
                     href={ctaHref}
                     className={`group inline-flex items-center gap-3 font-ui-sans text-[14px] font-medium uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-4 ${
@@ -305,7 +331,10 @@ export function AsymmetricPhotoFeature({
       className={`relative scroll-mt-[82px] overflow-x-clip py-14 sm:py-20 lg:scroll-mt-[106px] lg:py-24 ${SURFACE_STYLES[surface]}`}
     >
       <div className="mx-auto mb-9 w-full max-w-[1360px] px-5 lg:hidden">
-        <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
+        <div
+          data-editorial-reveal="photo"
+          className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]"
+        >
           <EditorialPicture
             image={images.mainSquare}
             sizes="94vw"
@@ -316,7 +345,10 @@ export function AsymmetricPhotoFeature({
 
       <div className="hidden lg:block">
         <div className="mx-auto grid max-w-[1360px] grid-cols-12 items-start px-10">
-          <div className="col-span-4 -ml-10 min-[1360px]:-ml-[max(2.5rem,calc((100vw-1280px)/2))]">
+          <div
+            data-editorial-reveal="photo"
+            className="col-span-4 -ml-10 min-[1360px]:-ml-[max(2.5rem,calc((100vw-1280px)/2))]"
+          >
             <div className="w-[300px] xl:w-[360px]">
               <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--color-mist)]">
                 <EditorialPicture
@@ -328,7 +360,11 @@ export function AsymmetricPhotoFeature({
             </div>
           </div>
 
-          <div className="col-span-4 col-start-7 -mt-6">
+          <div
+            data-editorial-reveal="photo"
+            data-reveal-delay="1"
+            className="col-span-4 col-start-7 -mt-6"
+          >
             <div className="w-[240px] xl:w-[288px]">
               <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
                 <EditorialPicture
@@ -346,24 +382,39 @@ export function AsymmetricPhotoFeature({
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="max-w-[520px]">
-              <h2 className="font-display text-[36px] font-normal uppercase leading-[1.08] tracking-[0.03em] sm:text-[46px] lg:text-[56px]">
+              <h2
+                data-editorial-reveal="heading"
+                className="font-display text-[36px] font-normal uppercase leading-[1.08] tracking-[0.03em] sm:text-[46px] lg:text-[56px]"
+              >
                 {heading}
               </h2>
 
               {subheading && (
-                <p className="mt-5 font-editorial-serif text-[20px] italic leading-[1.35] sm:text-[23px] lg:text-[25px]">
+                <p
+                  data-editorial-reveal="block"
+                  data-reveal-delay="1"
+                  className="mt-5 font-editorial-serif text-[20px] italic leading-[1.35] sm:text-[23px] lg:text-[25px]"
+                >
                   {subheading}
                 </p>
               )}
 
-              <div className="mt-6 space-y-5 font-ui-sans text-[17px] leading-[1.52] sm:text-[18px] lg:text-[20px] lg:leading-[1.45]">
+              <div
+                data-editorial-reveal="block"
+                data-reveal-delay="1"
+                className="mt-6 space-y-5 font-ui-sans text-[17px] leading-[1.52] sm:text-[18px] lg:text-[20px] lg:leading-[1.45]"
+              >
                 {paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
 
               {ctaLabel && ctaHref && (
-                <div className="mt-8">
+                <div
+                  data-editorial-reveal="caption"
+                  data-reveal-delay="2"
+                  className="mt-8"
+                >
                   <Link
                     href={ctaHref}
                     className="group inline-flex items-center gap-4 font-ui-sans text-[14px] font-medium uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-ink)]"
@@ -393,7 +444,11 @@ export function AsymmetricPhotoFeature({
             </div>
           </div>
 
-          <div className="hidden lg:col-span-6 lg:col-start-7 lg:block">
+          <div
+            data-editorial-reveal="photo"
+            data-reveal-delay="2"
+            className="hidden lg:col-span-6 lg:col-start-7 lg:block"
+          >
             <div className="relative pt-2 pr-12 pb-6 xl:pr-20">
               <div
                 aria-hidden="true"
@@ -428,7 +483,10 @@ export function InstitutionalQuote({
       aria-label="Institutional Statement"
       className={`py-16 sm:py-24 lg:py-28 ${SURFACE_STYLES[surface]}`}
     >
-      <div className="mx-auto flex w-full max-w-[1060px] flex-col items-center px-5 text-center lg:px-10">
+      <div
+        data-editorial-reveal="block"
+        className="mx-auto flex w-full max-w-[1060px] flex-col items-center px-5 text-center lg:px-10"
+      >
         <div className="h-[216px] w-[256px] overflow-hidden bg-[var(--color-mist)]">
           <EditorialPicture
             image={statement.portrait}
@@ -476,13 +534,21 @@ export function PhotographicGrid({
       className={`scroll-mt-[82px] py-14 sm:py-20 lg:scroll-mt-[106px] lg:py-24 ${SURFACE_STYLES[surface]}`}
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
-        <h2 className="font-display text-[36px] font-normal tracking-[0.02em] sm:text-[42px] lg:text-[48px]">
+        <h2
+          data-editorial-reveal="heading"
+          className="font-display text-[36px] font-normal tracking-[0.02em] sm:text-[42px] lg:text-[48px]"
+        >
           {heading}
         </h2>
 
         <div className="mt-8 grid grid-cols-1 gap-12 lg:mt-11 lg:grid-cols-3 lg:gap-10">
-          {items.map((card) => (
-            <article key={card.id} className="group flex h-full flex-col">
+          {items.map((card, idx) => (
+            <article
+              key={card.id}
+              data-editorial-reveal="block"
+              data-reveal-delay={idx > 0 ? String(Math.min(idx, 2)) : undefined}
+              className="group flex h-full flex-col"
+            >
               <Link
                 href={card.href}
                 className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
@@ -537,13 +603,21 @@ export function RelatedPages({
       className={`py-14 sm:py-20 lg:py-24 ${SURFACE_STYLES[surface]}`}
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
-        <h2 className="font-display text-[32px] font-normal tracking-[0.02em] sm:text-[38px] lg:text-[44px]">
+        <h2
+          data-editorial-reveal="heading"
+          className="font-display text-[32px] font-normal tracking-[0.02em] sm:text-[38px] lg:text-[44px]"
+        >
           {heading}
         </h2>
 
         <div className="mt-8 grid grid-cols-1 gap-10 lg:mt-10 lg:grid-cols-3">
-          {destinations.map((dest) => (
-            <article key={dest.id} className="group">
+          {destinations.map((dest, idx) => (
+            <article
+              key={dest.id}
+              data-editorial-reveal="block"
+              data-reveal-delay={idx > 0 ? String(Math.min(idx, 2)) : undefined}
+              className="group"
+            >
               <Link
                 href={dest.href}
                 className="block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"

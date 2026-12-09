@@ -55,6 +55,7 @@ export function DiscoveryCarousel({
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
         <h2
           id={`${id}-heading`}
+          data-editorial-reveal="heading"
           className="font-display text-[36px] font-normal tracking-[0.02em] text-[var(--color-ink)] sm:text-[42px] lg:text-[48px]"
         >
           {SCHOOL_CONTENT.discoveryCarousel.heading}
@@ -68,6 +69,8 @@ export function DiscoveryCarousel({
         role="region"
         aria-label="Learning through Discovery items"
         aria-roledescription="carousel"
+        data-editorial-reveal="photo"
+        data-reveal-delay="1"
         onScroll={syncScrollControls}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") {
@@ -109,7 +112,11 @@ export function DiscoveryCarousel({
       </div>
 
       {/* Circular prev/next buttons aligned to left 1280px editorial container rail */}
-      <div className="mx-auto mt-8 flex w-full max-w-[1360px] items-center gap-3.5 px-5 lg:mt-10 lg:px-10">
+      <div
+        data-editorial-reveal="caption"
+        data-reveal-delay="2"
+        className="mx-auto mt-8 flex w-full max-w-[1360px] items-center gap-3.5 px-5 lg:mt-10 lg:px-10"
+      >
         <button
           type="button"
           aria-label="Previous discovery item"
