@@ -15,6 +15,7 @@ function isActiveRoute(pathname: string, targetHref: string): boolean {
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
+  const isHome = pathname === "/";
   const [isSticky, setIsSticky] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSubmenuId, setActiveSubmenuId] = useState<string | null>(null);
@@ -157,7 +158,11 @@ export function SiteHeader() {
             </nav>
           </div>
 
-          <div className="pointer-events-auto flex justify-center">
+          <div
+            className={`pointer-events-auto flex justify-center ${
+              isHome ? "hero-lockup-home-offset" : ""
+            }`}
+          >
             <Link
               href="/"
               className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)]"

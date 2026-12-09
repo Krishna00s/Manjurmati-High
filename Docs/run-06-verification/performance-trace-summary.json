@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-12-09T19:25:48.128Z",
+  "recordings": [
+    {
+      "name": "01-desktop-hero-entrance.mp4",
+      "resolution": "1440x900",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 121,
+      "bytes": 238401,
+      "kb": 232.8
+    },
+    {
+      "name": "02-desktop-slow-scroll.mp4",
+      "resolution": "1440x900",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 278,
+      "bytes": 770670,
+      "kb": 752.6
+    },
+    {
+      "name": "03-desktop-normal-scroll.mp4",
+      "resolution": "1440x900",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 556,
+      "bytes": 908196,
+      "kb": 886.9
+    },
+    {
+      "name": "04-desktop-fast-scroll.mp4",
+      "resolution": "1440x900",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 409,
+      "bytes": 1128128,
+      "kb": 1101.7
+    },
+    {
+      "name": "05-mobile-hero-entrance.mp4",
+      "resolution": "390x844",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 128,
+      "bytes": 79979,
+      "kb": 78.1
+    },
+    {
+      "name": "06-mobile-scroll.mp4",
+      "resolution": "390x844",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 578,
+      "bytes": 268913,
+      "kb": 262.6
+    },
+    {
+      "name": "07-internal-education-scroll.mp4",
+      "resolution": "1440x900",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 219,
+      "bytes": 533958,
+      "kb": 521.4
+    },
+    {
+      "name": "08-desktop-reduced-motion.mp4",
+      "resolution": "1440x900",
+      "fpsTarget": 60,
+      "capturedCompositorFrames": 144,
+      "bytes": 2267607,
+      "kb": 2214.5
+    }
+  ],
+  "cdpTraceSummary": {
+    "totalEventsCaptured": 8902,
+    "layoutCount": 11,
+    "layoutTotalMs": 115.19,
+    "recalcStyleCount": 137,
+    "recalcStyleTotalMs": 117.41,
+    "paintCount": 189,
+    "paintTotalMs": 16.53,
+    "longMainThreadTasksOver50ms": 0
+  }
+}
