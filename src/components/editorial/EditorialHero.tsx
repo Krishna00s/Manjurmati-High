@@ -32,7 +32,7 @@ export function EditorialHero() {
         }}
       />
 
-      <div className="hero-content-safe relative z-10 w-full px-4 pt-[248px] pb-10 text-center text-[var(--color-white)] min-[360px]:pt-[266px] min-[390px]:pt-[286px] min-[430px]:pt-[308px] sm:px-6 sm:pt-[34svh] md:pt-[35.5svh] lg:px-8 lg:pt-[36svh] xl:pt-[36.5svh]">
+      <div className="hero-content-safe relative z-10 w-full px-4 pb-10 text-center text-[var(--color-white)] sm:px-6 lg:px-8">
         <h1 className="hero-headline-safe hero-monumental-headline mx-auto font-display font-normal uppercase text-[var(--color-white)] [text-shadow:0_2px_22px_rgba(0,0,0,0.48)]">
           <span className="hero-word-mask">
             <span className="hero-word-inner hero-word-1">LEARN</span>

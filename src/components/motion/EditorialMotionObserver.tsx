@@ -45,7 +45,7 @@ export function EditorialMotionObserver() {
     if (elements.length === 0) return;
 
     const revealInOrAboveViewport = () => {
-      const cutoff = window.innerHeight * 0.94;
+      const cutoff = window.innerHeight * 0.96;
       for (const el of elements) {
         if (el.getAttribute("data-reveal-state") === "visible") continue;
         const rect = el.getBoundingClientRect();
@@ -68,8 +68,8 @@ export function EditorialMotionObserver() {
         }
       },
       {
-        rootMargin: "0px 0px -6% 0px",
-        threshold: 0.05,
+        rootMargin: "0px 0px -3% 0px",
+        threshold: 0.04,
       }
     );
 
@@ -79,6 +79,15 @@ export function EditorialMotionObserver() {
         observer.observe(el);
       }
     }
+
+    let resizeRaf = 0;
+    const onResize = () => {
+      if (resizeRaf) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        revealInOrAboveViewport();
+      });
+    };
 
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target as HTMLElement | null;
@@ -104,13 +113,16 @@ export function EditorialMotionObserver() {
     document.addEventListener("focusin", onFocusIn, true);
     window.addEventListener("hashchange", onHashOrPop);
     window.addEventListener("popstate", onHashOrPop);
+    window.addEventListener("resize", onResize, { passive: true });
     reducedQuery.addEventListener("change", onReducedChange);
 
     return () => {
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
       observer.disconnect();
       document.removeEventListener("focusin", onFocusIn, true);
       window.removeEventListener("hashchange", onHashOrPop);
       window.removeEventListener("popstate", onHashOrPop);
+      window.removeEventListener("resize", onResize);
       reducedQuery.removeEventListener("change", onReducedChange);
     };
   }, [pathname]);
