@@ -18,13 +18,13 @@ export function IntroductionBand() {
       id="main-content"
       tabIndex={-1}
       aria-label="Institutional Introduction"
-      className="scroll-mt-[82px] bg-[var(--color-paper)] py-14 text-[var(--color-ink)] focus:outline-none sm:py-20 lg:scroll-mt-[106px] lg:py-24 min-[1440px]:py-28"
+      className="intro-section-shell scroll-mt-[82px] bg-[var(--color-paper)] text-[var(--color-ink)] focus:outline-none lg:scroll-mt-[106px]"
     >
       <div
         id="introduction"
         className="mx-auto w-full max-w-[1360px] scroll-mt-[106px] px-5 lg:px-10"
       >
-        <div className="max-w-[1080px] space-y-5 text-left sm:space-y-6 lg:space-y-7">
+        <div className="intro-text-stack text-left">
           {SCHOOL_CONTENT.introduction.paragraphs.map((paragraph, idx) => (
             <p
               key={idx}

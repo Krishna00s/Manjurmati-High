@@ -118,9 +118,9 @@ export const SCHOOL_CONTENT = {
 
   introduction: {
     paragraphs: [
-      "Welcome to Manjurmati High School. Founded in 1971, Manjurmati is one of Lohardaga’s longest-established schools.",
-      "We offer English-medium education from Nursery to Class V at Bal Vidyavesham, followed by education for boys and girls from Classes VI to X at Manjurmati, with learning supported in both Hindi and English.",
-      "Discipline, character and the courage to face life lie at the heart of a Manjurmati education.",
+      "Welcome to Manjurmati High School. Since 1971, an enduring seat of learning in Lohardaga.",
+      "From English-medium foundational education at Bal Vidyavesham to learning in Hindi and English at Manjurmati, we nurture young minds from Nursery to Class X.",
+      "Discipline in conduct. Integrity in character. Fortitude in adversity.",
     ],
   },
 

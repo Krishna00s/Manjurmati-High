@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-12-09T20:26:11.765Z",
+  "siteMode": "staging",
+  "summary": [
+    {
+      "profile": "desktop",
+      "runs": [
+        {
+          "lhVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 241,
+          "fcpMs": 241,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 4,
+          "totalKB": 776,
+          "fontKB": 134,
+          "imgKB": 392,
+          "jsKB": 126,
+          "requests": 37,
+          "cinematicCount": 0
+        },
+        {
+          "lhVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 239,
+          "fcpMs": 239,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 5,
+          "totalKB": 776,
+          "fontKB": 134,
+          "imgKB": 392,
+          "jsKB": 126,
+          "requests": 37,
+          "cinematicCount": 0
+        },
+        {
+          "lhVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 236,
+          "fcpMs": 236,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 3,
+          "totalKB": 776,
+          "fontKB": 134,
+          "imgKB": 392,
+          "jsKB": 126,
+          "requests": 37,
+          "cinematicCount": 0
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 239,
+        "cls": 0.0018,
+        "tbtMs": 0,
+        "totalKB": 776,
+        "fontKB": 134,
+        "imgKB": 392,
+        "requests": 37
+      }
+    },
+    {
+      "profile": "mobile",
+      "runs": [
+        {
+          "lhVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 797,
+          "fcpMs": 797,
+          "cls": 0.0008,
+          "tbtMs": 24,
+          "ttfbMs": 5,
+          "totalKB": 531,
+          "fontKB": 134,
+          "imgKB": 200,
+          "jsKB": 124,
+          "requests": 28,
+          "cinematicCount": 0
+        },
+        {
+          "lhVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 878,
+          "fcpMs": 878,
+          "cls": 0.0008,
+          "tbtMs": 23,
+          "ttfbMs": 3,
+          "totalKB": 531,
+          "fontKB": 134,
+          "imgKB": 200,
+          "jsKB": 124,
+          "requests": 28,
+          "cinematicCount": 0
+        },
+        {
+          "lhVersion": "13.7.0",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 887,
+          "fcpMs": 887,
+          "cls": 0.0008,
+          "tbtMs": 8,
+          "ttfbMs": 3,
+          "totalKB": 531,
+          "fontKB": 134,
+          "imgKB": 200,
+          "jsKB": 124,
+          "requests": 28,
+          "cinematicCount": 0
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 878,
+        "cls": 0.0008,
+        "tbtMs": 23,
+        "totalKB": 531,
+        "fontKB": 134,
+        "imgKB": 200,
+        "requests": 28
+      }
+    }
+  ]
+}
