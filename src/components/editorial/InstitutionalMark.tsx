@@ -131,7 +131,7 @@ export function InstitutionalMark({
     );
   }
 
-  /* Run 5 Hero Institutional Lockup: Crest directly above restrained Manjurmati / High School */
+  /* Run 5/6 Hero Institutional Lockup: Coordinated calm crest + school name settle */
   return (
     <span
       data-institutional-mark="hero"
@@ -140,9 +140,9 @@ export function InstitutionalMark({
       <CrestGraphic
         tone={tone}
         priority
-        className="hero-crest-safe [filter:drop-shadow(0_2px_14px_rgba(0,0,0,0.52))]"
+        className="hero-crest-safe hero-crest-reveal [filter:drop-shadow(0_2px_14px_rgba(0,0,0,0.52))]"
       />
-      <span className="[text-shadow:0_2px_18px_rgba(0,0,0,0.62)]">
+      <span className="hero-name-reveal [text-shadow:0_2px_18px_rgba(0,0,0,0.62)]">
         <span className="mt-2 block font-display text-[18px] font-normal uppercase tracking-[0.22em] sm:mt-2.5 sm:text-[21px] lg:text-[24px] xl:text-[27px] 2xl:text-[30px]">
           Manjurmati
         </span>
