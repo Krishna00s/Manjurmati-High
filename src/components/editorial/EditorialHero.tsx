@@ -3,8 +3,8 @@ import { EditorialPicture } from "./EditorialPicture";
 
 /**
  * Band 0 — Full-viewport Institutional Opening Hero.
- * Neutral edge scrims let natural gate daylight & blue iron tones remain clear
- * while keeping crisp separation beneath the centered wordmark.
+ * Monumental Cormorant Garamond headline, restrained founding year, and light
+ * top-weighted gradient scrim keeping natural gate daylight & cobalt clear.
  */
 export function EditorialHero() {
   return (
@@ -13,7 +13,7 @@ export function EditorialHero() {
       data-cinematic-stage
       data-cinematic-mode="editorial"
       aria-label="Manjurmati High School Entrance"
-      className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-start overflow-hidden bg-[var(--color-ink)] sm:justify-center"
+      className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-start overflow-hidden bg-[var(--color-ink)]"
     >
       <EditorialPicture
         variant="hero"
@@ -22,18 +22,18 @@ export function EditorialHero() {
         className="hero-zoom-active absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      {/* Neutral gradient edge scrim preserving natural gate colours in the middle */}
+      {/* Top crest contrast scrim + soft natural gate exposure below */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.22) 26%, rgba(0, 0, 0, 0.14) 50%, rgba(0, 0, 0, 0.34) 76%, rgba(0, 0, 0, 0.54) 100%)",
+            "linear-gradient(180deg, rgba(12, 18, 32, 0.56) 0%, rgba(12, 18, 32, 0.28) 26%, rgba(10, 14, 24, 0.16) 46%, rgba(0, 0, 0, 0.08) 68%, rgba(0, 0, 0, 0.30) 100%)",
         }}
       />
 
-      <div className="hero-content-safe relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-[218px] pb-12 text-center text-[var(--color-white)] min-[390px]:pt-[248px] sm:px-8 sm:pt-[156px] lg:px-10 lg:pt-[172px] xl:pt-[180px]">
-        <h1 className="hero-headline-safe mx-auto font-display text-[52px] font-normal uppercase leading-[1.08] tracking-[0.025em] text-[var(--color-white)] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] min-[375px]:text-[60px] min-[390px]:text-[65px] min-[390px]:leading-[1.12] sm:text-[62px] md:text-[68px] lg:text-[76px] xl:text-[85px] xl:leading-[1.04] min-[1920px]:text-[112px] min-[1920px]:leading-[1.03]">
+      <div className="hero-content-safe relative z-10 w-full px-4 pt-[248px] pb-10 text-center text-[var(--color-white)] min-[360px]:pt-[266px] min-[390px]:pt-[286px] min-[430px]:pt-[308px] sm:px-6 sm:pt-[34svh] md:pt-[35.5svh] lg:px-8 lg:pt-[36svh] xl:pt-[36.5svh]">
+        <h1 className="hero-headline-safe hero-monumental-headline mx-auto font-display font-normal uppercase text-[var(--color-white)] [text-shadow:0_2px_22px_rgba(0,0,0,0.48)]">
           <span className="block sm:inline">
             {SCHOOL_CONTENT.heroCopy.lineOne}
           </span>{" "}
@@ -42,7 +42,7 @@ export function EditorialHero() {
           </span>
         </h1>
 
-        <p className="mt-5 font-display text-[28px] font-normal uppercase leading-none tracking-[0.12em] text-[var(--color-white)] [text-shadow:0_2px_14px_rgba(0,0,0,0.45)] min-[390px]:text-[30px] sm:text-[36px] md:text-[44px] lg:text-[50px] xl:text-[55px] min-[1920px]:mt-7 min-[1920px]:text-[64px]">
+        <p className="hero-subline-safe mt-4 font-display text-[26px] font-normal uppercase leading-none tracking-[0.14em] text-[var(--color-white)] [text-shadow:0_2px_16px_rgba(0,0,0,0.48)] min-[390px]:mt-5 min-[390px]:text-[30px] sm:text-[34px] md:mt-5 md:text-[38px] lg:mt-6 lg:text-[46px] min-[1440px]:mt-7 min-[1440px]:text-[52px] min-[1920px]:mt-10 min-[1920px]:text-[64px] min-[2560px]:mt-12 min-[2560px]:text-[76px]">
           {SCHOOL_CONTENT.heroCopy.subline}
         </p>
       </div>

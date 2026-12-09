@@ -110,13 +110,13 @@ export function SiteHeader() {
 
   return (
     <>
-      {/* Initial tall transparent over-hero header matching Winchester proportions */}
+      {/* Initial tall transparent over-hero header matching Winchester edge proportions */}
       <header
         data-site-header="initial"
-        className="hero-header-shell absolute inset-x-0 top-0 z-30 px-5 pt-6 text-[var(--color-white)] sm:px-8 lg:px-10 lg:pt-8 min-[1440px]:pt-10"
+        className="hero-header-shell pointer-events-none absolute inset-x-0 top-0 z-30 px-5 pt-5 text-[var(--color-white)] sm:px-8 sm:pt-7 lg:px-10 lg:pt-8 min-[1440px]:px-12 min-[1440px]:pt-9"
       >
-        <div className="mx-auto grid h-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-start">
-          <div className="flex items-center gap-6 lg:gap-8">
+        <div className="grid h-full w-full grid-cols-[1fr_auto_1fr] items-start">
+          <div className="pointer-events-auto flex min-w-0 items-center gap-5 lg:gap-8">
             <button
               ref={openButtonRef}
               type="button"
@@ -124,7 +124,7 @@ export function SiteHeader() {
               aria-expanded={drawerOpen}
               aria-controls="manjurmati-navigation-drawer"
               onClick={() => openDrawerFrom(openButtonRef.current)}
-              className="group -ml-2 inline-flex h-[48px] w-[48px] items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)] lg:h-[56px] lg:w-[56px]"
+              className="group -ml-2 inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)] lg:h-[52px] lg:w-[52px]"
             >
               <HamburgerIcon />
             </button>
@@ -157,7 +157,7 @@ export function SiteHeader() {
             </nav>
           </div>
 
-          <div className="flex justify-center pt-1 lg:pt-0">
+          <div className="pointer-events-auto flex justify-center">
             <Link
               href="/"
               className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)]"
@@ -167,7 +167,7 @@ export function SiteHeader() {
             </Link>
           </div>
 
-          <div className="flex items-center justify-end gap-4 sm:gap-5">
+          <div className="pointer-events-auto flex min-w-0 items-center justify-end gap-3 sm:gap-5">
             <Link
               href="/contact"
               aria-label="Contact and campus location"
@@ -192,14 +192,14 @@ export function SiteHeader() {
       <div
         data-site-header="sticky"
         aria-hidden={!isSticky}
-        className={`fixed inset-x-0 top-0 z-40 h-[82px] border-b border-[var(--color-ink)]/10 bg-[var(--color-paper)] px-5 text-[var(--color-ink)] transition-all duration-300 sm:px-8 lg:h-[106px] lg:px-10 ${
+        className={`fixed inset-x-0 top-0 z-40 h-[82px] border-b border-[var(--color-ink)]/10 bg-[var(--color-paper)] px-5 text-[var(--color-ink)] transition-all duration-300 sm:px-8 lg:h-[106px] lg:px-10 min-[1440px]:px-12 ${
           isSticky
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-full opacity-0"
         }`}
       >
-        <div className="mx-auto grid h-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center">
-          <div className="flex items-center gap-6 lg:gap-8">
+        <div className="grid h-full w-full grid-cols-[1fr_auto_1fr] items-center">
+          <div className="flex min-w-0 items-center gap-6 lg:gap-8">
             <button
               ref={stickyOpenButtonRef}
               type="button"
@@ -304,7 +304,7 @@ export function SiteHeader() {
             drawerOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[var(--color-ink)]/12 px-6 py-6 sm:px-10">
+          <div className="flex items-center justify-between gap-4 border-b border-[var(--color-ink)]/12 px-5 py-5 sm:px-10 sm:py-6">
             <button
               ref={closeButtonRef}
               type="button"
@@ -316,9 +316,7 @@ export function SiteHeader() {
               <span>Close</span>
             </button>
 
-            <span className="font-display text-sm uppercase tracking-[0.18em] text-[var(--color-slate)]">
-              Est. 1971
-            </span>
+            <InstitutionalMark variant="drawer" tone="dark" />
           </div>
 
           <div className="relative flex-1 overflow-hidden px-6 py-8 sm:px-10 sm:py-10">
