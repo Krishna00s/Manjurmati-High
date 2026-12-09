@@ -9,6 +9,7 @@ import {
 } from "@/lib/seo/config";
 
 import { EditorialMotionObserver } from "@/components/motion/EditorialMotionObserver";
+import { EditorialScrollExperiment } from "@/components/motion/EditorialScrollExperiment";
 import { withBasePath } from "@/lib/site/paths";
 
 const EDITORIAL_MOTION_BOOTSTRAP = `(function(){try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){var r=document.documentElement;r.dataset.editorialMotion="ready";window.setTimeout(function(){if(!window.__editorialMotionBound){delete r.dataset.editorialMotion}},2000)}}catch(e){}})();`;
@@ -117,6 +118,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: EDITORIAL_MOTION_BOOTSTRAP }}
         />
         <EditorialMotionObserver />
+        <EditorialScrollExperiment />
         <a
           href="#main-content"
           className="sr-only sr-only-focusable text-sm font-medium tracking-wide"

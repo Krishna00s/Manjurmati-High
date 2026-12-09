@@ -542,3 +542,21 @@
     padding-top: 40.5svh !important;
   }
 }
+
+/* Scoped Lenis runtime styles: inert unless Lenis adds `.lenis` class on desktop `?scroll=lenis`. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
