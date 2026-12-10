@@ -22,7 +22,7 @@ export function IntroductionBand() {
     >
       <div
         id="introduction"
-        className="mx-auto w-full max-w-[1360px] scroll-mt-[106px] px-5 lg:px-10"
+        className="intro-container scroll-mt-[106px]"
       >
         <div className="intro-text-stack text-left">
           {SCHOOL_CONTENT.introduction.paragraphs.map((paragraph, idx) => (
