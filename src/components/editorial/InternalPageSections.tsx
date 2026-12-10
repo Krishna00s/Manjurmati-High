@@ -50,7 +50,7 @@ export function InstitutionalPageHero({
         variant="hero"
         priority
         image={banner}
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="hero-zoom-active absolute inset-0 h-full w-full object-cover object-center"
       />
 
       <div

@@ -19,7 +19,7 @@ export function EditorialHero() {
         variant="hero"
         priority
         image={SCHOOL_CONTENT.heroPoster}
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="hero-zoom-active absolute inset-0 h-full w-full object-cover object-center"
       />
 
       {/* Top crest contrast scrim + soft natural gate exposure below */}

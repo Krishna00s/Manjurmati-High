@@ -34,15 +34,63 @@ export function EditorialMotionObserver() {
     if (reducedQuery.matches || !("IntersectionObserver" in window)) {
       delete root.dataset.editorialMotion;
       revealAll();
+      document.querySelectorAll(".hero-zoom-active").forEach((el) => {
+        el.setAttribute("data-photo-motion", "paused");
+      });
       return;
     }
 
     root.dataset.editorialMotion = "ready";
 
+    const syncVisibility = () => {
+      if (document.hidden) {
+        root.dataset.tabHidden = "true";
+      } else {
+        delete root.dataset.tabHidden;
+      }
+    };
+    syncVisibility();
+
+    const zoomPhotos = Array.from(
+      document.querySelectorAll<HTMLElement>(".hero-zoom-active")
+    );
+
+    const syncZoomVisibility = () => {
+      for (const el of zoomPhotos) {
+        const rect = el.getBoundingClientRect();
+        const inViewport = rect.bottom > 0 && rect.top < window.innerHeight;
+        el.setAttribute("data-photo-motion", inViewport ? "running" : "paused");
+      }
+    };
+
+    const zoomObserver =
+      zoomPhotos.length > 0
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                entry.target.setAttribute(
+                  "data-photo-motion",
+                  entry.isIntersecting ? "running" : "paused"
+                );
+              }
+            },
+            {
+              rootMargin: "0px",
+              threshold: 0.01,
+            }
+          )
+        : null;
+
+    if (zoomObserver) {
+      syncZoomVisibility();
+      for (const el of zoomPhotos) {
+        zoomObserver.observe(el);
+      }
+    }
+
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>("[data-editorial-reveal]")
     );
-    if (elements.length === 0) return;
 
     const revealInOrAboveViewport = () => {
       const cutoff = window.innerHeight * 0.96;
@@ -55,28 +103,33 @@ export function EditorialMotionObserver() {
       }
     };
 
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        for (const entry of entries) {
-          if (
-            entry.isIntersecting ||
-            entry.boundingClientRect.top < window.innerHeight
-          ) {
-            revealElement(entry.target);
-            obs.unobserve(entry.target);
-          }
-        }
-      },
-      {
-        rootMargin: "0px 0px -3% 0px",
-        threshold: 0.04,
-      }
-    );
+    const observer =
+      elements.length > 0
+        ? new IntersectionObserver(
+            (entries, obs) => {
+              for (const entry of entries) {
+                if (
+                  entry.isIntersecting ||
+                  entry.boundingClientRect.top < window.innerHeight
+                ) {
+                  revealElement(entry.target);
+                  obs.unobserve(entry.target);
+                }
+              }
+            },
+            {
+              rootMargin: "0px 0px -3% 0px",
+              threshold: 0.04,
+            }
+          )
+        : null;
 
-    revealInOrAboveViewport();
-    for (const el of elements) {
-      if (el.getAttribute("data-reveal-state") !== "visible") {
-        observer.observe(el);
+    if (observer) {
+      revealInOrAboveViewport();
+      for (const el of elements) {
+        if (el.getAttribute("data-reveal-state") !== "visible") {
+          observer.observe(el);
+        }
       }
     }
 
@@ -86,30 +139,39 @@ export function EditorialMotionObserver() {
       resizeRaf = window.requestAnimationFrame(() => {
         resizeRaf = 0;
         revealInOrAboveViewport();
+        if (zoomObserver) syncZoomVisibility();
       });
     };
 
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target as HTMLElement | null;
       const host = target?.closest("[data-editorial-reveal]");
-      if (host) {
+      if (host && observer) {
         revealElement(host);
         observer.unobserve(host);
       }
     };
 
     const onHashOrPop = () => {
-      window.requestAnimationFrame(revealInOrAboveViewport);
+      window.requestAnimationFrame(() => {
+        revealInOrAboveViewport();
+        if (zoomObserver) syncZoomVisibility();
+      });
     };
 
     const onReducedChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
         delete root.dataset.editorialMotion;
         revealAll();
-        observer.disconnect();
+        observer?.disconnect();
+        zoomObserver?.disconnect();
+        for (const el of zoomPhotos) {
+          el.setAttribute("data-photo-motion", "paused");
+        }
       }
     };
 
+    document.addEventListener("visibilitychange", syncVisibility);
     document.addEventListener("focusin", onFocusIn, true);
     window.addEventListener("hashchange", onHashOrPop);
     window.addEventListener("popstate", onHashOrPop);
@@ -118,7 +180,10 @@ export function EditorialMotionObserver() {
 
     return () => {
       if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
-      observer.disconnect();
+      delete root.dataset.tabHidden;
+      observer?.disconnect();
+      zoomObserver?.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
       document.removeEventListener("focusin", onFocusIn, true);
       window.removeEventListener("hashchange", onHashOrPop);
       window.removeEventListener("popstate", onHashOrPop);

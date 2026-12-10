@@ -67,6 +67,32 @@
 }
 
 /* Run 06 Editorial Motion System (CSS transitions + masked hero reveal + reduced-motion safe) */
+@keyframes hero-subtle-zoom {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale(1.045);
+  }
+}
+
+.hero-zoom-active {
+  transform-origin: center center;
+  animation: hero-subtle-zoom 28s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-play-state: running;
+}
+
+.hero-zoom-active[data-photo-motion="running"] {
+  will-change: transform;
+}
+
+.hero-zoom-active[data-photo-motion="paused"],
+html[data-tab-hidden="true"] .hero-zoom-active {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
 @keyframes hero-emblem-enter {
   from {
     opacity: 0;
@@ -228,6 +254,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-zoom-active {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
   [data-editorial-motion="ready"] .hero-crest-reveal,
   [data-editorial-motion="ready"] .hero-name-reveal,
   [data-editorial-motion="ready"] .hero-word-1,
