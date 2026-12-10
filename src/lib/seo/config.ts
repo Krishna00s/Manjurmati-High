@@ -107,12 +107,12 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoEntry> = {
     breadcrumbName: "Campus Life",
     titleSegment: "Campus Life",
     description:
-      "Daily life at Manjurmati High School in Mahadev Ashram, Lohardaga — co-educational day school routines across shaded verandas, trees, and classrooms.",
+      "School life beyond the classroom at Manjurmati High School in Mahadev Ashram, Lohardaga — morning assemblies, friendships, and shared student days.",
     ogImage: "/media/editorial/banner-campus-life.webp",
     ogWidth: 1600,
     ogHeight: 800,
     ogAlt:
-      "Upstairs balcony veranda and sunlit school courtyard viewed through classroom railings",
+      "Manjurmati High School students arriving across the main courtyard before morning assembly",
   },
   admissions: {
     key: "admissions",

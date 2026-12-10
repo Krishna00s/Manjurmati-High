@@ -1,0 +1,379 @@
+{
+  "timestamp": "2026-12-10T06:11:05.533Z",
+  "matrix": [
+    {
+      "route": "/",
+      "viewport": "320x568",
+      "overflowX": false,
+      "brokenCount": 2,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "360x800",
+      "overflowX": false,
+      "brokenCount": 2,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "375x812",
+      "overflowX": false,
+      "brokenCount": 2,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "overflowX": false,
+      "brokenCount": 2,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "430x932",
+      "overflowX": false,
+      "brokenCount": 2,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "768x1024",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "820x1180",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "1024x768",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "1280x720",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "1920x1080",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "2560x1440",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "667x375-landscape",
+      "overflowX": false,
+      "brokenCount": 2,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": "1280x620-short",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "320x568",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "360x800",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "375x812",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "390x844",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "430x932",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "768x1024",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "820x1180",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "1024x768",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "1280x720",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "1440x900",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "1920x1080",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "2560x1440",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "667x375-landscape",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/campus-life",
+      "viewport": "1280x620-short",
+      "overflowX": false,
+      "brokenCount": 0,
+      "stuckInvisible": 0,
+      "robots": "noindex, nofollow, nocache",
+      "cinematicRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "alumniAudit": [
+    {
+      "vp": "390x844",
+      "h2": "Where Learn to Rise Leads",
+      "names": [
+        "Sumit Rai",
+        "Krishna Kumar Gupta",
+        "Akansha Kumari",
+        "Vishnu Kumar Gupta"
+      ],
+      "widths": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "hasQuotes": false,
+      "brokenPlaceholder": 0
+    },
+    {
+      "vp": "768x1024",
+      "h2": "Where Learn to Rise Leads",
+      "names": [
+        "Sumit Rai",
+        "Krishna Kumar Gupta",
+        "Akansha Kumari",
+        "Vishnu Kumar Gupta"
+      ],
+      "widths": [
+        348,
+        348,
+        348,
+        348
+      ],
+      "hasQuotes": false,
+      "brokenPlaceholder": 0
+    },
+    {
+      "vp": "1440x900",
+      "h2": "Where Learn to Rise Leads",
+      "names": [
+        "Sumit Rai",
+        "Krishna Kumar Gupta",
+        "Akansha Kumari",
+        "Vishnu Kumar Gupta"
+      ],
+      "widths": [
+        293,
+        293,
+        293,
+        293
+      ],
+      "hasQuotes": false,
+      "brokenPlaceholder": 0
+    }
+  ],
+  "modesCheck": {
+    "/": {
+      "rmStuck": 0,
+      "njStuck": 0
+    },
+    "/campus-life": {
+      "rmStuck": 0,
+      "njStuck": 0
+    }
+  }
+}

@@ -57,11 +57,9 @@ export interface ExtraCurricularCard {
 export interface AlumniProfile {
   readonly id: string;
   readonly name: string;
-  readonly batchYear?: string;
-  readonly currentPursuit: string;
-  readonly profession?: string;
+  readonly designation: string;
   readonly story: string;
-  readonly academicMilestone?: string;
+  readonly batchYear?: string;
   readonly quote?: string;
   readonly href?: string;
   readonly portrait?: EditorialImage;
@@ -487,17 +485,35 @@ export const SCHOOL_CONTENT = {
   },
 
   alumniVoices: {
-    heading: "Where Learning Leads",
+    heading: "Where Learn to Rise Leads",
     items: [
+      {
+        id: "sumit-rai",
+        name: "Sumit Rai",
+        designation: "Former Student",
+        story:
+          "Sumit was known at Manjurmati for his hard work and determination. An example to many of the students who followed him, he continues to pursue his ambitions while making a living of his own.",
+      },
       {
         id: "krishna-kumar-gupta",
         name: "Krishna Kumar Gupta",
-        currentPursuit: "Computer Science student",
-        profession: "Founder, Zenova Enterprises",
-        academicMilestone: "Secured third position with 90.8%",
+        designation: "Computer Science Student · Founder, Zenova Enterprises",
         story:
-          "Former Manjurmati student who secured third position with 90.8%, pursued Computer Science and founded Zenova Enterprises.",
-        // Optional fields ready cleanly for owner updates: batchYear, quote, portrait, href
+          "Once known more for his mischief than his studies, Krishna turned things around and secured third position with 90.8%. Today, alongside his B.Tech in Computer Science, he is finding his own way through entrepreneurship.",
+      },
+      {
+        id: "akansha-kumari",
+        name: "Akansha Kumari",
+        designation: "Teacher · Bal Vidyavesham",
+        story:
+          "Having spent her own school years at Manjurmati, Akansha returned as a teacher at Bal Vidyavesham. Today, she helps another generation of children begin their school years at the institution she once called her own.",
+      },
+      {
+        id: "vishnu-kumar-gupta",
+        name: "Vishnu Kumar Gupta",
+        designation: "Former Student & Aspiring Entrepreneur",
+        story:
+          "For Vishnu, life after Manjurmati has been a time of exploration. He is discovering his interests, experimenting with entrepreneurship and finding his own direction in life.",
       },
     ] as readonly AlumniProfile[],
   },
@@ -638,55 +654,54 @@ export const SCHOOL_CONTENT = {
     campusLife: {
       title: "Life at Manjurmati",
       metaDescription:
-        "School life, courtyard arrival, and shared spaces at Manjurmati High School, Lohardaga.",
+        "School life, friendships, morning assemblies, and growing up at Manjurmati High School, Lohardaga.",
       eyebrow: "School Life",
       heroHeading: "Life at Manjurmati",
       heroBanner: {
         src: "/media/editorial/banner-campus-life.webp",
         width: 1600,
         height: 800,
-        alt: "Upper terrace walkway looking across the classroom block and coconut palms",
+        alt: "Manjurmati High School students arriving across the main courtyard before morning assembly",
       },
       introStatement:
-        "Daily life gathers day scholars into shared courtyards, shaded verandas, and active classrooms.",
+        "Much of what we remember about school happens beyond the classroom. The friendships we make, the mistakes we learn from and the responsibilities we gradually come to understand stay with us long after we leave.",
       communityFeature: {
-        heading: "School Life",
-        subheading: "Co-educational day school",
+        heading: "Growing Up at Manjurmati",
+        subheading: undefined as string | undefined,
         paragraphs: [
-          "Students gather across the central courtyard for morning prayer each school day before lessons begin.",
-          "Covered ground-floor verandas and upstairs walkways connect classrooms across the open campus courtyard.",
+          "School is where we begin to discover who we are. Not every day is easy, nor every lesson found in a textbook. Through successes and setbacks, we learn to take responsibility for ourselves and those around us.",
         ],
         image: {
           src: "/media/editorial/life-campus.webp",
           width: 960,
           height: 960,
-          alt: "Elevated view of Manjurmati High School students gathered in ordered morning prayer lines along the main courtyard",
+          alt: "Elevated view of Manjurmati High School students gathered in ordered morning prayer lines across the courtyard",
         },
       },
       groundsFeature: {
-        heading: "Walkways and Balconies",
+        heading: "Beyond the Classroom",
         subheading: undefined as string | undefined,
         paragraphs: [
-          "Open upper balconies and shaded pillars connect both main wings across changing daylight and seasons.",
+          "Morning assemblies, conversations between lessons, friendships and ordinary school days often become the memories we cherish most.",
         ],
         images: {
           topLeft: {
-            src: "/media/editorial/campus-terrace-43.webp",
+            src: "/media/editorial/campus-morning-43.webp",
             width: 720,
             height: 540,
-            alt: "Upstairs balcony wing overlooking campus trees",
+            alt: "Students gathered in small groups across the courtyard before the morning bell",
           },
           topMid: {
-            src: "/media/editorial/admissions-enquiries.webp",
+            src: "/media/editorial/admissions-visit.webp",
             width: 800,
             height: 800,
-            alt: "Shaded ground-floor veranda corridor framed by cobalt pillars",
+            alt: "Students and staff walking along the tree-lined courtyard toward the main wing",
           },
           mainSquare: {
-            src: "/media/editorial/feature-terrace-11.webp",
+            src: "/media/editorial/feature-charts-11.webp",
             width: 960,
             height: 960,
-            alt: "Upper balcony terrace looking across the two-storey classroom building",
+            alt: "Classroom study benches, blue curtains, and subject diagrams inside Manjurmati High School",
           },
         },
       },

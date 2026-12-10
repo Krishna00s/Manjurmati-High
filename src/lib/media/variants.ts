@@ -82,6 +82,10 @@ export const EDITORIAL_IMAGE_VARIANTS: Record<string, ResponsiveImageVariant> = 
     "avifSrcSet": "/media/editorial/responsive/admissions-visit-480.avif 480w, /media/editorial/responsive/admissions-visit-800.avif 800w",
     "webpSrcSet": "/media/editorial/responsive/admissions-visit-480.webp 480w, /media/editorial/admissions-visit.webp 800w"
   },
+  "/media/editorial/campus-morning-43.webp": {
+    "avifSrcSet": "/media/editorial/responsive/campus-morning-43-480.avif 480w, /media/editorial/responsive/campus-morning-43-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/campus-morning-43-480.webp 480w, /media/editorial/campus-morning-43.webp 720w"
+  },
   "/media/editorial/campus-terrace-43.webp": {
     "avifSrcSet": "/media/editorial/responsive/campus-terrace-43-480.avif 480w, /media/editorial/responsive/campus-terrace-43-720.avif 720w",
     "webpSrcSet": "/media/editorial/responsive/campus-terrace-43-480.webp 480w, /media/editorial/campus-terrace-43.webp 720w"

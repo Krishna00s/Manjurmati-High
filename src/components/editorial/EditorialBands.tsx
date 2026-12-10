@@ -1,9 +1,6 @@
 import Link from "next/link";
-import {
-  SCHOOL_CONTENT,
-  type AlumniProfile,
-  type InstitutionalStatementData,
-} from "@/content/school";
+import { SCHOOL_CONTENT, type InstitutionalStatementData } from "@/content/school";
+import { withBasePath } from "@/lib/site/paths";
 import { CircleArrow } from "./CircleArrow";
 import { EditorialPicture } from "./EditorialPicture";
 import {
@@ -228,72 +225,15 @@ export function ExtraCurricularBand() {
   );
 }
 
-function AlumniReadMore({ profile }: { readonly profile: AlumniProfile }) {
-  if (profile.href) {
-    return (
-      <Link
-        href={profile.href}
-        className="group inline-flex items-center gap-3 font-ui-sans text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
-      >
-        <CircleArrow direction="right" variant="cobalt" size="sm" />
-        <span>Read More</span>
-      </Link>
-    );
-  }
-
-  return (
-    <details className="group/details">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-3 font-ui-sans text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)] [&::-webkit-details-marker]:hidden">
-        <CircleArrow direction="right" variant="cobalt" size="sm" />
-        <span>Read More</span>
-      </summary>
-      <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--color-ink)]/12 pt-5 sm:grid-cols-3 sm:gap-6">
-        {profile.academicMilestone && (
-          <div>
-            <dt className="font-ui-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-slate)]">
-              Academic Record
-            </dt>
-            <dd className="mt-1 font-ui-sans text-[15px] leading-[1.45] text-[var(--color-ink)]">
-              {profile.academicMilestone}
-            </dd>
-          </div>
-        )}
-        <div>
-          <dt className="font-ui-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-slate)]">
-            Academic Pursuit
-          </dt>
-          <dd className="mt-1 font-ui-sans text-[15px] leading-[1.45] text-[var(--color-ink)]">
-            {profile.currentPursuit}
-          </dd>
-        </div>
-        {profile.profession && (
-          <div>
-            <dt className="font-ui-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-slate)]">
-              Profession
-            </dt>
-            <dd className="mt-1 font-ui-sans text-[15px] leading-[1.45] text-[var(--color-ink)]">
-              {profile.profession}
-            </dd>
-          </div>
-        )}
-      </dl>
-    </details>
-  );
-}
-
 /**
- * Band 8 — Where Learning Leads (Alumni Editorial Section)
+ * Band 8 — Where Learn to Rise Leads (Four-Column Editorial Alumni Composition)
  * Surface: White (#FFFFFF), placed after Learning through Discovery and before footer / news.
- * Uses an intentional single-profile composition when 1 profile is published, expanding cleanly
- * into the 4-column Winchester square portrait grid once multiple verified profiles exist.
+ * Gives all four former students equal editorial weight on desktop (4 cols), tablet (2 cols),
+ * and mobile (1 col), with neutral institutional portrait plates until genuine portraits arrive.
  */
 export function AlumniVoicesBand() {
   const { heading, items } = SCHOOL_CONTENT.alumniVoices;
   if (items.length === 0) return null;
-
-  const isSingle = items.length === 1;
-  const single = items[0];
-  if (isSingle && !single) return null;
 
   return (
     <section
@@ -310,123 +250,86 @@ export function AlumniVoicesBand() {
           {heading}
         </h2>
 
-        {isSingle && single ? (
-          <article
-            data-editorial-reveal="block"
-            data-reveal-delay="1"
-            className="mt-10 border-t border-[var(--color-ink)]/12 pt-10 lg:mt-12 lg:pt-12"
-          >
-            <div
-              className={
-                single.portrait
-                  ? "grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12"
-                  : "max-w-[920px]"
-              }
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-x-9">
+          {items.map((profile, idx) => (
+            <article
+              key={profile.id}
+              data-editorial-reveal="block"
+              data-reveal-delay={idx > 0 ? String(Math.min(idx, 3)) : undefined}
+              className="flex h-full flex-col"
             >
-              {single.portrait && (
-                <div className="lg:col-span-4">
-                  <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                    <EditorialPicture
-                      image={single.portrait}
-                      sizes="(min-width: 1024px) 400px, 94vw"
-                      className="h-full w-full object-cover object-top"
+              {profile.portrait ? (
+                <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
+                  <EditorialPicture
+                    image={profile.portrait}
+                    sizes="(min-width: 1024px) 310px, (min-width: 640px) 46vw, 94vw"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="flex aspect-square w-full items-center justify-center border border-[var(--color-ink)]/10 bg-[var(--color-paper)]"
+                >
+                  <picture>
+                    <source
+                      srcSet={withBasePath(
+                        "/media/editorial/crest/manjurmati-crest-ink.avif"
+                      )}
+                      type="image/avif"
                     />
-                  </div>
+                    <img
+                      src={withBasePath(
+                        "/media/editorial/crest/manjurmati-crest-ink.webp"
+                      )}
+                      alt=""
+                      width={104}
+                      height={104}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-24 w-24 select-none object-contain opacity-[0.14]"
+                    />
+                  </picture>
                 </div>
               )}
 
-              <div className={single.portrait ? "lg:col-span-8" : ""}>
-                {single.quote && (
-                  <blockquote className="font-editorial-serif text-[23px] italic leading-[1.42] tracking-[-0.005em] text-[var(--color-ink)] sm:text-[26px] lg:text-[30px]">
-                    “{single.quote}”
-                  </blockquote>
-                )}
+              <h3 className="mt-6 font-display text-[24px] font-normal uppercase leading-[1.16] tracking-[0.03em] text-[var(--color-ink)] lg:mt-7 lg:text-[26px]">
+                {profile.name}
+              </h3>
 
-                <p
-                  className={`${
-                    single.quote
-                      ? "mt-5 font-ui-sans text-[17px] leading-[1.55] text-[var(--color-ink)]/85 sm:text-[18px] lg:text-[20px]"
-                      : "font-editorial-serif text-[22px] font-normal leading-[1.45] tracking-[-0.005em] text-[var(--color-ink)] sm:text-[26px] lg:text-[30px] lg:leading-[1.38]"
-                  }`}
-                >
-                  {single.story}
+              <p className="mt-2 font-ui-sans text-[12px] font-medium uppercase leading-[1.45] tracking-[0.16em] text-[var(--color-cobalt)]">
+                {profile.designation}
+              </p>
+
+              {profile.batchYear && (
+                <p className="mt-1 font-ui-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-slate)]">
+                  Batch of {profile.batchYear}
                 </p>
+              )}
 
-                <div className="mt-7 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4">
-                  <h3 className="font-display text-[24px] font-normal uppercase tracking-[0.04em] text-[var(--color-ink)] sm:text-[26px]">
-                    {single.name}
-                  </h3>
-                  {single.batchYear && (
-                    <span className="font-ui-sans text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-slate)]">
-                      Batch of {single.batchYear}
-                    </span>
-                  )}
-                </div>
+              <p className="mt-4 font-editorial-serif text-[16px] font-normal leading-[1.6] text-[var(--color-ink)]/88">
+                {profile.story}
+              </p>
 
-                <p className="mt-1.5 font-ui-sans text-[14px] font-medium uppercase tracking-[0.14em] text-[var(--color-cobalt)] sm:text-[15px]">
-                  {[single.currentPursuit, single.profession]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-
-                <div className="mt-7">
-                  <AlumniReadMore profile={single} />
-                </div>
-              </div>
-            </div>
-          </article>
-        ) : (
-          <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {items.map((profile, idx) => (
-              <article
-                key={profile.id}
-                data-editorial-reveal="block"
-                data-reveal-delay={idx > 0 ? String(Math.min(idx, 2)) : undefined}
-                className="flex h-full flex-col"
-              >
-                {profile.portrait && (
-                  <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                    <EditorialPicture
-                      image={profile.portrait}
-                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 94vw"
-                      className="h-full w-full object-cover object-top"
+              {profile.href && (
+                <div className="mt-auto pt-6">
+                  <Link
+                    href={profile.href}
+                    aria-label={`${profile.name} — Read More`}
+                    className="group inline-flex items-center gap-3 font-ui-sans text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
+                  >
+                    <CircleArrow
+                      direction="right"
+                      variant="cobalt"
+                      size="sm"
                     />
-                  </div>
-                )}
-
-                <p
-                  className={`${
-                    profile.portrait ? "mt-5" : ""
-                  } font-editorial-serif text-[18px] leading-[1.48] text-[var(--color-ink)] ${
-                    profile.quote ? "italic" : ""
-                  }`}
-                >
-                  {profile.quote ? `“${profile.quote}”` : profile.story}
-                </p>
-
-                <h3 className="mt-4 font-display text-[22px] font-normal uppercase tracking-[0.03em] text-[var(--color-ink)]">
-                  {profile.name}
-                </h3>
-
-                {profile.batchYear && (
-                  <p className="mt-0.5 font-ui-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-slate)]">
-                    Batch of {profile.batchYear}
-                  </p>
-                )}
-
-                <p className="mt-1 font-ui-sans text-[13px] leading-[1.45] text-[var(--color-cobalt)]">
-                  {[profile.currentPursuit, profile.profession]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-
-                <div className="mt-auto pt-5">
-                  <AlumniReadMore profile={profile} />
+                    <span>Read More</span>
+                  </Link>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
+              )}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
