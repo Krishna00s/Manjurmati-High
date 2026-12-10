@@ -59,9 +59,6 @@ export interface AlumniProfile {
   readonly name: string;
   readonly designation: string;
   readonly story: string;
-  readonly batchYear?: string;
-  readonly quote?: string;
-  readonly href?: string;
   readonly portrait?: EditorialImage;
 }
 
@@ -492,28 +489,28 @@ export const SCHOOL_CONTENT = {
         name: "Sumit Rai",
         designation: "Former Student",
         story:
-          "Sumit was known at Manjurmati for his hard work and determination. An example to many of the students who followed him, he continues to pursue his ambitions while making a living of his own.",
+          "Through hard work and determination, Sumit became someone his juniors looked up to. Today, he earns his own living while continuing to pursue the dreams he carries.",
       },
       {
         id: "krishna-kumar-gupta",
         name: "Krishna Kumar Gupta",
-        designation: "Computer Science Student · Founder, Zenova Enterprises",
+        designation: "Computer Science Student · Entrepreneur",
         story:
-          "Once known more for his mischief than his studies, Krishna turned things around and secured third position with 90.8%. Today, alongside his B.Tech in Computer Science, he is finding his own way through entrepreneurship.",
+          "Once known for his mischief, Krishna learnt that who we are need not define who we become. Today, he is pursuing Computer Science while exploring entrepreneurship as the founder of Zenova Enterprises.",
       },
       {
         id: "akansha-kumari",
         name: "Akansha Kumari",
         designation: "Teacher · Bal Vidyavesham",
         story:
-          "Having spent her own school years at Manjurmati, Akansha returned as a teacher at Bal Vidyavesham. Today, she helps another generation of children begin their school years at the institution she once called her own.",
+          "Having once made her own childhood memories at Manjurmati, Akansha returned as a teacher, helping another generation find its footing where she once found hers.",
       },
       {
         id: "vishnu-kumar-gupta",
         name: "Vishnu Kumar Gupta",
-        designation: "Former Student & Aspiring Entrepreneur",
+        designation: "Aspiring Entrepreneur",
         story:
-          "For Vishnu, life after Manjurmati has been a time of exploration. He is discovering his interests, experimenting with entrepreneurship and finding his own direction in life.",
+          "Rather than having his future entirely figured out, Vishnu embraces the uncertainty of it. As a co-founder of Zenova Enterprises, he is discovering his abilities and shaping a life of his own through entrepreneurship.",
       },
     ] as readonly AlumniProfile[],
   },

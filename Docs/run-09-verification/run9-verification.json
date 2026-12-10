@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-10T06:11:05.533Z",
+  "timestamp": "2026-12-10T06:24:55.691Z",
   "matrix": [
     {
       "route": "/",
       "viewport": "320x568",
       "overflowX": false,
-      "brokenCount": 2,
+      "brokenCount": 0,
       "stuckInvisible": 0,
       "robots": "noindex, nofollow, nocache",
       "cinematicRequests": 0,
@@ -16,7 +16,7 @@
       "route": "/",
       "viewport": "360x800",
       "overflowX": false,
-      "brokenCount": 2,
+      "brokenCount": 0,
       "stuckInvisible": 0,
       "robots": "noindex, nofollow, nocache",
       "cinematicRequests": 0,
@@ -27,7 +27,7 @@
       "route": "/",
       "viewport": "375x812",
       "overflowX": false,
-      "brokenCount": 2,
+      "brokenCount": 0,
       "stuckInvisible": 0,
       "robots": "noindex, nofollow, nocache",
       "cinematicRequests": 0,
@@ -38,7 +38,7 @@
       "route": "/",
       "viewport": "390x844",
       "overflowX": false,
-      "brokenCount": 2,
+      "brokenCount": 0,
       "stuckInvisible": 0,
       "robots": "noindex, nofollow, nocache",
       "cinematicRequests": 0,
@@ -49,7 +49,7 @@
       "route": "/",
       "viewport": "430x932",
       "overflowX": false,
-      "brokenCount": 2,
+      "brokenCount": 0,
       "stuckInvisible": 0,
       "robots": "noindex, nofollow, nocache",
       "cinematicRequests": 0,
@@ -137,7 +137,7 @@
       "route": "/",
       "viewport": "667x375-landscape",
       "overflowX": false,
-      "brokenCount": 2,
+      "brokenCount": 0,
       "stuckInvisible": 0,
       "robots": "noindex, nofollow, nocache",
       "cinematicRequests": 0,
@@ -327,6 +327,7 @@
         350
       ],
       "hasQuotes": false,
+      "linkOrButtonCount": 0,
       "brokenPlaceholder": 0
     },
     {
@@ -345,6 +346,7 @@
         348
       ],
       "hasQuotes": false,
+      "linkOrButtonCount": 0,
       "brokenPlaceholder": 0
     },
     {
@@ -363,6 +365,7 @@
         293
       ],
       "hasQuotes": false,
+      "linkOrButtonCount": 0,
       "brokenPlaceholder": 0
     }
   ],

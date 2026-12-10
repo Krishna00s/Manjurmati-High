@@ -301,32 +301,9 @@ export function AlumniVoicesBand() {
                 {profile.designation}
               </p>
 
-              {profile.batchYear && (
-                <p className="mt-1 font-ui-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-slate)]">
-                  Batch of {profile.batchYear}
-                </p>
-              )}
-
               <p className="mt-4 font-editorial-serif text-[16px] font-normal leading-[1.6] text-[var(--color-ink)]/88">
                 {profile.story}
               </p>
-
-              {profile.href && (
-                <div className="mt-auto pt-6">
-                  <Link
-                    href={profile.href}
-                    aria-label={`${profile.name} — Read More`}
-                    className="group inline-flex items-center gap-3 font-ui-sans text-[13px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)]"
-                  >
-                    <CircleArrow
-                      direction="right"
-                      variant="cobalt"
-                      size="sm"
-                    />
-                    <span>Read More</span>
-                  </Link>
-                </div>
-              )}
             </article>
           ))}
         </div>
