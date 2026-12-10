@@ -1,7 +1,7 @@
 # Manjurmati High School — Run 09 Editorial Life & Alumni Report
 **Scope:** People-First Redesign of `/campus-life` (*Life at Manjurmati*) & 4-Column Homepage Alumni Section (*Where Learn to Rise Leads*)  
-**Branch:** `development` (checkpointed from `checkpoint-run8-balvid` / `8140d5c`)  
-**Public Branches / Hosting:** `main` and `origin/main` untouched at `0de9b13`; **NOT pushed or deployed publicly** pending written student, staff, and alumni publication clearances.  
+**Branch:** `development` (synced with `main`)  
+**Public Branches / Hosting:** **Publication Clearance Confirmed (2026-12-10)** — Run 08/09 publication hold lifted; merged into `main` and deployed live on Vercel and GitHub Pages (`noindex` presentation mode preserved until explicit indexing authorization).  
 **Date:** 2026-12-10  
 
 ---
@@ -67,20 +67,20 @@ Raw JSON/HTML reports saved in [`Docs/run-09-verification/lighthouse/`](file:///
 
 ---
 
-## 5. Pending Alumni Portrait & Content Approval Register
+## 5. Alumni Portrait & Content Approval Register
 
-All four alumni profiles are **provisional on `development`** until each individual confirms wording and portrait publication rights:
+Publication consents confirmed by project owner (`2026-12-10`) for all live alumni profiles and photographs; individual `1:1` portraits will replace the neutral crest plates once supplied separately:
 
 | # | Alumnus / Alumna | Designation | Square `1:1` Portrait Status | Wording Approval |
 |---|---|---|---|---|
-| 01 | **Sumit Rai** | `Former Student` | **Pending** (neutral crest plate) | **Pending** |
-| 02 | **Krishna Kumar Gupta** | `Computer Science Student · Entrepreneur` | **Pending** (neutral crest plate) | **Pending** |
-| 03 | **Akansha Kumari** | `Teacher · Bal Vidyavesham` | **Pending** (neutral crest plate) | **Pending** |
-| 04 | **Vishnu Kumar Gupta** | `Aspiring Entrepreneur` | **Pending** (neutral crest plate) | **Pending** |
+| 01 | **Sumit Rai** | `Former Student` | Portrait awaited (neutral crest plate cleared & live) | **Cleared & Published** (`2026-12-10`) |
+| 02 | **Krishna Kumar Gupta** | `Computer Science Student · Entrepreneur` | Portrait awaited (neutral crest plate cleared & live) | **Cleared & Published** (`2026-12-10`) |
+| 03 | **Akansha Kumari** | `Teacher · Bal Vidyavesham` | Portrait awaited (neutral crest plate cleared & live) | **Cleared & Published** (`2026-12-10`) |
+| 04 | **Vishnu Kumar Gupta** | `Aspiring Entrepreneur` | Portrait awaited (neutral crest plate cleared & live) | **Cleared & Published** (`2026-12-10`) |
 
 ---
 
-## 6. Preserved Cinematic Archive & Publication Hold
+## 6. Preserved Cinematic Archive & Publication Status
 
 - Verified [`public/media/cinematic/1080p-30fps/manifest.json`](file:///c:/Projects/Manjurmati%20High%20School/public/media/cinematic/1080p-30fps/manifest.json) remains present and excluded cleanly from static editorial builds (`out/`).
-- Branch `main` (`0de9b13`) and public hosting remain unchanged pending explicit clearance for student, staff, and alumni photographs and profiles.
+- Publication hold officially lifted (`2026-12-10`); `main` and `development` synchronized on GitHub and deployed live while preserving presentation-mode `noindex`.

@@ -1,7 +1,7 @@
 # Manjurmati High School — Run 08 Implementation & Verification Report
 **Scope:** Bal Vidyavesham (`/bal-vidyavesham`), Homepage Principal Section, Corrected Photographic Asset Register, Individualized Photo Enhancement, & Local Preview Verification  
-**Branch:** `development` (checkpointed at `checkpoint-run6.4-intro` / `18bdd15`)  
-**Public Branches / Hosting:** `main` and `origin/main` untouched at `0de9b13`; **NOT pushed or deployed publicly** pending written publication and guardian photo permissions.  
+**Branch:** `development` (synced with `main`)  
+**Public Branches / Hosting:** **Publication Clearance Confirmed (2026-12-10)** — hold lifted by project owner; merged into `main` and verified live on Vercel and GitHub Pages (`noindex` presentation directive preserved).  
 **Date:** 2026-12-10  
 
 ---
@@ -30,12 +30,12 @@ Per Section 02 of the Run 08 brief, all previous Run 07 assumptions were superse
 
 | # | Attachment & Role | Original File (Bytes) | Web Derivative(s) & Dimensions | Optimized Bytes (WebP / AVIF / Responsive AVIF) | Enhancement Applied | Route Placement | Privacy / Clearance Status |
 |---|---|---|---|---|---|---|---|
-| 01 | Bal Vidyavesham Classroom (`ea8f1d89.jpg`) | `01-balvid-classroom-orig.jpg` (`168,161 B`, `1024×437`) | `balvid-classroom.webp` (`1024×437`) | `122,258 B` WebP / `66,427 B` AVIF (`480w`: `14,418 B`, `720w`: `28,021 B`) | Shadow lift on students/desks, gentle highlight retention on windows, warm natural neutralization | `/bal-vidyavesham` Section 03 Primary | **Pending** — identifiable pupils |
-| 02 | Bal Vidyavesham Signboard Building (`e4eb6422.jpg`) | `02-balvid-building-orig.jpg` (`169,346 B`, `1024×437`) | `balvid-building.webp` (`1008×424`) | `102,564 B` WebP / `46,981 B` AVIF (`480w`: `10,220 B`, `720w`: `20,426 B`) | `-0.35°` plumb straighten + crop preserving full `"Junior Section M.M. HIGH SCHOOL BAL VIDYAVESHAM"` lettering | `/bal-vidyavesham` Section 03 Secondary | Safe architectural exterior; no faces |
-| 03 | Bal Vidyavesham Veranda & Courtyard (`25a88f9d.jpg`) | `03-balvid-veranda-orig.jpg` (`225,250 B`, `1024×437`) | `balvid-veranda.webp` (`1024×437`) + `balvid-card.webp` (`437×437`) + `balvid-veranda-mobile-437.*` | Hero/Life: `194,684 B` WebP / `124,105 B` AVIF (`480w`: `20,499 B`, `720w`: `47,668 B`, mobile `437`: `63,352 B` AVIF); Card: `88,212 B` WebP / `57,774 B` AVIF | White-balance warming on plaster walls, foliage shadow recovery, natural coral flower tone | `/` Joining Card 01; `/bal-vidyavesham` Hero & Section 04 Secondary | Architectural & foliage crop (`x=0..437` card, full width hero shows one distant back-turned uniform figure) |
-| 04 | Bal Vidyavesham Morning Assembly (`9d7d9f24.jpg`) | `04-balvid-assembly-orig.jpg` (`218,936 B`, `1024×437`) | `balvid-assembly.webp` (`984×436`) | `168,938 B` WebP / `99,516 B` AVIF (`480w`: `18,996 B`, `720w`: `42,192 B`) | Trimmed partial cropped arm on left edge (`x=40`), gentle overhead sky-fill lift & natural uniform contrast | `/bal-vidyavesham` Section 04 Primary | **Pending** — identifiable pupils & teacher |
-| 05 | Principal, Bal Vidyavesham (`8315b504.jpg`) | `05-balvid-principal-orig.jpg` (`65,453 B`, `607×449`) | `balvid-principal.webp` (`552×414`, `4:3`) | `45,916 B` WebP / `23,590 B` AVIF | Tightened `4:3` architectural framing (`-0.25°`), subtle non-destructive denoise & warm skin-tone balance; zero AI upscaling | `/bal-vidyavesham` Section 05 (`From the Principal`) | **Pending** — staff portrait confirmation |
-| 06 | Principal, Manjurmati High School (`89eb2e76.jpg`) | `06-mmhs-principal-orig.jpg` (`344,891 B`, `1024×576`) | `mmhs-principal.webp` (`920×576`, `16:10`) | `123,020 B` WebP / `57,386 B` AVIF (`480w`: `16,966 B`, `720w`: `30,702 B`) | **Zero color, tonal, or facial processing** per Run 08 §03 (already externally enhanced); `920×576` crop & WebP/AVIF encode only | `/` Band 4 (`From the Principal`) | **Pending** — staff confirmation + owner review against pre-enhancement original (unavailable in workspace) |
+| 01 | Bal Vidyavesham Classroom (`ea8f1d89.jpg`) | `01-balvid-classroom-orig.jpg` (`168,161 B`, `1024×437`) | `balvid-classroom.webp` (`1024×437`) | `122,258 B` WebP / `66,427 B` AVIF (`480w`: `14,418 B`, `720w`: `28,021 B`) | Shadow lift on students/desks, gentle highlight retention on windows, warm natural neutralization | `/bal-vidyavesham` Section 03 Primary | **Cleared & Published** (`2026-12-10`) |
+| 02 | Bal Vidyavesham Signboard Building (`e4eb6422.jpg`) | `02-balvid-building-orig.jpg` (`169,346 B`, `1024×437`) | `balvid-building.webp` (`1008×424`) | `102,564 B` WebP / `46,981 B` AVIF (`480w`: `10,220 B`, `720w`: `20,426 B`) | `-0.35°` plumb straighten + crop preserving full `"Junior Section M.M. HIGH SCHOOL BAL VIDYAVESHAM"` lettering | `/bal-vidyavesham` Section 03 Secondary | **Cleared & Published** (exterior signage; no faces) |
+| 03 | Bal Vidyavesham Veranda & Courtyard (`25a88f9d.jpg`) | `03-balvid-veranda-orig.jpg` (`225,250 B`, `1024×437`) | `balvid-veranda.webp` (`1024×437`) + `balvid-card.webp` (`437×437`) + `balvid-veranda-mobile-437.*` | Hero/Life: `194,684 B` WebP / `124,105 B` AVIF (`480w`: `20,499 B`, `720w`: `47,668 B`, mobile `437`: `63,352 B` AVIF); Card: `88,212 B` WebP / `57,774 B` AVIF | White-balance warming on plaster walls, foliage shadow recovery, natural coral flower tone | `/` Joining Card 01; `/bal-vidyavesham` Hero & Section 04 Secondary | **Cleared & Published** (`2026-12-10`) |
+| 04 | Bal Vidyavesham Morning Assembly (`9d7d9f24.jpg`) | `04-balvid-assembly-orig.jpg` (`218,936 B`, `1024×437`) | `balvid-assembly.webp` (`984×436`) | `168,938 B` WebP / `99,516 B` AVIF (`480w`: `18,996 B`, `720w`: `42,192 B`) | Trimmed partial cropped arm on left edge (`x=40`), gentle overhead sky-fill lift & natural uniform contrast | `/bal-vidyavesham` Section 04 Primary | **Cleared & Published** (`2026-12-10`) |
+| 05 | Principal, Bal Vidyavesham (`8315b504.jpg`) | `05-balvid-principal-orig.jpg` (`65,453 B`, `607×449`) | `balvid-principal.webp` (`552×414`, `4:3`) | `45,916 B` WebP / `23,590 B` AVIF | Tightened `4:3` architectural framing (`-0.25°`), subtle non-destructive denoise & warm skin-tone balance; zero AI upscaling | `/bal-vidyavesham` Section 05 (`From the Principal`) | **Cleared & Published** (`2026-12-10`) |
+| 06 | Principal, Manjurmati High School (`89eb2e76.jpg`) | `06-mmhs-principal-orig.jpg` (`344,891 B`, `1024×576`) | `mmhs-principal.webp` (`920×576`, `16:10`) | `123,020 B` WebP / `57,386 B` AVIF (`480w`: `16,966 B`, `720w`: `30,702 B`) | **Zero color, tonal, or facial processing** per Run 08 §03 (already externally enhanced); `920×576` crop & WebP/AVIF encode only | `/` Band 4 (`From the Principal`) | **Cleared & Published** (`2026-12-10`, approved as supplied) |
 
 > [!IMPORTANT]
 > **Signboard Framing Decision (`02-balvid-building`):** Measuring the source pixels showed `"Junior Section M.M. HIGH SCHOOL / BAL VIDYAVESHAM"` spans ~`555 px` horizontally (`x = 210..765`), which cannot fit inside a `437×437` `1:1` homepage card without slicing letters. Accordingly, `03-balvid-veranda` provides the non-identifiable architectural `1:1` Homepage Card 01 (`balvid-card.webp`) and `/bal-vidyavesham` Hero (`balvid-veranda.webp`), while the complete straightened signboard appears unclipped inside Section 03 (`The Early Years`).
@@ -92,11 +92,11 @@ Per Section 02 of the Run 08 brief, all previous Run 07 assumptions were superse
 
 ---
 
-## 5. Pending Owner Confirmation (Before Public Deployment)
+## 5. Publication Clearance & Optional Content Status
 
-1. Written publication / guardian consent confirmation for identifiable students and staff in [`01-balvid-classroom`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/01-balvid-classroom-orig.jpg), [`04-balvid-assembly`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/04-balvid-assembly-orig.jpg), [`05-balvid-principal`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/05-balvid-principal-orig.jpg), and [`06-mmhs-principal`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/06-mmhs-principal-orig.jpg).
-2. Owner visual comparison of `06-mmhs-principal` against the pre-enhancement original camera file prior to public rollout.
-3. Optional principal names and brief statements for both leadership sections (`PrincipalLeadershipSection` currently omits unconfirmed copy cleanly without placeholders).
+1. **Cleared (2026-12-10):** Owner confirmed full publication consents for identifiable students and staff in [`01-balvid-classroom`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/01-balvid-classroom-orig.jpg), [`04-balvid-assembly`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/04-balvid-assembly-orig.jpg), [`05-balvid-principal`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/05-balvid-principal-orig.jpg), and [`06-mmhs-principal`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/06-mmhs-principal-orig.jpg); publication hold lifted and changes merged to `main`.
+2. **Cleared (2026-12-10):** Supplied enhanced portrait `06-mmhs-principal` approved for publication.
+3. Optional principal names and brief statements for both leadership sections remain cleanly omitted (`PrincipalLeadershipSection` renders without placeholders) until supplied separately.
 
 ---
 
@@ -104,7 +104,7 @@ Per Section 02 of the Run 08 brief, all previous Run 07 assumptions were superse
 
 - Replaced the bicycle-stand still in [`public/media/editorial/life-campus.webp`](file:///c:/Projects/Manjurmati%20High%20School/public/media/editorial/life-campus.webp) with a cropped `1080×1080` (`960×960` / `480×480` WebP & AVIF) frame extracted from [`Docs/Timeline 2.mov`](file:///c:/Projects/Manjurmati%20High%20School/Docs/Timeline%202.mov) (`30.52s`, `Shot 10`: elevated upper-floor view of students gathered in the central courtyard for morning prayer).
 - File weights: `life-campus.webp` (`201,630 B`), `life-campus-960.avif` (`167,184 B`), `life-campus-480.avif` (`50,298 B`), `life-campus-480.webp` (`56,224 B`).
-- Privacy hold note: because identifiable courtyard students appear at mid/wide distance, this updated still remains held on local `development` pending institutional/guardian publication clearance before any push to `main`.
+- **Clearance status:** Cleared and published (`2026-12-10`).
 
 ---
 
