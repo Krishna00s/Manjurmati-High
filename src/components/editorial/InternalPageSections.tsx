@@ -32,10 +32,12 @@ const SURFACE_STYLES: Record<EditorialSurface, string> = {
 export function InstitutionalPageHero({
   eyebrow,
   heading,
+  subtitle,
   banner,
 }: {
   readonly eyebrow?: string;
   readonly heading: string;
+  readonly subtitle?: string;
   readonly banner: EditorialImage;
 }) {
   return (
@@ -69,6 +71,11 @@ export function InstitutionalPageHero({
         <h1 className="mt-2 max-w-[320px] font-display text-[42px] font-normal uppercase leading-[1.06] tracking-[0.025em] text-[var(--color-white)] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)] min-[390px]:max-w-[360px] min-[390px]:text-[45px] min-[390px]:leading-[1.07] sm:max-w-[540px] sm:text-[62px] md:max-w-[700px] md:text-[78px] lg:max-w-[820px] lg:text-[90px] xl:max-w-[900px] xl:text-[100px] xl:leading-[1.08]">
           {heading}
         </h1>
+        {subtitle && (
+          <p className="mt-3 max-w-[540px] font-editorial-serif text-[18px] font-normal leading-[1.35] text-[var(--color-white)]/95 [text-shadow:0_1px_12px_rgba(0,0,0,0.48)] sm:mt-4 sm:text-[22px] lg:text-[26px]">
+            {subtitle}
+          </p>
+        )}
       </div>
     </section>
   );
@@ -77,12 +84,42 @@ export function InstitutionalPageHero({
 /**
  * Shared Left-Aligned Editorial Serif Opening Statement on Paper (#F4F2ED),
  * reproducing Winchester's internal page intro proportions.
+ * When `wideParagraphs` is supplied, renders the wide 84%-width regular serif
+ * composition matching the refined institutional introduction rules.
  */
 export function EditorialIntroduction({
   statement,
+  wideParagraphs,
 }: {
-  readonly statement: string;
+  readonly statement?: string;
+  readonly wideParagraphs?: readonly string[];
 }) {
+  if (wideParagraphs && wideParagraphs.length > 0) {
+    return (
+      <section
+        id="main-content"
+        tabIndex={-1}
+        aria-label="Institutional Introduction"
+        className="scroll-mt-[82px] bg-[var(--color-paper)] py-12 text-[var(--color-ink)] focus:outline-none sm:py-16 lg:scroll-mt-[106px] lg:py-20"
+      >
+        <div className="intro-container">
+          <div className="intro-text-stack text-left">
+            {wideParagraphs.map((paragraph, idx) => (
+              <p
+                key={idx}
+                data-editorial-reveal="block"
+                data-reveal-delay={idx > 0 ? String(Math.min(idx, 2)) : undefined}
+                className="intro-serif-copy font-editorial-serif font-normal text-[var(--color-ink)]"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="main-content"
@@ -505,6 +542,216 @@ export function InstitutionalQuote({
   );
 }
 
+export function PrincipalLeadershipSection({
+  id = "principal",
+  heading = "From the Principal",
+  designation,
+  portrait,
+  quote,
+  attribution,
+  imagePosition = "left",
+  aspectClass = "aspect-[4/3]",
+  surface = "white",
+}: {
+  readonly id?: string;
+  readonly heading?: string;
+  readonly designation: string;
+  readonly portrait: EditorialImage;
+  readonly quote?: string;
+  readonly attribution?: string;
+  readonly imagePosition?: "left" | "right";
+  readonly aspectClass?: string;
+  readonly surface?: EditorialSurface;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`scroll-mt-[82px] py-16 sm:py-20 lg:scroll-mt-[106px] lg:py-24 ${SURFACE_STYLES[surface]}`}
+    >
+      <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div
+            data-editorial-reveal="photo"
+            className={`lg:col-span-6 ${
+              imagePosition === "right" ? "lg:order-2 lg:col-start-7" : ""
+            }`}
+          >
+            <div className="relative pt-3 pb-4 pr-4 sm:pr-6">
+              <div
+                aria-hidden="true"
+                className="absolute top-0 right-0 bottom-0 left-1/4 bg-[var(--color-cobalt)]/15"
+              />
+              <div
+                className={`relative z-10 w-full overflow-hidden bg-[var(--color-mist)] ${aspectClass}`}
+              >
+                <EditorialPicture
+                  image={portrait}
+                  sizes="(min-width: 1024px) 620px, 94vw"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={`lg:col-span-5 ${
+              imagePosition === "right" ? "lg:order-1" : "lg:col-start-8"
+            }`}
+          >
+            <div className="max-w-[500px]">
+              <h2
+                id={`${id}-heading`}
+                data-editorial-reveal="heading"
+                className="font-display text-[36px] font-normal uppercase leading-[1.08] tracking-[0.03em] text-[var(--color-ink)] sm:text-[44px] lg:text-[52px]"
+              >
+                {heading}
+              </h2>
+
+              <div
+                data-editorial-reveal="caption"
+                data-reveal-delay="1"
+                className="mt-5 border-t border-[var(--color-cobalt)]/35 pt-4"
+              >
+                <p className="font-ui-sans text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--color-ink)] sm:text-[14px]">
+                  {designation}
+                </p>
+                {attribution && (
+                  <p className="mt-1 font-editorial-serif text-[18px] text-[var(--color-slate)]">
+                    {attribution}
+                  </p>
+                )}
+              </div>
+
+              {quote && (
+                <blockquote
+                  data-editorial-reveal="block"
+                  data-reveal-delay="2"
+                  className="mt-6 font-editorial-serif text-[21px] italic leading-[1.42] text-[var(--color-ink)] sm:text-[24px] lg:text-[26px]"
+                >
+                  “{quote}”
+                </blockquote>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Shared Natural-Landscape Editorial Feature Pair for wide campus/classroom/assembly photography,
+ * preserving full aspect proportions without cropping subjects or signage.
+ */
+export function LandscapeEditorialFeature({
+  id,
+  heading,
+  paragraphs,
+  primaryImage,
+  primaryCaption,
+  secondaryImage,
+  secondaryCaption,
+  surface = "white",
+}: {
+  readonly id?: string;
+  readonly heading: string;
+  readonly paragraphs?: readonly string[];
+  readonly primaryImage: EditorialImage;
+  readonly primaryCaption?: string;
+  readonly secondaryImage: EditorialImage;
+  readonly secondaryCaption?: string;
+  readonly surface?: EditorialSurface;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id ?? "feature"}-heading`}
+      className={`scroll-mt-[82px] py-16 sm:py-20 lg:scroll-mt-[106px] lg:py-24 ${SURFACE_STYLES[surface]}`}
+    >
+      <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h2
+              id={`${id ?? "feature"}-heading`}
+              data-editorial-reveal="heading"
+              className="font-display text-[36px] font-normal uppercase leading-[1.08] tracking-[0.03em] sm:text-[44px] lg:text-[52px]"
+            >
+              {heading}
+            </h2>
+
+            {paragraphs && paragraphs.length > 0 && (
+              <div
+                data-editorial-reveal="block"
+                data-reveal-delay="1"
+                className="mt-6 space-y-5 font-ui-sans text-[17px] leading-[1.52] opacity-90 sm:text-[18px] lg:text-[20px] lg:leading-[1.45]"
+              >
+                {paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            )}
+
+            <figure
+              data-editorial-reveal="photo"
+              data-reveal-delay="2"
+              className="mt-8 lg:mt-10"
+            >
+              <div
+                className="w-full overflow-hidden bg-[var(--color-mist)]"
+                style={{
+                  aspectRatio: `${secondaryImage.width} / ${secondaryImage.height}`,
+                }}
+              >
+                <EditorialPicture
+                  image={secondaryImage}
+                  sizes="(min-width: 1024px) 510px, 94vw"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              {secondaryCaption && (
+                <figcaption className="mt-3 font-ui-sans text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-ink)]/80">
+                  {secondaryCaption}
+                </figcaption>
+              )}
+            </figure>
+          </div>
+
+          <figure
+            data-editorial-reveal="photo"
+            data-reveal-delay="1"
+            className="lg:col-span-7"
+          >
+            <div className="relative pt-2 pr-0 pb-4 lg:pt-4 lg:pr-6">
+              <div
+                aria-hidden="true"
+                className="hidden lg:block absolute inset-y-0 right-0 left-1/3 bg-[var(--color-cobalt)]/14"
+              />
+              <div
+                className="relative z-10 w-full overflow-hidden bg-[var(--color-mist)]"
+                style={{
+                  aspectRatio: `${primaryImage.width} / ${primaryImage.height}`,
+                }}
+              >
+                <EditorialPicture
+                  image={primaryImage}
+                  sizes="(min-width: 1024px) 740px, 94vw"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            </div>
+            {primaryCaption && (
+              <figcaption className="mt-3 font-ui-sans text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-ink)]/80">
+                {primaryCaption}
+              </figcaption>
+            )}
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /**
  * Shared 3-Column Square Photographic Navigation Grid (`1` col <1024px -> `3` cols >=1024px).
  */
@@ -519,6 +766,7 @@ export function PhotographicGrid({
   readonly items: readonly {
     readonly id: string;
     readonly title: string;
+    readonly subtitle?: string;
     readonly caption: string;
     readonly href: string;
     readonly actionLabel: string;
@@ -563,6 +811,11 @@ export function PhotographicGrid({
                 <h3 className="mt-6 font-display text-[25px] font-normal uppercase leading-[1.16] tracking-[0.03em] lg:mt-7 lg:text-[26px] xl:text-[28px]">
                   {card.title}
                 </h3>
+                {card.subtitle && (
+                  <p className="mt-1.5 font-ui-sans text-[12px] font-medium uppercase tracking-[0.18em] text-[var(--color-cobalt)]">
+                    {card.subtitle}
+                  </p>
+                )}
               </Link>
               <p className="mt-3 max-w-[38ch] font-ui-sans text-[17px] leading-[1.48] text-[var(--color-slate)] sm:text-[18px] lg:text-[20px] lg:leading-[1.42]">
                 {card.caption}

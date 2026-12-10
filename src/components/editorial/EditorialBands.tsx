@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { SCHOOL_CONTENT } from "@/content/school";
+import { SCHOOL_CONTENT, type InstitutionalStatementData } from "@/content/school";
 import { CircleArrow } from "./CircleArrow";
 import { EditorialPicture } from "./EditorialPicture";
 import {
   AsymmetricPhotoFeature,
-  InstitutionalQuote,
   PhotographicGrid,
+  PrincipalLeadershipSection,
 } from "./InternalPageSections";
 
 /**
@@ -42,15 +42,15 @@ export function IntroductionBand() {
 }
 
 /**
- * Band 2 — Admissions Three-Column Square Photographic Navigation
+ * Band 2 — Joining Manjurmati Three-Column Square Photographic Navigation
  * Shared component backed cleanly by PhotographicGrid.
  */
 export function AdmissionsBand() {
   return (
     <PhotographicGrid
       id="admissions"
-      heading={SCHOOL_CONTENT.admissions.heading}
-      items={SCHOOL_CONTENT.admissions.pathways}
+      heading={SCHOOL_CONTENT.joiningPathways.heading}
+      items={SCHOOL_CONTENT.joiningPathways.cards}
       surface="white"
     />
   );
@@ -77,12 +77,24 @@ export function EducationBand() {
 }
 
 /**
- * Band 4 — Institutional Statement (Quote Spotlight)
+ * Band 4 — From the Principal (Manjurmati High School Institutional Leadership)
+ * Surface: White (#FFFFFF), placed cleanly between A Manjurmati Education and Life at Manjurmati.
  */
 export function QuoteSpotlightBand() {
+  const principal: InstitutionalStatementData | null =
+    SCHOOL_CONTENT.institutionalStatement;
+  if (!principal) return null;
+
   return (
-    <InstitutionalQuote
-      statement={SCHOOL_CONTENT.institutionalStatement}
+    <PrincipalLeadershipSection
+      id="principal"
+      heading={principal.heading ?? "From the Principal"}
+      designation={principal.role}
+      portrait={principal.portrait}
+      quote={principal.quote}
+      attribution={principal.attribution}
+      imagePosition="left"
+      aspectClass={principal.aspectClass ?? "aspect-[16/10]"}
       surface="white"
     />
   );

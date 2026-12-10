@@ -6,6 +6,7 @@ export type SiteMode = "presentation" | "production";
 
 export type RouteKey =
   | "home"
+  | "bal-vidyavesham"
   | "heritage"
   | "education"
   | "campus-life"
@@ -59,6 +60,20 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoEntry> = {
     ogHeight: 1080,
     ogAlt:
       "Main cobalt blue and brass entrance gate of Manjurmati High School at Mahadev Ashram, Lohardaga",
+  },
+  "bal-vidyavesham": {
+    key: "bal-vidyavesham",
+    path: "/bal-vidyavesham",
+    breadcrumbName: "Bal Vidyavesham",
+    titleAbsolute:
+      "Bal Vidyavesham | Junior School of Manjurmati High School, Lohardaga",
+    description:
+      "Bal Vidyavesham is the English-medium junior section of Manjurmati High School at Mahadev Ashram, Lohardaga, educating pupils from Nursery to Class V.",
+    ogImage: "/media/editorial/balvid-veranda.webp",
+    ogWidth: 1024,
+    ogHeight: 437,
+    ogAlt:
+      "Shaded veranda walkway and blooming coral blossoms across the Bal Vidyavesham courtyard",
   },
   heritage: {
     key: "heritage",

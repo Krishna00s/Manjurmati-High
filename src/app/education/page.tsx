@@ -63,8 +63,8 @@ export default function EducationPage() {
 
       <RelatedPages
         destinations={[
+          SCHOOL_CONTENT.relatedDestinations.balVidyavesham,
           SCHOOL_CONTENT.relatedDestinations.campusLife,
-          SCHOOL_CONTENT.relatedDestinations.heritage,
           SCHOOL_CONTENT.relatedDestinations.admissions,
         ]}
         surface="white"
