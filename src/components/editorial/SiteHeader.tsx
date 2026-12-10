@@ -114,10 +114,10 @@ export function SiteHeader() {
       {/* Initial tall transparent over-hero header matching Winchester edge proportions */}
       <header
         data-site-header="initial"
-        className="hero-header-shell pointer-events-none absolute inset-x-0 top-0 z-30 px-5 pt-5 text-[var(--color-white)] sm:px-8 sm:pt-7 lg:px-10 lg:pt-8 min-[1440px]:px-12 min-[1440px]:pt-9"
+        className="hero-header-shell pointer-events-none absolute inset-x-0 top-0 z-30 px-4 pt-5 text-[var(--color-white)] min-[390px]:px-5 sm:px-8 sm:pt-7 lg:px-10 lg:pt-8 min-[1440px]:px-12 min-[1440px]:pt-9"
       >
-        <div className="grid h-full w-full grid-cols-[1fr_auto_1fr] items-start">
-          <div className="pointer-events-auto flex min-w-0 items-center gap-5 lg:gap-8">
+        <div className="relative flex h-full w-full items-start justify-center sm:grid sm:grid-cols-[1fr_auto_1fr]">
+          <div className="pointer-events-auto absolute top-0 left-0 flex min-w-0 items-center gap-5 sm:static lg:gap-8">
             <button
               ref={openButtonRef}
               type="button"
@@ -172,12 +172,21 @@ export function SiteHeader() {
             </Link>
           </div>
 
-          <div className="pointer-events-auto flex min-w-0 items-center justify-end gap-3 sm:gap-5">
+          <div className="pointer-events-auto absolute top-0 right-0 flex min-w-0 items-center justify-end gap-1.5 min-[390px]:gap-2.5 sm:static sm:gap-5">
+            <Link
+              href="/"
+              aria-current={isHome ? "page" : undefined}
+              className={`inline-flex h-8 shrink-0 items-center font-display text-[12px] font-medium uppercase tracking-[0.09em] text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-white)] min-[390px]:h-10 min-[390px]:text-[13px] sm:text-[15px] lg:text-[17px] lg:tracking-[0.12em] xl:text-[19px] ${
+                isHome ? "underline underline-offset-8" : ""
+              }`}
+            >
+              Home
+            </Link>
             <Link
               href="/contact"
               aria-label="Contact and campus location"
               title="Contact & Visits"
-              className="inline-flex h-10 w-10 items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[var(--color-white)] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-white)] min-[390px]:h-10 min-[390px]:w-10"
             >
               <PhoneOutlineIcon />
             </Link>
@@ -197,13 +206,13 @@ export function SiteHeader() {
       <div
         data-site-header="sticky"
         aria-hidden={!isSticky}
-        className={`fixed inset-x-0 top-0 z-40 h-[82px] border-b border-[var(--color-ink)]/10 bg-[var(--color-paper)] px-5 text-[var(--color-ink)] transition-all duration-300 sm:px-8 lg:h-[106px] lg:px-10 min-[1440px]:px-12 ${
+        className={`fixed inset-x-0 top-0 z-40 h-[82px] border-b border-[var(--color-ink)]/10 bg-[var(--color-paper)] px-3 text-[var(--color-ink)] transition-all duration-300 min-[390px]:px-5 sm:px-8 lg:h-[106px] lg:px-10 min-[1440px]:px-12 ${
           isSticky
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-full opacity-0"
         }`}
       >
-        <div className="grid h-full w-full grid-cols-[1fr_auto_1fr] items-center">
+        <div className="grid h-full w-full grid-cols-[auto_1fr_auto] items-center gap-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-0">
           <div className="flex min-w-0 items-center gap-6 lg:gap-8">
             <button
               ref={stickyOpenButtonRef}
@@ -263,12 +272,24 @@ export function SiteHeader() {
             </Link>
           </div>
 
-          <div className="flex items-center justify-end gap-4 sm:gap-5">
+          <div className="flex items-center justify-end gap-1.5 min-[390px]:gap-2.5 sm:gap-5">
+            <Link
+              href="/"
+              tabIndex={isSticky ? 0 : -1}
+              aria-current={isHome ? "page" : undefined}
+              className={`inline-flex h-8 shrink-0 items-center font-display text-[12px] font-medium uppercase tracking-[0.09em] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-cobalt)] min-[390px]:h-10 min-[390px]:text-[13px] sm:text-[15px] lg:text-[17px] lg:tracking-[0.12em] xl:text-[18px] ${
+                isHome
+                  ? "text-[var(--color-cobalt)] underline underline-offset-8"
+                  : "text-[var(--color-ink)]"
+              }`}
+            >
+              Home
+            </Link>
             <Link
               href="/contact"
               tabIndex={isSticky ? 0 : -1}
               aria-label="Contact and campus location"
-              className="inline-flex h-10 w-10 items-center justify-center text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cobalt)]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[var(--color-ink)] transition-colors hover:text-[var(--color-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-cobalt)] min-[390px]:h-10 min-[390px]:w-10"
             >
               <PhoneOutlineIcon />
             </Link>

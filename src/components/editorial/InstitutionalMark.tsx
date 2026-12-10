@@ -20,7 +20,7 @@ function CrestGraphic({
       : "/media/editorial/crest/manjurmati-crest-white";
 
   return (
-    <picture>
+    <picture className="shrink-0">
       <source srcSet={withBasePath(`${stem}.avif`)} type="image/avif" />
       <source srcSet={withBasePath(`${stem}.webp`)} type="image/webp" />
       <img
@@ -57,18 +57,18 @@ export function InstitutionalMark({
     return (
       <span
         data-institutional-mark="sticky"
-        className={`inline-flex items-center gap-3 text-left leading-none sm:gap-3.5 ${colorClass}`}
+        className={`inline-flex items-center gap-1.5 text-left leading-none min-[390px]:gap-2.5 sm:gap-3.5 ${colorClass}`}
       >
         <CrestGraphic
           tone={tone}
-          className="h-[46px] shrink-0 sm:h-[52px] lg:h-[64px]"
+          className="h-[30px] shrink-0 min-[390px]:h-[38px] sm:h-[52px] lg:h-[64px]"
         />
         <span className="inline-flex flex-col leading-none">
-          <span className="font-display text-[17px] font-medium uppercase tracking-[0.16em] sm:text-[20px] lg:text-[22px]">
+          <span className="font-display text-[13.5px] font-medium uppercase tracking-[0.12em] min-[390px]:text-[15.5px] min-[390px]:tracking-[0.14em] sm:text-[20px] sm:tracking-[0.16em] lg:text-[22px]">
             Manjurmati
           </span>
           <span
-            className={`mt-1 font-display text-[9.5px] font-normal uppercase tracking-[0.24em] sm:text-[10.5px] lg:text-[11px] ${subColorClass}`}
+            className={`mt-1 font-display text-[8px] font-normal uppercase tracking-[0.2em] min-[390px]:text-[9px] sm:text-[10.5px] sm:tracking-[0.24em] lg:text-[11px] ${subColorClass}`}
           >
             High School
           </span>
