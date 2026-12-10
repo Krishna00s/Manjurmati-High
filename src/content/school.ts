@@ -400,7 +400,7 @@ export const SCHOOL_CONTENT = {
       src: "/media/editorial/life-campus.webp",
       width: 960,
       height: 960,
-      alt: "Students bicycles parked in rows beneath campus trees along the courtyard wall of Manjurmati High School",
+      alt: "Elevated upper-floor view of Manjurmati High School students gathered in ordered rows in the central courtyard for morning prayer",
     },
   },
 
@@ -638,14 +638,14 @@ export const SCHOOL_CONTENT = {
         heading: "School Life",
         subheading: "Co-educational day school",
         paragraphs: [
-          "Students arrive on foot and by bicycle each morning, parking neatly beside the courtyard trees before lessons begin.",
+          "Students gather across the central courtyard for morning prayer each school day before lessons begin.",
           "Covered ground-floor verandas and upstairs walkways connect classrooms across the open campus courtyard.",
         ],
         image: {
           src: "/media/editorial/life-campus.webp",
           width: 960,
           height: 960,
-          alt: "Rows of student bicycles parked beneath campus trees beside the courtyard wall",
+          alt: "Elevated view of Manjurmati High School students gathered in ordered morning prayer lines along the main courtyard",
         },
       },
       groundsFeature: {
@@ -921,7 +921,7 @@ export const SCHOOL_CONTENT = {
         src: "/media/editorial/life-campus.webp",
         width: 960,
         height: 960,
-        alt: "Student bicycles arranged in the shaded courtyard of Manjurmati High School",
+        alt: "Elevated courtyard view of Manjurmati High School morning prayer assembly",
       },
     },
     admissions: {
