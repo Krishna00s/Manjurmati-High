@@ -92,22 +92,22 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoEntry> = {
     key: "education",
     path: "/education",
     breadcrumbName: "Education",
-    titleAbsolute: "Education & Atal Tinkering Lab | Manjurmati High School",
+    titleAbsolute: "A Manjurmati Education | Manjurmati High School, Lohardaga",
     description:
-      "Inside Manjurmati High School classrooms and the NITI Aayog Atal Tinkering Lab in Lohardaga — hands-on robotics, science models, and observation.",
+      "Separate Hindi and English sections alongside the Science Laboratory, Computer Laboratory, Atal Tinkering Lab, Library, and Auditorium at Manjurmati High School, Lohardaga.",
     ogImage: "/media/editorial/banner-education.webp",
     ogWidth: 1600,
     ogHeight: 800,
     ogAlt:
-      "Interior view of the Atal Tinkering Lab and science classroom at Manjurmati High School, Lohardaga",
+      "Classroom and laboratory interior with wall charts and apparatus tables at Manjurmati High School, Lohardaga",
   },
   "campus-life": {
     key: "campus-life",
     path: "/campus-life",
     breadcrumbName: "Campus Life",
-    titleSegment: "Campus Life",
+    titleSegment: "Life at Manjurmati",
     description:
-      "School life beyond the classroom at Manjurmati High School in Mahadev Ashram, Lohardaga — morning assemblies, friendships, and shared student days.",
+      "School life at Manjurmati High School in Mahadev Ashram, Lohardaga — morning assemblies, annual sports including Kabaddi and Kho-Kho, institutional discipline, and daily campus life.",
     ogImage: "/media/editorial/banner-campus-life.webp",
     ogWidth: 1600,
     ogHeight: 800,
@@ -120,7 +120,7 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoEntry> = {
     breadcrumbName: "Admissions",
     titleSegment: "Admissions",
     description:
-      "Admissions information and direct school office enquiry details for parents and guardians considering Manjurmati High School in Mahadev Ashram, Lohardaga.",
+      "Admissions guidance for English-medium classes at Bal Vidyavesham (Nursery to Class V) and separate Hindi and English sections at Manjurmati High School (Classes VI to X).",
     ogImage: "/media/editorial/banner-admissions.webp",
     ogWidth: 1600,
     ogHeight: 800,

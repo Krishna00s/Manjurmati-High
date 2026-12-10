@@ -1,0 +1,258 @@
+{
+  "timestamp": "2026-12-10T17:08:08.941Z",
+  "matrixCount": 28,
+  "results": [
+    {
+      "vp": "320x568",
+      "route": "/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "320x568",
+      "route": "/education/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "320x568",
+      "route": "/campus-life/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "320x568",
+      "route": "/admissions/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "320x568",
+      "route": "/bal-vidyavesham/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "320x568",
+      "route": "/heritage/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "320x568",
+      "route": "/contact/",
+      "overflow": false,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "390x844",
+      "route": "/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "390x844",
+      "route": "/education/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "390x844",
+      "route": "/campus-life/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "390x844",
+      "route": "/admissions/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "390x844",
+      "route": "/bal-vidyavesham/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "390x844",
+      "route": "/heritage/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "390x844",
+      "route": "/contact/",
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "768x1024",
+      "route": "/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "768x1024",
+      "route": "/education/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "768x1024",
+      "route": "/campus-life/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "768x1024",
+      "route": "/admissions/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "768x1024",
+      "route": "/bal-vidyavesham/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "768x1024",
+      "route": "/heritage/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "768x1024",
+      "route": "/contact/",
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "1440x900",
+      "route": "/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "1440x900",
+      "route": "/education/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "1440x900",
+      "route": "/campus-life/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "1440x900",
+      "route": "/admissions/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "1440x900",
+      "route": "/bal-vidyavesham/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "1440x900",
+      "route": "/heritage/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    },
+    {
+      "vp": "1440x900",
+      "route": "/contact/",
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasHeroZoom": true,
+      "hiddenReveals": 0
+    }
+  ]
+}

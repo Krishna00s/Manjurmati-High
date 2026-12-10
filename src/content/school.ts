@@ -62,6 +62,13 @@ export interface AlumniProfile {
   readonly portrait?: EditorialImage;
 }
 
+export interface FacilityItem {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly image?: EditorialImage;
+}
+
 export interface NewsItem {
   readonly id: string;
   readonly dateLabel: string;
@@ -198,7 +205,7 @@ export const SCHOOL_CONTENT = {
       label: "Education",
       href: "/education",
       description:
-        "Classrooms, laboratory spaces, and the Atal Tinkering Lab.",
+        "Hindi and English sections, laboratories, reading, and practical inquiry.",
       children: [
         {
           id: "edu-balvid",
@@ -211,9 +218,14 @@ export const SCHOOL_CONTENT = {
           href: "/education",
         },
         {
-          id: "edu-atl",
-          label: "Atal Tinkering Lab",
-          href: "/education#atal-tinkering-lab",
+          id: "edu-languages",
+          label: "Hindi & English Sections",
+          href: "/education#language-sections",
+        },
+        {
+          id: "edu-facilities",
+          label: "Facilities Beyond the Textbook",
+          href: "/education#facilities",
         },
         {
           id: "edu-discovery",
@@ -233,7 +245,25 @@ export const SCHOOL_CONTENT = {
       id: "school-life",
       label: "Life at Manjurmati",
       href: "/campus-life",
-      description: "Courtyards, verandas, classrooms, and shared campus life.",
+      description:
+        "Morning assemblies, sports on the Bal Vidyavesham grounds, discipline, and daily life.",
+      children: [
+        {
+          id: "life-overview",
+          label: "School Life Overview",
+          href: "/campus-life",
+        },
+        {
+          id: "life-sports",
+          label: "Sports & Physical Education",
+          href: "/campus-life#sports",
+        },
+        {
+          id: "life-discipline",
+          label: "Discipline & Conduct",
+          href: "/campus-life#discipline",
+        },
+      ],
     },
     {
       id: "contact",
@@ -266,7 +296,7 @@ export const SCHOOL_CONTENT = {
         title: "Manjurmati High School",
         subtitle: "Classes VI – X",
         caption:
-          "We educate boys and girls in Hindi and English, placing equal importance on academic learning, discipline and character.",
+          "Separate Hindi and English sections for boys and girls, placing equal importance on academic learning, discipline and character.",
         href: "/education",
         actionLabel: "Explore A Manjurmati Education",
         image: {
@@ -343,10 +373,10 @@ export const SCHOOL_CONTENT = {
 
   educationFeature: {
     heading: "A MANJURMATI EDUCATION",
-    subheading: "Classrooms and Atal Tinkering Lab study",
+    subheading: "Hindi and English sections, laboratory work, and practical inquiry",
     paragraphs: [
-      "Daily teaching spans the classroom wings and the campus Atal Tinkering Lab established under NITI Aayog's Atal Innovation Mission.",
-      "Inside the laboratory, students work directly with robotics kits, irrigation models, geometric solids, and an astronomical telescope.",
+      "Students in Classes VI to X learn in separate Hindi and English sections, alongside science observation, computer study, and experimentation in the Atal Tinkering Lab.",
+      "Time for reading in the library and gathering for programmes in the auditorium carries learning well beyond prescribed textbooks.",
     ],
     ctaLabel: "A Manjurmati Education",
     ctaHref: "/education",
@@ -358,16 +388,16 @@ export const SCHOOL_CONTENT = {
         alt: "Wrought-iron classroom window grille opening toward campus foliage and boundary courtyard",
       },
       topMid: {
-        src: "/media/editorial/education-top-mid.webp",
-        width: 640,
-        height: 640,
-        alt: "Student-built Water Irrigation System soil tray and model bridge in the Atal Tinkering Lab",
+        src: "/media/editorial/feature-charts-11.webp",
+        width: 960,
+        height: 960,
+        alt: "Classroom wall science diagrams above wooden geometric solids and refracting telescope",
       },
       mainSquare: {
         src: "/media/editorial/education-main.webp",
         width: 1080,
         height: 1080,
-        alt: "Interior of the science and Atal Tinkering laboratory with blue curtains, wall diagrams, and apparatus tables",
+        alt: "Interior of the science and laboratory classroom with wall diagrams, projector, telescope, and apparatus tables",
       },
     },
   },
@@ -388,8 +418,8 @@ export const SCHOOL_CONTENT = {
   schoolLifeFeature: {
     heading: "LIFE AT MANJURMATI",
     paragraphs: [
-      "Manjurmati High School serves co-educational day scholars arriving daily from across Lohardaga and neighbouring settlements.",
-      "Morning courtyard gatherings open each school day before lessons move into shaded ground-floor verandas, upstairs rooms, and science workbenches.",
+      "Morning assemblies, friendships across classrooms, and annual sports activities including Kabaddi and Kho-Kho on the Bal Vidyavesham grounds shape life beyond lessons.",
+      "Clear expectations around conduct and mutual respect guide daily life inside the school gates.",
     ],
     links: [
       { label: "Life at Manjurmati", href: "/campus-life" },
@@ -407,47 +437,14 @@ export const SCHOOL_CONTENT = {
     heading: "Learning through Discovery",
     cards: [
       {
-        id: "atl-plaque",
-        title: "Atal Tinkering Lab",
-        subtitle: "AIM · NITI Aayog",
+        id: "science-room",
+        title: "Science Classrooms",
+        subtitle: "Charts & Observation",
         image: {
-          src: "/media/editorial/discovery-atl-plaque.webp",
+          src: "/media/editorial/discovery-science-room.webp",
           width: 720,
           height: 1080,
-          alt: "Official Atal Tinkering Labs AIM NITI Aayog plaque reading Atal Manjurmati High School, Mahadev Ashram, Lohardaga",
-        },
-      },
-      {
-        id: "robotics",
-        title: "Robotics",
-        subtitle: "Arduino & Servo Systems",
-        image: {
-          src: "/media/editorial/discovery-robotics.webp",
-          width: 720,
-          height: 1080,
-          alt: "Articulated robotic arm and wheeled Arduino sensor vehicle on the Atal Tinkering Lab workbench",
-        },
-      },
-      {
-        id: "irrigation",
-        title: "Irrigation Models",
-        subtitle: "Applied Prototyping",
-        image: {
-          src: "/media/editorial/discovery-irrigation.webp",
-          width: 720,
-          height: 1080,
-          alt: "Hand-labeled Water Irrigation System model soil tray built for student demonstration",
-        },
-      },
-      {
-        id: "astronomy",
-        title: "Astronomy",
-        subtitle: "Refracting Telescope",
-        image: {
-          src: "/media/editorial/discovery-astronomy.webp",
-          width: 720,
-          height: 1080,
-          alt: "Tripod-mounted astronomical telescope prepared for observation inside the school science room",
+          alt: "Classroom interior displaying anatomy and earth science charts above apparatus tables",
         },
       },
       {
@@ -462,14 +459,47 @@ export const SCHOOL_CONTENT = {
         },
       },
       {
-        id: "science-room",
-        title: "Science Classrooms",
-        subtitle: "Charts & Apparatus",
+        id: "astronomy",
+        title: "Astronomy",
+        subtitle: "Refracting Telescope",
         image: {
-          src: "/media/editorial/discovery-science-room.webp",
+          src: "/media/editorial/discovery-astronomy.webp",
           width: 720,
           height: 1080,
-          alt: "Classroom interior displaying anatomy and earth science charts above apparatus tables",
+          alt: "Tripod-mounted astronomical telescope prepared for observation inside the school science room",
+        },
+      },
+      {
+        id: "robotics",
+        title: "Atal Tinkering Lab",
+        subtitle: "Robotics & Projects",
+        image: {
+          src: "/media/editorial/discovery-robotics.webp",
+          width: 720,
+          height: 1080,
+          alt: "Articulated robotic arm and wheeled Arduino sensor vehicle on the Atal Tinkering Lab workbench",
+        },
+      },
+      {
+        id: "irrigation",
+        title: "Applied Prototyping",
+        subtitle: "Water Irrigation Model",
+        image: {
+          src: "/media/editorial/discovery-irrigation.webp",
+          width: 720,
+          height: 1080,
+          alt: "Hand-labeled Water Irrigation System model soil tray built for student demonstration",
+        },
+      },
+      {
+        id: "atl-plaque",
+        title: "Atal Innovation Mission",
+        subtitle: "AIM · NITI Aayog",
+        image: {
+          src: "/media/editorial/discovery-atl-plaque.webp",
+          width: 720,
+          height: 1080,
+          alt: "Official Atal Tinkering Labs AIM NITI Aayog plaque reading Atal Manjurmati High School, Mahadev Ashram, Lohardaga",
         },
       },
     ] satisfies readonly DiscoveryCard[],
@@ -582,68 +612,104 @@ export const SCHOOL_CONTENT = {
     education: {
       title: "A Manjurmati Education",
       metaDescription:
-        "Classrooms and Atal Tinkering Lab work at Manjurmati High School, Lohardaga.",
+        "Hindi and English sections, Science and Computer Laboratories, Atal Tinkering Lab, Library, Auditorium, and academic study at Manjurmati High School, Lohardaga.",
       eyebrow: "Academics",
       heroHeading: "A Manjurmati Education",
       heroBanner: {
         src: "/media/editorial/banner-education.webp",
         width: 1600,
         height: 800,
-        alt: "Interior of the science and Atal Tinkering Lab room with blue curtains and wall charts",
+        alt: "Classroom and laboratory space inside Manjurmati High School with wall charts and apparatus tables",
       },
       introStatement:
-        "Classroom instruction is paired with practical observation and model building in the Atal Tinkering Lab.",
-      classroomFeature: {
-        heading: "Classrooms",
-        subheading: undefined as string | undefined,
+        "Academic study at Manjurmati pairs dedicated Hindi and English sections with laboratories, reading, and shared learning beyond the textbook.",
+      languageFeature: {
+        heading: "Learning in a Language of Your Own",
+        subheading: "Separate Hindi and English sections · Classes VI – X",
         paragraphs: [
-          "Subject wall diagrams and demonstration desks accompany regular classroom instruction across the academic wings.",
+          "At Manjurmati, students can pursue their education in either Hindi or English. Separate sections allow them to learn in the language they are most comfortable with.",
+          "This bilingual section structure shapes daily instruction across Classes VI to X, distinct from the English-medium foundational schooling provided at Bal Vidyavesham from Nursery to Class V.",
         ],
         image: {
-          src: "/media/editorial/feature-charts-11.webp",
-          width: 960,
-          height: 960,
-          alt: "Classroom wall science diagrams above wooden geometric solids and refracting telescope",
+          src: "/media/editorial/admissions-enquiries.webp",
+          width: 800,
+          height: 800,
+          alt: "Cobalt-pillared ground-floor academic corridor leading to the classroom wings at Manjurmati High School",
         },
       },
-      atlFeature: {
-        heading: "Atal Tinkering Lab",
-        subheading: "Atal Innovation Mission · NITI Aayog",
+      facilitiesFeature: {
+        heading: "Beyond the Textbook",
+        subheading: "Academic and school facilities",
+        items: [
+          {
+            id: "science-laboratory",
+            title: "Science Laboratory",
+            description:
+              "A place to put classroom theories to the test through practical experiments and observation.",
+            image: {
+              src: "/media/editorial/education-main.webp",
+              width: 1080,
+              height: 1080,
+              alt: "Interior of the science laboratory with anatomy and optics wall charts, projector, telescope, and demonstration tables",
+            },
+          },
+          {
+            id: "computer-laboratory",
+            title: "Computer Laboratory",
+            description:
+              "Introducing students to computers and the digital world beyond their textbooks.",
+          },
+          {
+            id: "atal-tinkering-laboratory",
+            title: "Atal Tinkering Laboratory",
+            description:
+              "A space to question, experiment, build and turn ideas into working projects.",
+            image: {
+              src: "/media/editorial/feature-robotics-11.webp",
+              width: 960,
+              height: 960,
+              alt: "Articulated robotics arm and Arduino ultrasonic sensor vehicle on the Atal Tinkering Laboratory workbench",
+            },
+          },
+          {
+            id: "library",
+            title: "Library",
+            description:
+              "A quiet place to read, discover new interests and explore beyond the prescribed curriculum.",
+          },
+          {
+            id: "auditorium",
+            title: "Auditorium",
+            description:
+              "Where students come together for school programmes, performances and shared occasions.",
+          },
+        ] satisfies readonly FacilityItem[],
+      },
+      inquiryFeature: {
+        heading: "Practical Inquiry",
+        subheading: "Observation, geometry, and applied models",
         paragraphs: [
-          "Recognised by the AIM and NITI Aayog wall plaque at the campus entrance, the Atal Tinkering Lab provides apparatus for applied experimentation.",
-          "Lab tables hold articulated robotics arms, Arduino ultrasonic vehicles, student irrigation models, optical instruments, and wooden geometric solids.",
+          "Across regular classroom lessons and laboratory sessions, students work with scientific diagrams, optical instruments, geometric solids, and working prototypes.",
         ],
         images: {
           topLeft: {
-            src: "/media/editorial/education-top-left.webp",
+            src: "/media/editorial/feature-window-43.webp",
             width: 720,
             height: 540,
-            alt: "Laboratory benches displaying the astronomical telescope and wooden 3D geometric models",
+            alt: "Classroom window grille overlooking campus foliage at Manjurmati High School",
           },
           topMid: {
-            src: "/media/editorial/feature-plaque-11.webp",
-            width: 800,
-            height: 800,
-            alt: "Atal Tinkering Labs AIM NITI Aayog plaque mounted at Manjurmati High School",
+            src: "/media/editorial/education-top-mid.webp",
+            width: 640,
+            height: 640,
+            alt: "Student-built Water Irrigation System prototype prepared on the school workbench",
           },
           mainSquare: {
-            src: "/media/editorial/feature-robotics-11.webp",
+            src: "/media/editorial/feature-charts-11.webp",
             width: 960,
             height: 960,
-            alt: "Articulated robotics arm and Arduino rover assembled on the blue workbench",
+            alt: "Classroom science diagrams above wooden geometric forms and an astronomical telescope",
           },
-        },
-      },
-      instrumentsFeature: {
-        heading: "Practical Inquiry",
-        paragraphs: [
-          "Students engage directly with measurement, mechanical assembly, geometry, and basic astronomical observation.",
-        ],
-        image: {
-          src: "/media/editorial/feature-astronomy-11.webp",
-          width: 800,
-          height: 800,
-          alt: "Tripod-mounted astronomical telescope alongside classroom measurement cases",
         },
       },
     },
@@ -651,7 +717,7 @@ export const SCHOOL_CONTENT = {
     campusLife: {
       title: "Life at Manjurmati",
       metaDescription:
-        "School life, friendships, morning assemblies, and growing up at Manjurmati High School, Lohardaga.",
+        "School life, sports including Kabaddi and Kho-Kho on the Bal Vidyavesham grounds, institutional discipline, and morning assemblies at Manjurmati High School, Lohardaga.",
       eyebrow: "School Life",
       heroHeading: "Life at Manjurmati",
       heroBanner: {
@@ -667,6 +733,28 @@ export const SCHOOL_CONTENT = {
         subheading: undefined as string | undefined,
         paragraphs: [
           "School is where we begin to discover who we are. Not every day is easy, nor every lesson found in a textbook. Through successes and setbacks, we learn to take responsibility for ourselves and those around us.",
+        ],
+        image: {
+          src: "/media/editorial/admissions-visit.webp",
+          width: 800,
+          height: 800,
+          alt: "Students walking through the sunlit courtyard toward the two-storey classroom wings",
+        },
+      },
+      sportsFeature: {
+        heading: "Beyond the Classroom, Onto the Field",
+        subheading: "Sports and physical education",
+        paragraphs: [
+          "Every year, the grounds at Bal Vidyavesham bring students together for exercise, training and games such as Kabaddi and Kho-Kho.",
+          "For some, these school competitions have opened the way to district and even state-level participation.",
+        ],
+      },
+      disciplineFeature: {
+        heading: "Discipline. In Conduct and Character.",
+        subheading: undefined as string | undefined,
+        paragraphs: [
+          "There is a distinct difference between life outside the school gates and life within them. At Manjurmati, discipline is expected of every student, and conduct is taken seriously.",
+          "Students are taught to respect their surroundings, their teachers, one another and the responsibilities that come with their education.",
         ],
         image: {
           src: "/media/editorial/life-campus.webp",
@@ -689,75 +777,25 @@ export const SCHOOL_CONTENT = {
             alt: "Students gathered in small groups across the courtyard before the morning bell",
           },
           topMid: {
-            src: "/media/editorial/admissions-visit.webp",
-            width: 800,
-            height: 800,
-            alt: "Students and staff walking along the tree-lined courtyard toward the main wing",
+            src: "/media/editorial/campus-terrace-43.webp",
+            width: 720,
+            height: 540,
+            alt: "Upper terrace veranda overlooking the school courtyard and trees",
           },
           mainSquare: {
-            src: "/media/editorial/feature-charts-11.webp",
-            width: 960,
-            height: 960,
-            alt: "Classroom study benches, blue curtains, and subject diagrams inside Manjurmati High School",
+            src: "/media/editorial/admissions-enquiries.webp",
+            width: 800,
+            height: 800,
+            alt: "Ground-floor cobalt-pillared academic veranda along the main classroom wing",
           },
         },
       },
     },
 
-    joiningPathways: {
-    heading: "Joining Manjurmati",
-    cards: [
-      {
-        id: "bal-vidyavesham",
-        title: "Bal Vidyavesham",
-        subtitle: "Nursery – Class V",
-        caption:
-          "Our English-medium primary school, where children begin their education and prepare for the years ahead.",
-        href: "/bal-vidyavesham",
-        actionLabel: "Explore Bal Vidyavesham",
-        image: {
-          src: "/media/editorial/balvid-card.webp",
-          width: 437,
-          height: 437,
-          alt: "Blooming coral blossoms beside the shaded ground-floor veranda corridor at Bal Vidyavesham",
-        },
-      },
-      {
-        id: "manjurmati-high-school",
-        title: "Manjurmati High School",
-        subtitle: "Classes VI – X",
-        caption:
-          "We educate boys and girls in Hindi and English, placing equal importance on academic learning, discipline and character.",
-        href: "/education",
-        actionLabel: "Explore A Manjurmati Education",
-        image: {
-          src: "/media/editorial/admissions-visit.webp",
-          width: 800,
-          height: 800,
-          alt: "Walkway between the two-storey classroom wings of Manjurmati High School looking toward the courtyard portico",
-        },
-      },
-      {
-        id: "admissions",
-        title: "Admissions",
-        caption:
-          "Information for families wishing to join the school, including admission requirements, school visits and enrolment.",
-        href: "/admissions",
-        actionLabel: "Open Admissions",
-        image: {
-          src: "/media/editorial/admissions-information.webp",
-          width: 800,
-          height: 800,
-          alt: "Open cobalt blue and brass entrance gates of Manjurmati High School looking into the main courtyard",
-        },
-      },
-    ] satisfies readonly AdmissionsPathway[],
-  },
-
   admissions: {
       title: "Admissions",
       metaDescription:
-        "Admissions enquiries and school visit guidance for Manjurmati High School, Lohardaga.",
+        "Admissions guidance covering English-medium Bal Vidyavesham (Nursery to Class V) and Hindi or English sections at Manjurmati High School (Classes VI to X).",
       eyebrow: "Joining the School",
       heroHeading: "Admissions",
       heroBanner: {
@@ -767,12 +805,12 @@ export const SCHOOL_CONTENT = {
         alt: "Open cobalt blue main entrance gates looking into the school courtyard",
       },
       introStatement:
-        "Parents and guardians seeking admission details may enquire directly with the school office.",
+        "Admissions cover English-medium foundational classes at Bal Vidyavesham as well as separate Hindi and English sections at the High School.",
       officeGuidance: {
         heading: "Office Guidance",
         paragraphs: [
-          "Class availability, entry assessments, required transfer documents, and registration schedules are confirmed directly by school administration.",
-          "Families are welcome to visit the campus in person to speak with the school office regarding both Bal Vidyavesham (Nursery to Class V) and Manjurmati High School (Classes VI to X).",
+          "Bal Vidyavesham provides English-medium education from Nursery to Class V. In Classes VI to X at Manjurmati High School, separate Hindi and English sections allow students to pursue their studies in the language they are most comfortable with.",
+          "Class availability, entry assessments, required transfer documents, and registration schedules are confirmed directly in person by the school office at Mahadev Ashram, Lohardaga.",
         ],
       },
     },
@@ -842,7 +880,7 @@ export const SCHOOL_CONTENT = {
       yearsAhead: {
         heading: "The Years Ahead",
         paragraphs: [
-          "After Class V, pupils continue their education at Manjurmati High School, where Classes VI to X are taught with support in Hindi and English.",
+          "After Class V, pupils continue their education at Manjurmati High School, where Classes VI to X are taught in separate Hindi and English sections alongside laboratories, reading, and sports.",
         ],
         ctaLabel: "A Manjurmati Education",
         ctaHref: "/education",
@@ -850,7 +888,7 @@ export const SCHOOL_CONTENT = {
           src: "/media/editorial/education-main.webp",
           width: 1080,
           height: 1080,
-          alt: "Interior of the science and Atal Tinkering laboratory at Manjurmati High School with blue curtains and wall diagrams",
+          alt: "Interior of the science and laboratory classroom at Manjurmati High School with wall diagrams and demonstration benches",
         },
       },
       joining: {
@@ -999,7 +1037,8 @@ export const SCHOOL_CONTENT = {
         heading: "Education",
         items: [
           { label: "A Manjurmati Education", href: "/education" },
-          { label: "Atal Tinkering Lab", href: "/education#atal-tinkering-lab" },
+          { label: "Hindi & English Sections", href: "/education#language-sections" },
+          { label: "Facilities", href: "/education#facilities" },
           { label: "Practical Discovery", href: "/#discovery" },
         ],
       },
@@ -1011,6 +1050,7 @@ export const SCHOOL_CONTENT = {
           { label: "Bal Vidyavesham", href: "/bal-vidyavesham" },
           { label: "History", href: "/heritage" },
           { label: "Life at Manjurmati", href: "/campus-life" },
+          { label: "Sports & Discipline", href: "/campus-life#sports" },
           { label: "Admissions", href: "/admissions" },
         ],
       },

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DiscoveryCarousel } from "@/components/editorial/DiscoveryCarousel";
 import {
   AsymmetricPhotoFeature,
+  EditorialFacilitiesBand,
   EditorialIntroduction,
   InstitutionalPageFooter,
   InstitutionalPageHero,
@@ -32,31 +33,32 @@ export default function EducationPage() {
       <EditorialIntroduction statement={pageData.introStatement} />
 
       <SquareFeature
-        heading={pageData.classroomFeature.heading}
-        subheading={pageData.classroomFeature.subheading}
-        paragraphs={pageData.classroomFeature.paragraphs}
-        image={pageData.classroomFeature.image}
+        id="language-sections"
+        heading={pageData.languageFeature.heading}
+        subheading={pageData.languageFeature.subheading}
+        paragraphs={pageData.languageFeature.paragraphs}
+        image={pageData.languageFeature.image}
         imagePosition="left"
         surface="white"
       />
 
-      <AsymmetricPhotoFeature
-        id="atal-tinkering-lab"
-        heading={pageData.atlFeature.heading}
-        subheading={pageData.atlFeature.subheading}
-        paragraphs={pageData.atlFeature.paragraphs}
-        images={pageData.atlFeature.images}
-        surface="cornflower"
-        ctaLabel="Admissions Information"
-        ctaHref="/admissions"
+      <EditorialFacilitiesBand
+        id="facilities"
+        heading={pageData.facilitiesFeature.heading}
+        subheading={pageData.facilitiesFeature.subheading}
+        items={pageData.facilitiesFeature.items}
+        surface="mist"
       />
 
-      <SquareFeature
-        heading={pageData.instrumentsFeature.heading}
-        paragraphs={pageData.instrumentsFeature.paragraphs}
-        image={pageData.instrumentsFeature.image}
-        imagePosition="right"
-        surface="ink"
+      <AsymmetricPhotoFeature
+        id="practical-inquiry"
+        heading={pageData.inquiryFeature.heading}
+        subheading={pageData.inquiryFeature.subheading}
+        paragraphs={pageData.inquiryFeature.paragraphs}
+        images={pageData.inquiryFeature.images}
+        surface="cornflower"
+        ctaLabel="Life at Manjurmati"
+        ctaHref="/campus-life"
       />
 
       <DiscoveryCarousel id="discovery-archive" />

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type {
   EditorialImage,
+  FacilityItem,
   InstitutionalStatementData,
   RelatedPageDestination,
 } from "@/content/school";
+import { withBasePath } from "@/lib/site/paths";
 import { CircleArrow } from "./CircleArrow";
 import { EditorialPicture } from "./EditorialPicture";
 import { SiteFooter } from "./SiteFooter";
@@ -225,6 +227,57 @@ export function EditorialTextBlock({
 }
 
 /**
+ * Shared responsive image frame with a clean institutional crest placeholder
+ * whenever verified campus photography for a facility or sport is still pending.
+ */
+function EditorialPhotoSlot({
+  image,
+  sizes,
+  aspectClass = "aspect-square",
+  maxWidthClass = "max-w-[600px]",
+}: {
+  readonly image?: EditorialImage;
+  readonly sizes: string;
+  readonly aspectClass?: string;
+  readonly maxWidthClass?: string;
+}) {
+  if (image) {
+    return (
+      <div className={`${aspectClass} w-full ${maxWidthClass} overflow-hidden bg-[var(--color-mist)]`}>
+        <EditorialPicture
+          image={image}
+          sizes={sizes}
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`flex ${aspectClass} w-full ${maxWidthClass} items-center justify-center border border-[var(--color-ink)]/12 bg-[var(--color-paper)]`}
+    >
+      <picture>
+        <source
+          srcSet={withBasePath("/media/editorial/crest/manjurmati-crest-ink.avif")}
+          type="image/avif"
+        />
+        <img
+          src={withBasePath("/media/editorial/crest/manjurmati-crest-ink.webp")}
+          alt=""
+          width={104}
+          height={104}
+          loading="lazy"
+          decoding="async"
+          className="h-24 w-24 select-none object-contain opacity-[0.14]"
+        />
+      </picture>
+    </div>
+  );
+}
+
+/**
  * Shared 1:1 Large Square Photographic Feature + Restrained Editorial Copy.
  */
 export function SquareFeature({
@@ -242,7 +295,7 @@ export function SquareFeature({
   readonly heading: string;
   readonly subheading?: string;
   readonly paragraphs: readonly string[];
-  readonly image: EditorialImage;
+  readonly image?: EditorialImage;
   readonly imagePosition?: "left" | "right";
   readonly surface?: EditorialSurface;
   readonly ctaLabel?: string;
@@ -263,13 +316,10 @@ export function SquareFeature({
               imagePosition === "right" ? "lg:order-2 lg:col-start-7" : ""
             }`}
           >
-            <div className="aspect-square w-full max-w-[600px] overflow-hidden bg-[var(--color-mist)]">
-              <EditorialPicture
-                image={image}
-                sizes="(min-width: 1024px) 600px, 94vw"
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
+            <EditorialPhotoSlot
+              image={image}
+              sizes="(min-width: 1024px) 600px, 94vw"
+            />
           </div>
 
           <div
@@ -894,6 +944,97 @@ export function RelatedPages({
               </Link>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EditorialFacilitiesBand({
+  id = "facilities",
+  heading,
+  subheading,
+  items,
+  surface = "mist",
+}: {
+  readonly id?: string;
+  readonly heading: string;
+  readonly subheading?: string;
+  readonly items: readonly FacilityItem[];
+  readonly surface?: EditorialSurface;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`scroll-mt-[82px] py-16 sm:py-20 lg:scroll-mt-[106px] lg:py-24 ${SURFACE_STYLES[surface]}`}
+    >
+      <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
+        <div className="max-w-[680px]">
+          <h2
+            id={`${id}-heading`}
+            data-editorial-reveal="heading"
+            className="font-display text-[36px] font-normal uppercase leading-[1.08] tracking-[0.03em] sm:text-[46px] lg:text-[54px]"
+          >
+            {heading}
+          </h2>
+          {subheading && (
+            <p
+              data-editorial-reveal="block"
+              data-reveal-delay="1"
+              className="mt-4 font-editorial-serif text-[20px] italic leading-[1.35] opacity-90 sm:text-[23px] lg:text-[25px]"
+            >
+              {subheading}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-10 divide-y divide-[var(--color-ink)]/12 border-t border-b border-[var(--color-ink)]/12 lg:mt-12">
+          {items.map((facility, idx) => {
+            const imageOnRight = idx % 2 === 0;
+            return (
+              <article
+                key={facility.id}
+                className="grid grid-cols-1 items-center gap-7 py-8 sm:py-10 lg:grid-cols-12 lg:gap-12 lg:py-12"
+              >
+                <div
+                  data-editorial-reveal="photo"
+                  className={`lg:col-span-5 ${
+                    imageOnRight ? "lg:order-2 lg:col-start-8" : ""
+                  }`}
+                >
+                  <EditorialPhotoSlot
+                    image={facility.image}
+                    sizes="(min-width: 1024px) 460px, 94vw"
+                    aspectClass="aspect-[16/10]"
+                    maxWidthClass="max-w-[460px]"
+                  />
+                </div>
+
+                <div
+                  className={`lg:col-span-6 ${
+                    imageOnRight ? "lg:order-1" : "lg:col-start-7"
+                  }`}
+                >
+                  <div className="max-w-[520px]">
+                    <h3
+                      data-editorial-reveal="heading"
+                      className="font-display text-[28px] font-normal uppercase leading-[1.1] tracking-[0.025em] text-[var(--color-ink)] sm:text-[34px] lg:text-[40px]"
+                    >
+                      {facility.title}
+                    </h3>
+                    <p
+                      data-editorial-reveal="block"
+                      data-reveal-delay="1"
+                      className="mt-3.5 font-ui-sans text-[17px] leading-[1.55] text-[var(--color-ink)]/88 sm:text-[18px] lg:text-[20px] lg:leading-[1.48]"
+                    >
+                      {facility.description}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

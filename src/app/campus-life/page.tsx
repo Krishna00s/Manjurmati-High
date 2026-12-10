@@ -40,6 +40,25 @@ export default function CampusLifePage() {
         surface="white"
       />
 
+      <SquareFeature
+        id="sports"
+        heading={pageData.sportsFeature.heading}
+        subheading={pageData.sportsFeature.subheading}
+        paragraphs={pageData.sportsFeature.paragraphs}
+        imagePosition="right"
+        surface="cornflower"
+      />
+
+      <SquareFeature
+        id="discipline"
+        heading={pageData.disciplineFeature.heading}
+        subheading={pageData.disciplineFeature.subheading}
+        paragraphs={pageData.disciplineFeature.paragraphs}
+        image={pageData.disciplineFeature.image}
+        imagePosition="left"
+        surface="ink"
+      />
+
       <AsymmetricPhotoFeature
         heading={pageData.groundsFeature.heading}
         subheading={pageData.groundsFeature.subheading}
@@ -56,7 +75,7 @@ export default function CampusLifePage() {
       <RelatedPages
         destinations={[
           SCHOOL_CONTENT.relatedDestinations.education,
-          SCHOOL_CONTENT.relatedDestinations.heritage,
+          SCHOOL_CONTENT.relatedDestinations.balVidyavesham,
           SCHOOL_CONTENT.relatedDestinations.admissions,
         ]}
         surface="paper"

@@ -134,11 +134,39 @@ export function EditorialMotionObserver() {
     }
 
     let resizeRaf = 0;
+    let scrollRaf = 0;
+
+    const detachScrollReveal = () => {
+      window.removeEventListener("scroll", onScrollReveal);
+      if (scrollRaf) {
+        window.cancelAnimationFrame(scrollRaf);
+        scrollRaf = 0;
+      }
+    };
+
+    const syncRevealsWithCleanup = () => {
+      revealInOrAboveViewport();
+      const allVisible = elements.every(
+        (el) => el.getAttribute("data-reveal-state") === "visible"
+      );
+      if (allVisible) {
+        detachScrollReveal();
+      }
+    };
+
+    function onScrollReveal() {
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        syncRevealsWithCleanup();
+      });
+    }
+
     const onResize = () => {
       if (resizeRaf) return;
       resizeRaf = window.requestAnimationFrame(() => {
         resizeRaf = 0;
-        revealInOrAboveViewport();
+        syncRevealsWithCleanup();
         if (zoomObserver) syncZoomVisibility();
       });
     };
@@ -154,7 +182,7 @@ export function EditorialMotionObserver() {
 
     const onHashOrPop = () => {
       window.requestAnimationFrame(() => {
-        revealInOrAboveViewport();
+        syncRevealsWithCleanup();
         if (zoomObserver) syncZoomVisibility();
       });
     };
@@ -163,6 +191,7 @@ export function EditorialMotionObserver() {
       if (e.matches) {
         delete root.dataset.editorialMotion;
         revealAll();
+        detachScrollReveal();
         observer?.disconnect();
         zoomObserver?.disconnect();
         for (const el of zoomPhotos) {
@@ -175,11 +204,13 @@ export function EditorialMotionObserver() {
     document.addEventListener("focusin", onFocusIn, true);
     window.addEventListener("hashchange", onHashOrPop);
     window.addEventListener("popstate", onHashOrPop);
+    window.addEventListener("scroll", onScrollReveal, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
     reducedQuery.addEventListener("change", onReducedChange);
 
     return () => {
       if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      detachScrollReveal();
       delete root.dataset.tabHidden;
       observer?.disconnect();
       zoomObserver?.disconnect();
