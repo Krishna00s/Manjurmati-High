@@ -97,3 +97,27 @@ Per Section 02 of the Run 08 brief, all previous Run 07 assumptions were superse
 1. Written publication / guardian consent confirmation for identifiable students and staff in [`01-balvid-classroom`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/01-balvid-classroom-orig.jpg), [`04-balvid-assembly`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/04-balvid-assembly-orig.jpg), [`05-balvid-principal`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/05-balvid-principal-orig.jpg), and [`06-mmhs-principal`](file:///c:/Projects/Manjurmati%20High%20School/Docs/private-originals/run-08/06-mmhs-principal-orig.jpg).
 2. Owner visual comparison of `06-mmhs-principal` against the pre-enhancement original camera file prior to public rollout.
 3. Optional principal names and brief statements for both leadership sections (`PrincipalLeadershipSection` currently omits unconfirmed copy cleanly without placeholders).
+
+---
+
+## 6. Post-Run Addition — Life at Manjurmati Morning Prayer Imagery
+
+- Replaced the bicycle-stand still in [`public/media/editorial/life-campus.webp`](file:///c:/Projects/Manjurmati%20High%20School/public/media/editorial/life-campus.webp) with a cropped `1080×1080` (`960×960` / `480×480` WebP & AVIF) frame extracted from [`Docs/Timeline 2.mov`](file:///c:/Projects/Manjurmati%20High%20School/Docs/Timeline%202.mov) (`30.52s`, `Shot 10`: elevated upper-floor view of students gathered in the central courtyard for morning prayer).
+- File weights: `life-campus.webp` (`201,630 B`), `life-campus-960.avif` (`167,184 B`), `life-campus-480.avif` (`50,298 B`), `life-campus-480.webp` (`56,224 B`).
+- Privacy hold note: because identifiable courtyard students appear at mid/wide distance, this updated still remains held on local `development` pending institutional/guardian publication clearance before any push to `main`.
+
+---
+
+## 7. Run 08 Additional Requirement — Alumni Editorial Section (`Where Learning Leads`)
+
+- **Component & Placement ([`EditorialBands.tsx`](file:///c:/Projects/Manjurmati%20High%20School/src/components/editorial/EditorialBands.tsx), [`school.ts`](file:///c:/Projects/Manjurmati%20High%20School/src/content/school.ts)):** Enabled Band 08 (`#alumni`, White `#FFFFFF` surface) immediately after *Learning through Discovery* (`#discovery`) and before the architectural footer (`#footer-contact` / future News & Events slot).
+- **Adaptive Architecture (`1` -> `4` Columns):**
+  - Currently renders an **intentional single-profile editorial composition** for **Krishna Kumar Gupta** (*Computer Science student · Founder, Zenova Enterprises* — *"Former Manjurmati student who secured third position with 90.8%, pursued Computer Science and founded Zenova Enterprises."*) without placeholder empty cards, dummy avatars, or commercial promotion.
+  - Typed schema (`AlumniProfile`) supports future additions (`batchYear`, approved `quote`, square `portrait`, `href`) and automatically expands into the equal square portrait **4-column grid (`lg:grid-cols-4`)** once additional genuine alumni profiles are approved.
+  - Restrained native `<details>` **Read More** control expands cleanly without adding client JavaScript weight (`/` First Load JS stays `121 kB`).
+- **Verification (Post-Alumni Builds & Benchmarks):**
+  - `npm run typecheck`, `npm run lint`, `npm run build:pages` (`out/`: `215` files, `11.13 MB` / `10.62 MiB`, max file `249.6 KB`, `.nojekyll` present), and isolated `npm run build:vercel` all exited `0`.
+  - Playwright checks on `/` verified DOM order (`placedAfterDiscovery: true`, `beforeFooter: true`), `0` overflow (`1440×900` & `390×844`), `0` broken images, and `0` stuck reveals in normal, `prefers-reduced-motion`, and `javaScriptEnabled: false` modes (captures in [`home-alumni-1440x900.png`](file:///c:/Projects/Manjurmati%20High%20School/Docs/run-08-verification/screenshots/home-alumni-1440x900.png), [`home-alumni-expanded-1440x900.png`](file:///c:/Projects/Manjurmati%20High%20School/Docs/run-08-verification/screenshots/home-alumni-expanded-1440x900.png), [`home-alumni-390x844.png`](file:///c:/Projects/Manjurmati%20High%20School/Docs/run-08-verification/screenshots/home-alumni-390x844.png)).
+  - **Fresh Lighthouse on `/` ([`lighthouse-alumni/summary.json`](file:///c:/Projects/Manjurmati%20High%20School/Docs/run-08-verification/lighthouse-alumni/summary.json) & [`lighthouse-alumni-prod/summary.json`](file:///c:/Projects/Manjurmati%20High%20School/Docs/run-08-verification/lighthouse-alumni-prod/summary.json)):**
+    - Desktop (3 runs median): **Perf 100 | A11y 100 | BP 100 | SEO 66 (`noindex`) / 100 (`production`)** (LCP `279 ms` staging / `242 ms` prod, CLS `0.0018`, TBT `0 ms`)
+    - Mobile (3 runs): **Perf 99 median (`100 / 97 / 99`; `100` prod) | A11y 100 | BP 100 | SEO 66 / 100** (LCP `1004 ms` staging / `908 ms` prod, CLS `0.0008`, Img `242 KB`)

@@ -57,10 +57,14 @@ export interface ExtraCurricularCard {
 export interface AlumniProfile {
   readonly id: string;
   readonly name: string;
-  readonly cohort: string;
-  readonly quote: string;
-  readonly href: string;
-  readonly portrait: EditorialImage;
+  readonly batchYear?: string;
+  readonly currentPursuit: string;
+  readonly profession?: string;
+  readonly story: string;
+  readonly academicMilestone?: string;
+  readonly quote?: string;
+  readonly href?: string;
+  readonly portrait?: EditorialImage;
 }
 
 export interface NewsItem {
@@ -483,8 +487,19 @@ export const SCHOOL_CONTENT = {
   },
 
   alumniVoices: {
-    heading: "Where Our Students Lead",
-    items: [] as readonly AlumniProfile[],
+    heading: "Where Learning Leads",
+    items: [
+      {
+        id: "krishna-kumar-gupta",
+        name: "Krishna Kumar Gupta",
+        currentPursuit: "Computer Science student",
+        profession: "Founder, Zenova Enterprises",
+        academicMilestone: "Secured third position with 90.8%",
+        story:
+          "Former Manjurmati student who secured third position with 90.8%, pursued Computer Science and founded Zenova Enterprises.",
+        // Optional fields ready cleanly for owner updates: batchYear, quote, portrait, href
+      },
+    ] as readonly AlumniProfile[],
   },
 
   latestNews: {
