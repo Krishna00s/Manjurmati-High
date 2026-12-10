@@ -1,0 +1,946 @@
+{
+  "timestamp": "2026-12-09T20:13:48.986Z",
+  "gatingChecks": [
+    {
+      "name": "desktop-native-switch",
+      "scrollAttr": "native",
+      "scrollReason": "ab-switch-native",
+      "scrollLerp": null,
+      "hasLenisClass": false,
+      "hasLenisGlobal": false,
+      "scriptCount": 14,
+      "totalJsKB": 413.95,
+      "scripts": [
+        {
+          "url": "/_next/static/chunks/webpack-6dd29a38cc620c90.js",
+          "bytes": 3506,
+          "kb": 3.42
+        },
+        {
+          "url": "/_next/static/chunks/main-app-ba3507bb4615493e.js",
+          "bytes": 557,
+          "kb": 0.54
+        },
+        {
+          "url": "/_next/static/chunks/app/layout-ec0bce6def1d5192.js",
+          "bytes": 5760,
+          "kb": 5.63
+        },
+        {
+          "url": "/_next/static/chunks/176-c4a8215ca4d82670.js",
+          "bytes": 8641,
+          "kb": 8.44
+        },
+        {
+          "url": "/_next/static/chunks/483-968f9eb5cb084032.js",
+          "bytes": 42323,
+          "kb": 41.33
+        },
+        {
+          "url": "/_next/static/chunks/455-f600fe28c86037d3.js",
+          "bytes": 14238,
+          "kb": 13.9
+        },
+        {
+          "url": "/_next/static/chunks/app/page-81585828a713fbff.js",
+          "bytes": 308,
+          "kb": 0.3
+        },
+        {
+          "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+          "bytes": 174133,
+          "kb": 170.05
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+          "bytes": 173019,
+          "kb": 168.96
+        },
+        {
+          "url": "/_next/static/chunks/app/admissions/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/education/page-8465ef37f9a98005.js",
+          "bytes": 308,
+          "kb": 0.3
+        },
+        {
+          "url": "/_next/static/chunks/app/heritage/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/campus-life/page-624df98bb161535e.js",
+          "bytes": 265,
+          "kb": 0.26
+        },
+        {
+          "url": "/_next/static/chunks/app/contact/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        }
+      ]
+    },
+    {
+      "name": "desktop-lenis-enabled",
+      "scrollAttr": "lenis",
+      "scrollReason": "ok",
+      "scrollLerp": "0.1",
+      "hasLenisClass": true,
+      "hasLenisGlobal": true,
+      "scriptCount": 15,
+      "totalJsKB": 435.72,
+      "scripts": [
+        {
+          "url": "/_next/static/chunks/webpack-6dd29a38cc620c90.js",
+          "bytes": 3506,
+          "kb": 3.42
+        },
+        {
+          "url": "/_next/static/chunks/main-app-ba3507bb4615493e.js",
+          "bytes": 557,
+          "kb": 0.54
+        },
+        {
+          "url": "/_next/static/chunks/app/layout-ec0bce6def1d5192.js",
+          "bytes": 5760,
+          "kb": 5.63
+        },
+        {
+          "url": "/_next/static/chunks/app/page-81585828a713fbff.js",
+          "bytes": 308,
+          "kb": 0.3
+        },
+        {
+          "url": "/_next/static/chunks/176-c4a8215ca4d82670.js",
+          "bytes": 8641,
+          "kb": 8.44
+        },
+        {
+          "url": "/_next/static/chunks/455-f600fe28c86037d3.js",
+          "bytes": 14238,
+          "kb": 13.9
+        },
+        {
+          "url": "/_next/static/chunks/483-968f9eb5cb084032.js",
+          "bytes": 42323,
+          "kb": 41.33
+        },
+        {
+          "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+          "bytes": 174133,
+          "kb": 170.05
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+          "bytes": 173019,
+          "kb": 168.96
+        },
+        {
+          "url": "/_next/static/chunks/691.1c3ae3bb82f87653.js",
+          "bytes": 22286,
+          "kb": 21.76
+        },
+        {
+          "url": "/_next/static/chunks/app/admissions/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/education/page-8465ef37f9a98005.js",
+          "bytes": 308,
+          "kb": 0.3
+        },
+        {
+          "url": "/_next/static/chunks/app/contact/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/heritage/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/campus-life/page-624df98bb161535e.js",
+          "bytes": 265,
+          "kb": 0.26
+        }
+      ]
+    },
+    {
+      "name": "mobile-lenis-blocked",
+      "scrollAttr": "native",
+      "scrollReason": "viewport-below-desktop",
+      "scrollLerp": null,
+      "hasLenisClass": false,
+      "hasLenisGlobal": false,
+      "scriptCount": 11,
+      "totalJsKB": 413.11,
+      "scripts": [
+        {
+          "url": "/_next/static/chunks/webpack-6dd29a38cc620c90.js",
+          "bytes": 3506,
+          "kb": 3.42
+        },
+        {
+          "url": "/_next/static/chunks/main-app-ba3507bb4615493e.js",
+          "bytes": 557,
+          "kb": 0.54
+        },
+        {
+          "url": "/_next/static/chunks/app/layout-ec0bce6def1d5192.js",
+          "bytes": 5760,
+          "kb": 5.63
+        },
+        {
+          "url": "/_next/static/chunks/176-c4a8215ca4d82670.js",
+          "bytes": 8641,
+          "kb": 8.44
+        },
+        {
+          "url": "/_next/static/chunks/app/page-81585828a713fbff.js",
+          "bytes": 308,
+          "kb": 0.3
+        },
+        {
+          "url": "/_next/static/chunks/455-f600fe28c86037d3.js",
+          "bytes": 14238,
+          "kb": 13.9
+        },
+        {
+          "url": "/_next/static/chunks/483-968f9eb5cb084032.js",
+          "bytes": 42323,
+          "kb": 41.33
+        },
+        {
+          "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+          "bytes": 174133,
+          "kb": 170.05
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+          "bytes": 173019,
+          "kb": 168.96
+        },
+        {
+          "url": "/_next/static/chunks/app/contact/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/campus-life/page-624df98bb161535e.js",
+          "bytes": 265,
+          "kb": 0.26
+        }
+      ]
+    },
+    {
+      "name": "desktop-reduced-motion-blocked",
+      "scrollAttr": "native",
+      "scrollReason": "reduced-motion",
+      "scrollLerp": null,
+      "hasLenisClass": false,
+      "hasLenisGlobal": false,
+      "scriptCount": 14,
+      "totalJsKB": 413.95,
+      "scripts": [
+        {
+          "url": "/_next/static/chunks/webpack-6dd29a38cc620c90.js",
+          "bytes": 3506,
+          "kb": 3.42
+        },
+        {
+          "url": "/_next/static/chunks/main-app-ba3507bb4615493e.js",
+          "bytes": 557,
+          "kb": 0.54
+        },
+        {
+          "url": "/_next/static/chunks/app/layout-ec0bce6def1d5192.js",
+          "bytes": 5760,
+          "kb": 5.63
+        },
+        {
+          "url": "/_next/static/chunks/176-c4a8215ca4d82670.js",
+          "bytes": 8641,
+          "kb": 8.44
+        },
+        {
+          "url": "/_next/static/chunks/483-968f9eb5cb084032.js",
+          "bytes": 42323,
+          "kb": 41.33
+        },
+        {
+          "url": "/_next/static/chunks/app/page-81585828a713fbff.js",
+          "bytes": 308,
+          "kb": 0.3
+        },
+        {
+          "url": "/_next/static/chunks/455-f600fe28c86037d3.js",
+          "bytes": 14238,
+          "kb": 13.9
+        },
+        {
+          "url": "/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+          "bytes": 173019,
+          "kb": 168.96
+        },
+        {
+          "url": "/_next/static/chunks/255-73938ce8a8eac1ad.js",
+          "bytes": 174133,
+          "kb": 170.05
+        },
+        {
+          "url": "/_next/static/chunks/app/education/page-8465ef37f9a98005.js",
+          "bytes": 308,
+          "kb": 0.3
+        },
+        {
+          "url": "/_next/static/chunks/app/admissions/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/contact/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/heritage/page-6885c9531d81fc67.js",
+          "bytes": 277,
+          "kb": 0.27
+        },
+        {
+          "url": "/_next/static/chunks/app/campus-life/page-624df98bb161535e.js",
+          "bytes": 265,
+          "kb": 0.26
+        }
+      ]
+    },
+    {
+      "name": "desktop-resize-teardown",
+      "beforeResize": {
+        "scrollAttr": "lenis",
+        "hasLenisGlobal": true,
+        "hasLenisClass": true
+      },
+      "afterResize": {
+        "scrollAttr": "native",
+        "scrollReason": "viewport-below-desktop",
+        "hasLenisGlobal": false,
+        "hasLenisClass": false
+      }
+    }
+  ],
+  "interactionParity": {
+    "afterWheel": {
+      "scrollY": 2640,
+      "lenisAttr": "lenis",
+      "stickyVisibleCount": 1,
+      "hasStickyVisibleClass": false,
+      "stuckBelowViewport": 0,
+      "stickyClassAttr": null
+    },
+    "drawerLock": {
+      "yBeforeDrawer": 2640,
+      "yAfterDrawerWheel": 0,
+      "wheelDeltaWhileOpen": -2640,
+      "lenisStoppedInDrawer": {
+        "isStopped": true,
+        "bodyOverflow": "hidden"
+      },
+      "lenisResumedAfterDrawer": {
+        "isStopped": false,
+        "bodyOverflow": ""
+      }
+    },
+    "keyboardPageDownDeltaPx": 787,
+    "carousel": {
+      "beforeScrollLeft": 0,
+      "afterNextClickScrollLeft": 435
+    },
+    "anchorTargetState": {
+      "scrollY": 190,
+      "sectionTop": 1483
+    },
+    "backToTopFinalY": 0,
+    "routeNavigation": {
+      "onAdmissionsPath": "/admissions",
+      "backPath": "/"
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "scrollBenchmarks": [
+    {
+      "arm": "native",
+      "cpuRate": 1,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 389,
+          "movingFrames": 16,
+          "totalScrolledPx": 1920,
+          "medianFrameMs": 6.9,
+          "p95FrameMs": 7.8,
+          "maxFrameMs": 28.3,
+          "droppedOver20": 1,
+          "droppedOver33": 0,
+          "medianStepPx": 120,
+          "maxStepPx": 120,
+          "stepStdDevPx": 0,
+          "firstResponseMs": 18.4,
+          "settleAfterLastInputMs": 0
+        },
+        "trace": {
+          "runTaskCount": 10194,
+          "runTaskMs": 4108.38,
+          "scriptMs": 235.9,
+          "layoutMs": 1.8,
+          "paintMs": 12.22,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 383,
+          "rafFireMs": 230.39
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 470,
+          "movingFrames": 75,
+          "totalScrolledPx": 1800,
+          "medianFrameMs": 6.9,
+          "p95FrameMs": 7.9,
+          "maxFrameMs": 14.7,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 24,
+          "maxStepPx": 24,
+          "stepStdDevPx": 0,
+          "firstResponseMs": 9.5,
+          "settleAfterLastInputMs": 0
+        },
+        "trace": {
+          "runTaskCount": 11434,
+          "runTaskMs": 3999.98,
+          "scriptMs": 69.91,
+          "layoutMs": 0.7,
+          "paintMs": 2.95,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 470,
+          "rafFireMs": 60.82
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 111,
+        "runTaskMs": 3.9,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    },
+    {
+      "arm": "lenis-0.08",
+      "cpuRate": 1,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 407,
+          "movingFrames": 327,
+          "totalScrolledPx": 1919,
+          "medianFrameMs": 7,
+          "p95FrameMs": 7.9,
+          "maxFrameMs": 9.3,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 7,
+          "maxStepPx": 10,
+          "stepStdDevPx": 2.71,
+          "firstResponseMs": 23.3,
+          "settleAfterLastInputMs": 1005.4
+        },
+        "trace": {
+          "runTaskCount": 12315,
+          "runTaskMs": 4392.86,
+          "scriptMs": 290.35,
+          "layoutMs": 1.55,
+          "paintMs": 11.07,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 817,
+          "rafFireMs": 120.02
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 513,
+          "movingFrames": 451,
+          "totalScrolledPx": 1798,
+          "medianFrameMs": 6.9,
+          "p95FrameMs": 7.5,
+          "maxFrameMs": 8.6,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 4,
+          "maxStepPx": 6,
+          "stepStdDevPx": 1.33,
+          "firstResponseMs": 15.7,
+          "settleAfterLastInputMs": 841.2
+        },
+        "trace": {
+          "runTaskCount": 14181,
+          "runTaskMs": 5059.52,
+          "scriptMs": 255.45,
+          "layoutMs": 0.9,
+          "paintMs": 3.22,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 1030,
+          "rafFireMs": 84.22
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 136,
+        "runTaskMs": 8.18,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    },
+    {
+      "arm": "lenis-0.10",
+      "cpuRate": 1,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 406,
+          "movingFrames": 309,
+          "totalScrolledPx": 1920,
+          "medianFrameMs": 6.9,
+          "p95FrameMs": 7.9,
+          "maxFrameMs": 9,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 7,
+          "maxStepPx": 11,
+          "stepStdDevPx": 2.76,
+          "firstResponseMs": 22.4,
+          "settleAfterLastInputMs": 943
+        },
+        "trace": {
+          "runTaskCount": 12188,
+          "runTaskMs": 4259.3,
+          "scriptMs": 263.34,
+          "layoutMs": 1.92,
+          "paintMs": 10.48,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 815,
+          "rafFireMs": 115.3
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 512,
+          "movingFrames": 437,
+          "totalScrolledPx": 1800,
+          "medianFrameMs": 6.9,
+          "p95FrameMs": 7.4,
+          "maxFrameMs": 8.8,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 5,
+          "maxStepPx": 6,
+          "stepStdDevPx": 1.3,
+          "firstResponseMs": 16.6,
+          "settleAfterLastInputMs": 900.2
+        },
+        "trace": {
+          "runTaskCount": 13675,
+          "runTaskMs": 4755.67,
+          "scriptMs": 128.12,
+          "layoutMs": 0.33,
+          "paintMs": 2.84,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 1031,
+          "rafFireMs": 64.59
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 172,
+        "runTaskMs": 8.74,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    },
+    {
+      "arm": "lenis-0.12",
+      "cpuRate": 1,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 413,
+          "movingFrames": 302,
+          "totalScrolledPx": 1920,
+          "medianFrameMs": 6.9,
+          "p95FrameMs": 7.6,
+          "maxFrameMs": 8.7,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 6,
+          "maxStepPx": 14,
+          "stepStdDevPx": 2.75,
+          "firstResponseMs": 29.2,
+          "settleAfterLastInputMs": 756
+        },
+        "trace": {
+          "runTaskCount": 12288,
+          "runTaskMs": 4196.74,
+          "scriptMs": 235.16,
+          "layoutMs": 1.06,
+          "paintMs": 8.19,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 817,
+          "rafFireMs": 103.22
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 508,
+          "movingFrames": 425,
+          "totalScrolledPx": 1800,
+          "medianFrameMs": 6.9,
+          "p95FrameMs": 7.4,
+          "maxFrameMs": 8.6,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 5,
+          "maxStepPx": 6,
+          "stepStdDevPx": 1.28,
+          "firstResponseMs": 16,
+          "settleAfterLastInputMs": 723.6
+        },
+        "trace": {
+          "runTaskCount": 13359,
+          "runTaskMs": 4598.73,
+          "scriptMs": 127.39,
+          "layoutMs": 0.34,
+          "paintMs": 3.02,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 1022,
+          "rafFireMs": 61.85
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 113,
+        "runTaskMs": 6.36,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    },
+    {
+      "arm": "native",
+      "cpuRate": 4,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 318,
+          "movingFrames": 16,
+          "totalScrolledPx": 1920,
+          "medianFrameMs": 7.1,
+          "p95FrameMs": 15.6,
+          "maxFrameMs": 33.3,
+          "droppedOver20": 9,
+          "droppedOver33": 1,
+          "medianStepPx": 120,
+          "maxStepPx": 120,
+          "stepStdDevPx": 0,
+          "firstResponseMs": 32.6,
+          "settleAfterLastInputMs": 0
+        },
+        "trace": {
+          "runTaskCount": 9963,
+          "runTaskMs": 5286.28,
+          "scriptMs": 847.91,
+          "layoutMs": 7.2,
+          "paintMs": 56.67,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 317,
+          "rafFireMs": 775.84
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 438,
+          "movingFrames": 75,
+          "totalScrolledPx": 1800,
+          "medianFrameMs": 7,
+          "p95FrameMs": 12,
+          "maxFrameMs": 14.5,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 24,
+          "maxStepPx": 24,
+          "stepStdDevPx": 0,
+          "firstResponseMs": 13.7,
+          "settleAfterLastInputMs": 0
+        },
+        "trace": {
+          "runTaskCount": 8855,
+          "runTaskMs": 4416.95,
+          "scriptMs": 237.17,
+          "layoutMs": 1.42,
+          "paintMs": 9.88,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 438,
+          "rafFireMs": 177.75
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 119,
+        "runTaskMs": 6.28,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    },
+    {
+      "arm": "lenis-0.08",
+      "cpuRate": 4,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 362,
+          "movingFrames": 287,
+          "totalScrolledPx": 1919,
+          "medianFrameMs": 7.5,
+          "p95FrameMs": 13.9,
+          "maxFrameMs": 32.6,
+          "droppedOver20": 3,
+          "droppedOver33": 0,
+          "medianStepPx": 6,
+          "maxStepPx": 27,
+          "stepStdDevPx": 4.4,
+          "firstResponseMs": 37.9,
+          "settleAfterLastInputMs": 991.9
+        },
+        "trace": {
+          "runTaskCount": 12035,
+          "runTaskMs": 6354.17,
+          "scriptMs": 1115.71,
+          "layoutMs": 8.75,
+          "paintMs": 69.03,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 728,
+          "rafFireMs": 436.94
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 547,
+          "movingFrames": 483,
+          "totalScrolledPx": 1798,
+          "medianFrameMs": 7.1,
+          "p95FrameMs": 10.5,
+          "maxFrameMs": 20,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 4,
+          "maxStepPx": 11,
+          "stepStdDevPx": 1.45,
+          "firstResponseMs": 21.4,
+          "settleAfterLastInputMs": 805.8
+        },
+        "trace": {
+          "runTaskCount": 15346,
+          "runTaskMs": 8144.8,
+          "scriptMs": 1332.41,
+          "layoutMs": 3.29,
+          "paintMs": 22.17,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 1097,
+          "rafFireMs": 452.52
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 125,
+        "runTaskMs": 9.64,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    },
+    {
+      "arm": "lenis-0.10",
+      "cpuRate": 4,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 376,
+          "movingFrames": 278,
+          "totalScrolledPx": 1920,
+          "medianFrameMs": 7.2,
+          "p95FrameMs": 13.6,
+          "maxFrameMs": 27.5,
+          "droppedOver20": 4,
+          "droppedOver33": 0,
+          "medianStepPx": 6,
+          "maxStepPx": 32,
+          "stepStdDevPx": 4.47,
+          "firstResponseMs": 30.7,
+          "settleAfterLastInputMs": 916.9
+        },
+        "trace": {
+          "runTaskCount": 11854,
+          "runTaskMs": 5826.91,
+          "scriptMs": 940.38,
+          "layoutMs": 5.44,
+          "paintMs": 49.8,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 755,
+          "rafFireMs": 392.8
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 575,
+          "movingFrames": 498,
+          "totalScrolledPx": 1800,
+          "medianFrameMs": 7,
+          "p95FrameMs": 9.4,
+          "maxFrameMs": 18.3,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 4,
+          "maxStepPx": 11,
+          "stepStdDevPx": 1.16,
+          "firstResponseMs": 18,
+          "settleAfterLastInputMs": 870.4
+        },
+        "trace": {
+          "runTaskCount": 15341,
+          "runTaskMs": 7081.06,
+          "scriptMs": 643.18,
+          "layoutMs": 1.4,
+          "paintMs": 23.49,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 1156,
+          "rafFireMs": 335.03
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 123,
+        "runTaskMs": 6.29,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    },
+    {
+      "arm": "lenis-0.12",
+      "cpuRate": 4,
+      "mouseWheel": {
+        "frames": {
+          "totalFrames": 408,
+          "movingFrames": 302,
+          "totalScrolledPx": 1920,
+          "medianFrameMs": 7,
+          "p95FrameMs": 10.7,
+          "maxFrameMs": 19.4,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 6,
+          "maxStepPx": 18,
+          "stepStdDevPx": 2.95,
+          "firstResponseMs": 26.3,
+          "settleAfterLastInputMs": 749.2
+        },
+        "trace": {
+          "runTaskCount": 12222,
+          "runTaskMs": 5403.22,
+          "scriptMs": 869.49,
+          "layoutMs": 5.08,
+          "paintMs": 39.49,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 807,
+          "rafFireMs": 398.84
+        }
+      },
+      "trackpad": {
+        "frames": {
+          "totalFrames": 565,
+          "movingFrames": 479,
+          "totalScrolledPx": 1800,
+          "medianFrameMs": 7,
+          "p95FrameMs": 9.7,
+          "maxFrameMs": 13.4,
+          "droppedOver20": 0,
+          "droppedOver33": 0,
+          "medianStepPx": 4,
+          "maxStepPx": 9,
+          "stepStdDevPx": 1.08,
+          "firstResponseMs": 22.2,
+          "settleAfterLastInputMs": 707.7
+        },
+        "trace": {
+          "runTaskCount": 14804,
+          "runTaskMs": 6382.68,
+          "scriptMs": 541.51,
+          "layoutMs": 1.79,
+          "paintMs": 10.17,
+          "compositeMs": 0,
+          "longTaskCount": 0,
+          "rafCount": 1135,
+          "rafFireMs": 315.2
+        }
+      },
+      "idle2500ms": {
+        "runTaskCount": 123,
+        "runTaskMs": 7.66,
+        "scriptMs": 0,
+        "layoutMs": 0,
+        "paintMs": 0,
+        "compositeMs": 0,
+        "longTaskCount": 0,
+        "rafCount": 0,
+        "rafFireMs": 0
+      }
+    }
+  ]
+}

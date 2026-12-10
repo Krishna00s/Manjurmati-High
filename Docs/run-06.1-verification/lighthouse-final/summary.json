@@ -1,0 +1,1855 @@
+{
+  "timestamp": "2026-12-09T19:49:14.315Z",
+  "baseUrl": "http://127.0.0.1:3128",
+  "runsPerRouteProfile": 1,
+  "results": [
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3128/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 268,
+          "min": 268,
+          "max": 268,
+          "runs": [
+            268
+          ]
+        },
+        "lcpMs": {
+          "median": 268,
+          "min": 268,
+          "max": 268,
+          "runs": [
+            268
+          ]
+        },
+        "siMs": {
+          "median": 331,
+          "min": 331,
+          "max": 331,
+          "runs": [
+            331
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "cls": {
+          "median": 0.0018,
+          "min": 0.0018,
+          "max": 0.0018,
+          "runs": [
+            0.0018
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 774,
+          "min": 774,
+          "max": 774,
+          "runs": [
+            774
+          ]
+        },
+        "jsBootupMs": {
+          "median": 67,
+          "min": 67,
+          "max": 67,
+          "runs": [
+            67
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 329,
+          "min": 329,
+          "max": 329,
+          "runs": [
+            329
+          ]
+        },
+        "requestCount": {
+          "median": 37,
+          "min": 37,
+          "max": 37,
+          "runs": [
+            37
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 116 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "key": "home",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3128/",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 95,
+          "min": 95,
+          "max": 95,
+          "runs": [
+            95
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 1075,
+          "min": 1075,
+          "max": 1075,
+          "runs": [
+            1075
+          ]
+        },
+        "lcpMs": {
+          "median": 1075,
+          "min": 1075,
+          "max": 1075,
+          "runs": [
+            1075
+          ]
+        },
+        "siMs": {
+          "median": 1075,
+          "min": 1075,
+          "max": 1075,
+          "runs": [
+            1075
+          ]
+        },
+        "tbtMs": {
+          "median": 249,
+          "min": 249,
+          "max": 249,
+          "runs": [
+            249
+          ]
+        },
+        "cls": {
+          "median": 0.0008,
+          "min": 0.0008,
+          "max": 0.0008,
+          "runs": [
+            0.0008
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 529,
+          "min": 529,
+          "max": 529,
+          "runs": [
+            529
+          ]
+        },
+        "jsBootupMs": {
+          "median": 442,
+          "min": 442,
+          "max": 442,
+          "runs": [
+            442
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 1677,
+          "min": 1677,
+          "max": 1677,
+          "runs": [
+            1677
+          ]
+        },
+        "requestCount": {
+          "median": 28,
+          "min": 28,
+          "max": 28,
+          "runs": [
+            28
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.84,
+          "displayValue": "250 ms"
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.41,
+          "displayValue": "280 ms"
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 52 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3128/heritage",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 237,
+          "min": 237,
+          "max": 237,
+          "runs": [
+            237
+          ]
+        },
+        "lcpMs": {
+          "median": 590,
+          "min": 590,
+          "max": 590,
+          "runs": [
+            590
+          ]
+        },
+        "siMs": {
+          "median": 338,
+          "min": 338,
+          "max": 338,
+          "runs": [
+            338
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 5,
+          "min": 5,
+          "max": 5,
+          "runs": [
+            5
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 683,
+          "min": 683,
+          "max": 683,
+          "runs": [
+            683
+          ]
+        },
+        "jsBootupMs": {
+          "median": 7,
+          "min": 7,
+          "max": 7,
+          "runs": [
+            7
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 221,
+          "min": 221,
+          "max": 221,
+          "runs": [
+            221
+          ]
+        },
+        "requestCount": {
+          "median": 34,
+          "min": 34,
+          "max": 34,
+          "runs": [
+            34
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 94 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/heritage",
+      "key": "heritage",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3128/heritage",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 99,
+          "min": 99,
+          "max": 99,
+          "runs": [
+            99
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 755,
+          "min": 755,
+          "max": 755,
+          "runs": [
+            755
+          ]
+        },
+        "lcpMs": {
+          "median": 2183,
+          "min": 2183,
+          "max": 2183,
+          "runs": [
+            2183
+          ]
+        },
+        "siMs": {
+          "median": 1134,
+          "min": 1134,
+          "max": 1134,
+          "runs": [
+            1134
+          ]
+        },
+        "tbtMs": {
+          "median": 55,
+          "min": 55,
+          "max": 55,
+          "runs": [
+            55
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 688,
+          "min": 688,
+          "max": 688,
+          "runs": [
+            688
+          ]
+        },
+        "jsBootupMs": {
+          "median": 213,
+          "min": 213,
+          "max": 213,
+          "runs": [
+            213
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 735,
+          "min": 735,
+          "max": 735,
+          "runs": [
+            735
+          ]
+        },
+        "requestCount": {
+          "median": 30,
+          "min": 30,
+          "max": 30,
+          "runs": [
+            30
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 131 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3128/education",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 236,
+          "min": 236,
+          "max": 236,
+          "runs": [
+            236
+          ]
+        },
+        "lcpMs": {
+          "median": 368,
+          "min": 368,
+          "max": 368,
+          "runs": [
+            368
+          ]
+        },
+        "siMs": {
+          "median": 236,
+          "min": 236,
+          "max": 236,
+          "runs": [
+            236
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 502,
+          "min": 502,
+          "max": 502,
+          "runs": [
+            502
+          ]
+        },
+        "jsBootupMs": {
+          "median": 5,
+          "min": 5,
+          "max": 5,
+          "runs": [
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 208,
+          "min": 208,
+          "max": 208,
+          "runs": [
+            208
+          ]
+        },
+        "requestCount": {
+          "median": 35,
+          "min": 35,
+          "max": 35,
+          "runs": [
+            35
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 19 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/education",
+      "key": "education",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3128/education",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 864,
+          "min": 864,
+          "max": 864,
+          "runs": [
+            864
+          ]
+        },
+        "lcpMs": {
+          "median": 1432,
+          "min": 1432,
+          "max": 1432,
+          "runs": [
+            1432
+          ]
+        },
+        "siMs": {
+          "median": 864,
+          "min": 864,
+          "max": 864,
+          "runs": [
+            864
+          ]
+        },
+        "tbtMs": {
+          "median": 48,
+          "min": 48,
+          "max": 48,
+          "runs": [
+            48
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 490,
+          "min": 490,
+          "max": 490,
+          "runs": [
+            490
+          ]
+        },
+        "jsBootupMs": {
+          "median": 176,
+          "min": 176,
+          "max": 176,
+          "runs": [
+            176
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 849,
+          "min": 849,
+          "max": 849,
+          "runs": [
+            849
+          ]
+        },
+        "requestCount": {
+          "median": 33,
+          "min": 33,
+          "max": 33,
+          "runs": [
+            33
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 18 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3128/campus-life",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 226,
+          "min": 226,
+          "max": 226,
+          "runs": [
+            226
+          ]
+        },
+        "lcpMs": {
+          "median": 546,
+          "min": 546,
+          "max": 546,
+          "runs": [
+            546
+          ]
+        },
+        "siMs": {
+          "median": 226,
+          "min": 226,
+          "max": 226,
+          "runs": [
+            226
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 753,
+          "min": 753,
+          "max": 753,
+          "runs": [
+            753
+          ]
+        },
+        "jsBootupMs": {
+          "median": 5,
+          "min": 5,
+          "max": 5,
+          "runs": [
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 191,
+          "min": 191,
+          "max": 191,
+          "runs": [
+            191
+          ]
+        },
+        "requestCount": {
+          "median": 37,
+          "min": 37,
+          "max": 37,
+          "runs": [
+            37
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 136 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/campus-life",
+      "key": "campus-life",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3128/campus-life",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 850,
+          "min": 850,
+          "max": 850,
+          "runs": [
+            850
+          ]
+        },
+        "lcpMs": {
+          "median": 1734,
+          "min": 1734,
+          "max": 1734,
+          "runs": [
+            1734
+          ]
+        },
+        "siMs": {
+          "median": 850,
+          "min": 850,
+          "max": 850,
+          "runs": [
+            850
+          ]
+        },
+        "tbtMs": {
+          "median": 23,
+          "min": 23,
+          "max": 23,
+          "runs": [
+            23
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 690,
+          "min": 690,
+          "max": 690,
+          "runs": [
+            690
+          ]
+        },
+        "jsBootupMs": {
+          "median": 196,
+          "min": 196,
+          "max": 196,
+          "runs": [
+            196
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 763,
+          "min": 763,
+          "max": 763,
+          "runs": [
+            763
+          ]
+        },
+        "requestCount": {
+          "median": 30,
+          "min": 30,
+          "max": 30,
+          "runs": [
+            30
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 158 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3128/admissions",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 233,
+          "min": 233,
+          "max": 233,
+          "runs": [
+            233
+          ]
+        },
+        "lcpMs": {
+          "median": 448,
+          "min": 448,
+          "max": 448,
+          "runs": [
+            448
+          ]
+        },
+        "siMs": {
+          "median": 354,
+          "min": 354,
+          "max": 354,
+          "runs": [
+            354
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 528,
+          "min": 528,
+          "max": 528,
+          "runs": [
+            528
+          ]
+        },
+        "jsBootupMs": {
+          "median": 8,
+          "min": 8,
+          "max": 8,
+          "runs": [
+            8
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 226,
+          "min": 226,
+          "max": 226,
+          "runs": [
+            226
+          ]
+        },
+        "requestCount": {
+          "median": 32,
+          "min": 32,
+          "max": 32,
+          "runs": [
+            32
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 31 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/admissions",
+      "key": "admissions",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3128/admissions",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 872,
+          "min": 872,
+          "max": 872,
+          "runs": [
+            872
+          ]
+        },
+        "lcpMs": {
+          "median": 1731,
+          "min": 1731,
+          "max": 1731,
+          "runs": [
+            1731
+          ]
+        },
+        "siMs": {
+          "median": 872,
+          "min": 872,
+          "max": 872,
+          "runs": [
+            872
+          ]
+        },
+        "tbtMs": {
+          "median": 27,
+          "min": 27,
+          "max": 27,
+          "runs": [
+            27
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 493,
+          "min": 493,
+          "max": 493,
+          "runs": [
+            493
+          ]
+        },
+        "jsBootupMs": {
+          "median": 175,
+          "min": 175,
+          "max": 175,
+          "runs": [
+            175
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 765,
+          "min": 765,
+          "max": 765,
+          "runs": [
+            765
+          ]
+        },
+        "requestCount": {
+          "median": 27,
+          "min": 27,
+          "max": 27,
+          "runs": [
+            27
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 38 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "desktop",
+      "targetUrl": "http://127.0.0.1:3128/contact",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 231,
+          "min": 231,
+          "max": 231,
+          "runs": [
+            231
+          ]
+        },
+        "lcpMs": {
+          "median": 461,
+          "min": 461,
+          "max": 461,
+          "runs": [
+            461
+          ]
+        },
+        "siMs": {
+          "median": 312,
+          "min": 312,
+          "max": 312,
+          "runs": [
+            312
+          ]
+        },
+        "tbtMs": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "runs": [
+            4
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 467,
+          "min": 467,
+          "max": 467,
+          "runs": [
+            467
+          ]
+        },
+        "jsBootupMs": {
+          "median": 5,
+          "min": 5,
+          "max": 5,
+          "runs": [
+            5
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 201,
+          "min": 201,
+          "max": 201,
+          "runs": [
+            201
+          ]
+        },
+        "requestCount": {
+          "median": 30,
+          "min": 30,
+          "max": 30,
+          "runs": [
+            30
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 19 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "route": "/contact",
+      "key": "contact",
+      "profile": "mobile",
+      "targetUrl": "http://127.0.0.1:3128/contact",
+      "lhVersion": "13.7.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "aggregates": {
+        "performance": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "accessibility": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "bestPractices": {
+          "median": 100,
+          "min": 100,
+          "max": 100,
+          "runs": [
+            100
+          ]
+        },
+        "seo": {
+          "median": 66,
+          "min": 66,
+          "max": 66,
+          "runs": [
+            66
+          ]
+        },
+        "fcpMs": {
+          "median": 840,
+          "min": 840,
+          "max": 840,
+          "runs": [
+            840
+          ]
+        },
+        "lcpMs": {
+          "median": 1131,
+          "min": 1131,
+          "max": 1131,
+          "runs": [
+            1131
+          ]
+        },
+        "siMs": {
+          "median": 840,
+          "min": 840,
+          "max": 840,
+          "runs": [
+            840
+          ]
+        },
+        "tbtMs": {
+          "median": 17,
+          "min": 17,
+          "max": 17,
+          "runs": [
+            17
+          ]
+        },
+        "cls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "runs": [
+            0
+          ]
+        },
+        "ttfbMs": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "runs": [
+            3
+          ]
+        },
+        "totalByteWeightKB": {
+          "median": 478,
+          "min": 478,
+          "max": 478,
+          "runs": [
+            478
+          ]
+        },
+        "jsBootupMs": {
+          "median": 172,
+          "min": 172,
+          "max": 172,
+          "runs": [
+            172
+          ]
+        },
+        "mainThreadWorkMs": {
+          "median": 664,
+          "min": 664,
+          "max": 664,
+          "runs": [
+            664
+          ]
+        },
+        "requestCount": {
+          "median": 26,
+          "min": 26,
+          "max": 26,
+          "runs": [
+            26
+          ]
+        }
+      },
+      "cinematicCountMax": 0,
+      "failingAuditsSample": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 20 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 58 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 12 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        }
+      ]
+    }
+  ]
+}

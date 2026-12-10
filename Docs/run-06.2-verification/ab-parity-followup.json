@@ -1,0 +1,34 @@
+{
+  "native": {
+    "stickyState": {
+      "scrollY": 1680,
+      "stickyOpacity": null
+    },
+    "drawerWheelCheck": {
+      "yBeforeDrawer": 1680,
+      "yInDrawer": 1680,
+      "delta": 0
+    },
+    "anchorAfter": {
+      "scrollY": 1567,
+      "admissionsTop": 106
+    },
+    "backTopY": 0
+  },
+  "lenis&lerp=0.10": {
+    "stickyState": {
+      "scrollY": 1680,
+      "stickyOpacity": null
+    },
+    "drawerWheelCheck": {
+      "yBeforeDrawer": 1680,
+      "yInDrawer": 1680,
+      "delta": 0
+    },
+    "anchorAfter": {
+      "scrollY": 1567,
+      "admissionsTop": 106
+    },
+    "backTopY": 0
+  }
+}

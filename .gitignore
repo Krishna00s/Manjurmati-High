@@ -12,6 +12,8 @@ next-env.d.ts
 # Large source footage, ZIP archives & backups (approved frame collections live in public/media/cinematic/)
 Docs/*.zip
 Docs/*.mov
+Docs/private-originals/
+Docs/run-08-verification/private-previews/
 *.bak-*
 
 # Local verification outputs & OS files

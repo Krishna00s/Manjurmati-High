@@ -1,0 +1,173 @@
+{
+  "timestamp": "2026-12-10T04:39:25.047Z",
+  "summary": [
+    {
+      "route": "/",
+      "profile": "desktop",
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 276,
+        "fcpMs": 276,
+        "siMs": 451,
+        "cls": 0.0018,
+        "tbtMs": 0,
+        "totalKB": 743,
+        "jsKB": 127,
+        "imgKB": 337,
+        "mainThreadWorkMs": 374,
+        "requests": 38
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "lcpMs": 276,
+          "fcpMs": 276,
+          "siMs": 451,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "totalKB": 743,
+          "jsKB": 127,
+          "imgKB": 337,
+          "mainThreadWorkMs": 374,
+          "requests": 38,
+          "cinematicCount": 0
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "profile": "mobile",
+      "median": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1017,
+        "fcpMs": 1017,
+        "siMs": 1017,
+        "cls": 0.0008,
+        "tbtMs": 94,
+        "totalKB": 595,
+        "jsKB": 126,
+        "imgKB": 242,
+        "mainThreadWorkMs": 1417,
+        "requests": 30
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "lcpMs": 1017,
+          "fcpMs": 1017,
+          "siMs": 1017,
+          "cls": 0.0008,
+          "tbtMs": 94,
+          "totalKB": 595,
+          "jsKB": 126,
+          "imgKB": 242,
+          "mainThreadWorkMs": 1417,
+          "requests": 30,
+          "cinematicCount": 0
+        }
+      ]
+    },
+    {
+      "route": "/bal-vidyavesham",
+      "profile": "desktop",
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 649,
+        "fcpMs": 263,
+        "siMs": 296,
+        "cls": 0,
+        "tbtMs": 0,
+        "totalKB": 812,
+        "jsKB": 127,
+        "imgKB": 430,
+        "mainThreadWorkMs": 320,
+        "requests": 36
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "lcpMs": 649,
+          "fcpMs": 263,
+          "siMs": 296,
+          "cls": 0,
+          "tbtMs": 0,
+          "totalKB": 812,
+          "jsKB": 127,
+          "imgKB": 430,
+          "mainThreadWorkMs": 320,
+          "requests": 36,
+          "cinematicCount": 0
+        }
+      ]
+    },
+    {
+      "route": "/bal-vidyavesham",
+      "profile": "mobile",
+      "median": {
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 2481,
+        "fcpMs": 992,
+        "siMs": 992,
+        "cls": 0,
+        "tbtMs": 33,
+        "totalKB": 605,
+        "jsKB": 126,
+        "imgKB": 277,
+        "mainThreadWorkMs": 1137,
+        "requests": 30
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 100
+          },
+          "lcpMs": 2481,
+          "fcpMs": 992,
+          "siMs": 992,
+          "cls": 0,
+          "tbtMs": 33,
+          "totalKB": 605,
+          "jsKB": 126,
+          "imgKB": 277,
+          "mainThreadWorkMs": 1137,
+          "requests": 30,
+          "cinematicCount": 0
+        }
+      ]
+    }
+  ]
+}

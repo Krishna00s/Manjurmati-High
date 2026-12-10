@@ -66,11 +66,19 @@ export function SiteFooter() {
   };
 
   const scrollToTop = () => {
+    const activeLenis = (
+      window as Window & {
+        __editorialLenis?: { scrollTo: (t: number, o?: { immediate?: boolean }) => void };
+      }
+    ).__editorialLenis;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (activeLenis) {
+      activeLenis.scrollTo(0, { immediate: reduced });
+      return;
+    }
     window.scrollTo({
       top: 0,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
+      behavior: reduced ? "auto" : "smooth",
     });
   };
 

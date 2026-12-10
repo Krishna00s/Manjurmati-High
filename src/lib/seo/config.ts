@@ -6,6 +6,7 @@ export type SiteMode = "presentation" | "production";
 
 export type RouteKey =
   | "home"
+  | "bal-vidyavesham"
   | "heritage"
   | "education"
   | "campus-life"
@@ -60,6 +61,20 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoEntry> = {
     ogAlt:
       "Main cobalt blue and brass entrance gate of Manjurmati High School at Mahadev Ashram, Lohardaga",
   },
+  "bal-vidyavesham": {
+    key: "bal-vidyavesham",
+    path: "/bal-vidyavesham",
+    breadcrumbName: "Bal Vidyavesham",
+    titleAbsolute:
+      "Bal Vidyavesham | Junior School of Manjurmati High School, Lohardaga",
+    description:
+      "Bal Vidyavesham is the English-medium junior section of Manjurmati High School at Mahadev Ashram, Lohardaga, educating pupils from Nursery to Class V.",
+    ogImage: "/media/editorial/balvid-veranda.webp",
+    ogWidth: 1024,
+    ogHeight: 437,
+    ogAlt:
+      "Shaded veranda walkway and blooming coral blossoms across the Bal Vidyavesham courtyard",
+  },
   heritage: {
     key: "heritage",
     path: "/heritage",
@@ -92,12 +107,12 @@ export const ROUTE_SEO: Record<RouteKey, RouteSeoEntry> = {
     breadcrumbName: "Campus Life",
     titleSegment: "Campus Life",
     description:
-      "Daily life at Manjurmati High School in Mahadev Ashram, Lohardaga — co-educational day school routines across shaded verandas, trees, and classrooms.",
+      "School life beyond the classroom at Manjurmati High School in Mahadev Ashram, Lohardaga — morning assemblies, friendships, and shared student days.",
     ogImage: "/media/editorial/banner-campus-life.webp",
     ogWidth: 1600,
     ogHeight: 800,
     ogAlt:
-      "Upstairs balcony veranda and sunlit school courtyard viewed through classroom railings",
+      "Manjurmati High School students arriving across the main courtyard before morning assembly",
   },
   admissions: {
     key: "admissions",

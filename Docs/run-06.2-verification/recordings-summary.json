@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-09T20:20:17.151Z",
+  "recordings": [
+    {
+      "name": "01-variant-a-native-wheel.mp4",
+      "resolution": "1440x900",
+      "capturedFrames": 307,
+      "bytes": 1133582,
+      "kb": 1107
+    },
+    {
+      "name": "02-variant-b-lenis-0.08-wheel.mp4",
+      "resolution": "1440x900",
+      "capturedFrames": 267,
+      "bytes": 2127775,
+      "kb": 2077.9
+    },
+    {
+      "name": "03-variant-b-lenis-0.10-wheel.mp4",
+      "resolution": "1440x900",
+      "capturedFrames": 258,
+      "bytes": 2084758,
+      "kb": 2035.9
+    },
+    {
+      "name": "04-variant-b-lenis-0.12-wheel.mp4",
+      "resolution": "1440x900",
+      "capturedFrames": 280,
+      "bytes": 2171373,
+      "kb": 2120.5
+    },
+    {
+      "name": "05-mobile-native-touch-390x844.mp4",
+      "resolution": "390x844",
+      "capturedFrames": 381,
+      "bytes": 905759,
+      "kb": 884.5,
+      "scrollY": 1680,
+      "scrollAttr": "native",
+      "scrollReason": "viewport-below-desktop"
+    }
+  ]
+}

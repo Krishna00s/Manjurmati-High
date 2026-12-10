@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-09T19:46:03.506Z",
+  "recordings": [
+    {
+      "name": "01-desktop-hero-entrance.mp4",
+      "resolution": "1440x900",
+      "frames": 162,
+      "bytes": 290969,
+      "kb": 284.1
+    },
+    {
+      "name": "02-mobile-hero-entrance.mp4",
+      "resolution": "390x844",
+      "frames": 171,
+      "bytes": 85209,
+      "kb": 83.2
+    },
+    {
+      "name": "03-desktop-slow-scroll.mp4",
+      "resolution": "1440x900",
+      "frames": 790,
+      "bytes": 1071346,
+      "kb": 1046.2
+    },
+    {
+      "name": "04-desktop-normal-scroll.mp4",
+      "resolution": "1440x900",
+      "frames": 638,
+      "bytes": 1015482,
+      "kb": 991.7
+    }
+  ]
+}

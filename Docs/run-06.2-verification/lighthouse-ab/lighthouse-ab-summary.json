@@ -1,0 +1,353 @@
+{
+  "timestamp": "2026-12-09T20:18:17.930Z",
+  "results": [
+    {
+      "variant": "variant-a-native",
+      "url": "http://127.0.0.1:3131/?scroll=native",
+      "profile": "desktop",
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 266,
+        "fcpMs": 266,
+        "siMs": 331,
+        "cls": 0.0018,
+        "tbtMs": 0,
+        "totalKB": 776,
+        "jsKB": 126,
+        "jsRequests": 14,
+        "mainThreadWorkMs": 340,
+        "jsBootupMs": 59,
+        "requests": 37
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 266,
+          "fcpMs": 266,
+          "siMs": 331,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 7,
+          "totalKB": 776,
+          "jsKB": 126,
+          "jsRequests": 14,
+          "mainThreadWorkMs": 340,
+          "jsBootupMs": 90,
+          "requests": 37
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 265,
+          "fcpMs": 265,
+          "siMs": 333,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 6,
+          "totalKB": 776,
+          "jsKB": 126,
+          "jsRequests": 14,
+          "mainThreadWorkMs": 330,
+          "jsBootupMs": 59,
+          "requests": 37
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 269,
+          "fcpMs": 269,
+          "siMs": 329,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 6,
+          "totalKB": 776,
+          "jsKB": 126,
+          "jsRequests": 14,
+          "mainThreadWorkMs": 354,
+          "jsBootupMs": 51,
+          "requests": 37
+        }
+      ]
+    },
+    {
+      "variant": "variant-a-native",
+      "url": "http://127.0.0.1:3131/?scroll=native",
+      "profile": "mobile",
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 1020,
+        "fcpMs": 1020,
+        "siMs": 1020,
+        "cls": 0.0008,
+        "tbtMs": 90,
+        "totalKB": 531,
+        "jsKB": 124,
+        "jsRequests": 11,
+        "mainThreadWorkMs": 1419,
+        "jsBootupMs": 335,
+        "requests": 28
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 1020,
+          "fcpMs": 1020,
+          "siMs": 1020,
+          "cls": 0.0008,
+          "tbtMs": 29,
+          "ttfbMs": 5,
+          "totalKB": 531,
+          "jsKB": 124,
+          "jsRequests": 11,
+          "mainThreadWorkMs": 1231,
+          "jsBootupMs": 220,
+          "requests": 28
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 1021,
+          "fcpMs": 1021,
+          "siMs": 1021,
+          "cls": 0.0008,
+          "tbtMs": 90,
+          "ttfbMs": 5,
+          "totalKB": 531,
+          "jsKB": 124,
+          "jsRequests": 11,
+          "mainThreadWorkMs": 1419,
+          "jsBootupMs": 335,
+          "requests": 28
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 94,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 833,
+          "fcpMs": 833,
+          "siMs": 883,
+          "cls": 0.0008,
+          "tbtMs": 289,
+          "ttfbMs": 4,
+          "totalKB": 531,
+          "jsKB": 124,
+          "jsRequests": 11,
+          "mainThreadWorkMs": 1493,
+          "jsBootupMs": 345,
+          "requests": 28
+        }
+      ]
+    },
+    {
+      "variant": "variant-b-lenis",
+      "url": "http://127.0.0.1:3131/?scroll=lenis&lerp=0.10",
+      "profile": "desktop",
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 258,
+        "fcpMs": 258,
+        "siMs": 307,
+        "cls": 0.0018,
+        "tbtMs": 0,
+        "totalKB": 783,
+        "jsKB": 133,
+        "jsRequests": 15,
+        "mainThreadWorkMs": 345,
+        "jsBootupMs": 78,
+        "requests": 38
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 258,
+          "fcpMs": 258,
+          "siMs": 307,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 4,
+          "totalKB": 783,
+          "jsKB": 133,
+          "jsRequests": 15,
+          "mainThreadWorkMs": 345,
+          "jsBootupMs": 87,
+          "requests": 38
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 282,
+          "fcpMs": 282,
+          "siMs": 355,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 3,
+          "totalKB": 783,
+          "jsKB": 133,
+          "jsRequests": 15,
+          "mainThreadWorkMs": 375,
+          "jsBootupMs": 78,
+          "requests": 38
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 233,
+          "fcpMs": 233,
+          "siMs": 253,
+          "cls": 0.0018,
+          "tbtMs": 0,
+          "ttfbMs": 4,
+          "totalKB": 783,
+          "jsKB": 133,
+          "jsRequests": 15,
+          "mainThreadWorkMs": 216,
+          "jsBootupMs": 4,
+          "requests": 38
+        }
+      ]
+    },
+    {
+      "variant": "variant-b-lenis",
+      "url": "http://127.0.0.1:3131/?scroll=lenis&lerp=0.10",
+      "profile": "mobile",
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 886,
+        "fcpMs": 886,
+        "siMs": 886,
+        "cls": 0.0008,
+        "tbtMs": 17,
+        "totalKB": 531,
+        "jsKB": 124,
+        "jsRequests": 11,
+        "mainThreadWorkMs": 781,
+        "jsBootupMs": 165,
+        "requests": 28
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 875,
+          "fcpMs": 875,
+          "siMs": 875,
+          "cls": 0.0008,
+          "tbtMs": 17,
+          "ttfbMs": 3,
+          "totalKB": 531,
+          "jsKB": 124,
+          "jsRequests": 11,
+          "mainThreadWorkMs": 781,
+          "jsBootupMs": 165,
+          "requests": 28
+        },
+        {
+          "run": 2,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 895,
+          "fcpMs": 895,
+          "siMs": 895,
+          "cls": 0.0008,
+          "tbtMs": 10,
+          "ttfbMs": 3,
+          "totalKB": 531,
+          "jsKB": 124,
+          "jsRequests": 11,
+          "mainThreadWorkMs": 759,
+          "jsBootupMs": 154,
+          "requests": 28
+        },
+        {
+          "run": 3,
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "bestPractices": 100,
+            "seo": 66
+          },
+          "lcpMs": 886,
+          "fcpMs": 886,
+          "siMs": 886,
+          "cls": 0.0008,
+          "tbtMs": 27,
+          "ttfbMs": 3,
+          "totalKB": 531,
+          "jsKB": 124,
+          "jsRequests": 11,
+          "mainThreadWorkMs": 859,
+          "jsBootupMs": 171,
+          "requests": 28
+        }
+      ]
+    }
+  ]
+}

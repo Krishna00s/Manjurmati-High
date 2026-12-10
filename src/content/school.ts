@@ -23,6 +23,7 @@ export interface NavCategory {
 export interface AdmissionsPathway {
   readonly id: string;
   readonly title: string;
+  readonly subtitle?: string;
   readonly caption: string;
   readonly href: string;
   readonly actionLabel: string;
@@ -37,10 +38,12 @@ export interface DiscoveryCard {
 }
 
 export interface InstitutionalStatementData {
-  readonly quote: string;
-  readonly attribution: string;
+  readonly heading?: string;
+  readonly quote?: string;
+  readonly attribution?: string;
   readonly role: string;
   readonly portrait: EditorialImage;
+  readonly aspectClass?: string;
 }
 
 export interface ExtraCurricularCard {
@@ -54,10 +57,9 @@ export interface ExtraCurricularCard {
 export interface AlumniProfile {
   readonly id: string;
   readonly name: string;
-  readonly cohort: string;
-  readonly quote: string;
-  readonly href: string;
-  readonly portrait: EditorialImage;
+  readonly designation: string;
+  readonly story: string;
+  readonly portrait?: EditorialImage;
 }
 
 export interface NewsItem {
@@ -118,9 +120,9 @@ export const SCHOOL_CONTENT = {
 
   introduction: {
     paragraphs: [
-      "Welcome to Manjurmati High School. Founded in 1971, Manjurmati is one of Lohardaga’s longest-established schools.",
-      "We offer English-medium education from Nursery to Class V at Bal Vidyavesham, followed by education for boys and girls from Classes VI to X at Manjurmati, with learning supported in both Hindi and English.",
-      "Discipline, character and the courage to face life lie at the heart of a Manjurmati education.",
+      "Welcome to Manjurmati High School. Since 1971, an enduring seat of learning in Lohardaga.",
+      "From English-medium foundational education at Bal Vidyavesham to learning in Hindi and English at Manjurmati, we nurture young minds from Nursery to Class X.",
+      "Discipline in conduct. Integrity in character. Fortitude in adversity.",
     ],
   },
 
@@ -199,6 +201,11 @@ export const SCHOOL_CONTENT = {
         "Classrooms, laboratory spaces, and the Atal Tinkering Lab.",
       children: [
         {
+          id: "edu-balvid",
+          label: "Bal Vidyavesham (Nursery – Class V)",
+          href: "/bal-vidyavesham",
+        },
+        {
           id: "edu-page",
           label: "A Manjurmati Education",
           href: "/education",
@@ -216,6 +223,13 @@ export const SCHOOL_CONTENT = {
       ],
     },
     {
+      id: "bal-vidyavesham",
+      label: "Bal Vidyavesham",
+      href: "/bal-vidyavesham",
+      description:
+        "Junior section of Manjurmati High School (Nursery to Class V).",
+    },
+    {
       id: "school-life",
       label: "Life at Manjurmati",
       href: "/campus-life",
@@ -228,6 +242,56 @@ export const SCHOOL_CONTENT = {
       description: "Mahadev Ashram, Lohardaga location and enquiries.",
     },
   ] satisfies readonly NavCategory[],
+
+  joiningPathways: {
+    heading: "Joining Manjurmati",
+    cards: [
+      {
+        id: "bal-vidyavesham",
+        title: "Bal Vidyavesham",
+        subtitle: "Nursery – Class V",
+        caption:
+          "Our English-medium primary school, where children begin their education and prepare for the years ahead.",
+        href: "/bal-vidyavesham",
+        actionLabel: "Explore Bal Vidyavesham",
+        image: {
+          src: "/media/editorial/balvid-card.webp",
+          width: 437,
+          height: 437,
+          alt: "Blooming coral blossoms beside the shaded ground-floor veranda corridor at Bal Vidyavesham",
+        },
+      },
+      {
+        id: "manjurmati-high-school",
+        title: "Manjurmati High School",
+        subtitle: "Classes VI – X",
+        caption:
+          "We educate boys and girls in Hindi and English, placing equal importance on academic learning, discipline and character.",
+        href: "/education",
+        actionLabel: "Explore A Manjurmati Education",
+        image: {
+          src: "/media/editorial/admissions-visit.webp",
+          width: 800,
+          height: 800,
+          alt: "Walkway between the two-storey classroom wings of Manjurmati High School looking toward the courtyard portico",
+        },
+      },
+      {
+        id: "admissions",
+        title: "Admissions",
+        caption:
+          "Information for families wishing to join the school, including admission requirements, school visits and enrolment.",
+        href: "/admissions",
+        actionLabel: "Open Admissions",
+        image: {
+          src: "/media/editorial/admissions-information.webp",
+          width: 800,
+          height: 800,
+          alt: "Open cobalt blue and brass entrance gates of Manjurmati High School looking into the main courtyard",
+        },
+      },
+    ] satisfies readonly AdmissionsPathway[],
+  },
 
   admissions: {
     heading: "Admissions",
@@ -308,8 +372,18 @@ export const SCHOOL_CONTENT = {
     },
   },
 
-  // Band 4 gated cleanly: kept null until authentic Principal quote + portrait are provided by owner
-  institutionalStatement: null as InstitutionalStatementData | null,
+  // Final supplied portrait assigned exclusively to Principal, Manjurmati High School (quote kept gated until supplied)
+  institutionalStatement: {
+    heading: "From the Principal",
+    role: "Principal, Manjurmati High School",
+    aspectClass: "aspect-[16/10]",
+    portrait: {
+      src: "/media/editorial/mmhs-principal.webp",
+      width: 920,
+      height: 576,
+      alt: "Principal of Manjurmati High School seated at her office desk in front of wooden library bookcases and institutional awards",
+    },
+  } satisfies InstitutionalStatementData,
 
   schoolLifeFeature: {
     heading: "LIFE AT MANJURMATI",
@@ -325,7 +399,7 @@ export const SCHOOL_CONTENT = {
       src: "/media/editorial/life-campus.webp",
       width: 960,
       height: 960,
-      alt: "Students bicycles parked in rows beneath campus trees along the courtyard wall of Manjurmati High School",
+      alt: "Elevated upper-floor view of Manjurmati High School students gathered in ordered rows in the central courtyard for morning prayer",
     },
   },
 
@@ -408,8 +482,37 @@ export const SCHOOL_CONTENT = {
   },
 
   alumniVoices: {
-    heading: "Where Our Students Lead",
-    items: [] as readonly AlumniProfile[],
+    heading: "Where Learn to Rise Leads",
+    items: [
+      {
+        id: "sumit-rai",
+        name: "Sumit Rai",
+        designation: "Former Student",
+        story:
+          "Through hard work and determination, Sumit became someone his juniors looked up to. Today, he earns his own living while continuing to pursue the dreams he carries.",
+      },
+      {
+        id: "krishna-kumar-gupta",
+        name: "Krishna Kumar Gupta",
+        designation: "Computer Science Student · Entrepreneur",
+        story:
+          "Once known for his mischief, Krishna learnt that who we are need not define who we become. Today, he is pursuing Computer Science while exploring entrepreneurship as the founder of Zenova Enterprises.",
+      },
+      {
+        id: "akansha-kumari",
+        name: "Akansha Kumari",
+        designation: "Teacher · Bal Vidyavesham",
+        story:
+          "Having once made her own childhood memories at Manjurmati, Akansha returned as a teacher, helping another generation find its footing where she once found hers.",
+      },
+      {
+        id: "vishnu-kumar-gupta",
+        name: "Vishnu Kumar Gupta",
+        designation: "Aspiring Entrepreneur",
+        story:
+          "Rather than having his future entirely figured out, Vishnu embraces the uncertainty of it. As a co-founder of Zenova Enterprises, he is discovering his abilities and shaping a life of his own through entrepreneurship.",
+      },
+    ] as readonly AlumniProfile[],
   },
 
   latestNews: {
@@ -548,61 +651,110 @@ export const SCHOOL_CONTENT = {
     campusLife: {
       title: "Life at Manjurmati",
       metaDescription:
-        "School life, courtyard arrival, and shared spaces at Manjurmati High School, Lohardaga.",
+        "School life, friendships, morning assemblies, and growing up at Manjurmati High School, Lohardaga.",
       eyebrow: "School Life",
       heroHeading: "Life at Manjurmati",
       heroBanner: {
         src: "/media/editorial/banner-campus-life.webp",
         width: 1600,
         height: 800,
-        alt: "Upper terrace walkway looking across the classroom block and coconut palms",
+        alt: "Manjurmati High School students arriving across the main courtyard before morning assembly",
       },
       introStatement:
-        "Daily life gathers day scholars into shared courtyards, shaded verandas, and active classrooms.",
+        "Much of what we remember about school happens beyond the classroom. The friendships we make, the mistakes we learn from and the responsibilities we gradually come to understand stay with us long after we leave.",
       communityFeature: {
-        heading: "School Life",
-        subheading: "Co-educational day school",
+        heading: "Growing Up at Manjurmati",
+        subheading: undefined as string | undefined,
         paragraphs: [
-          "Students arrive on foot and by bicycle each morning, parking neatly beside the courtyard trees before lessons begin.",
-          "Covered ground-floor verandas and upstairs walkways connect classrooms across the open campus courtyard.",
+          "School is where we begin to discover who we are. Not every day is easy, nor every lesson found in a textbook. Through successes and setbacks, we learn to take responsibility for ourselves and those around us.",
         ],
         image: {
           src: "/media/editorial/life-campus.webp",
           width: 960,
           height: 960,
-          alt: "Rows of student bicycles parked beneath campus trees beside the courtyard wall",
+          alt: "Elevated view of Manjurmati High School students gathered in ordered morning prayer lines across the courtyard",
         },
       },
       groundsFeature: {
-        heading: "Walkways and Balconies",
+        heading: "Beyond the Classroom",
         subheading: undefined as string | undefined,
         paragraphs: [
-          "Open upper balconies and shaded pillars connect both main wings across changing daylight and seasons.",
+          "Morning assemblies, conversations between lessons, friendships and ordinary school days often become the memories we cherish most.",
         ],
         images: {
           topLeft: {
-            src: "/media/editorial/campus-terrace-43.webp",
+            src: "/media/editorial/campus-morning-43.webp",
             width: 720,
             height: 540,
-            alt: "Upstairs balcony wing overlooking campus trees",
+            alt: "Students gathered in small groups across the courtyard before the morning bell",
           },
           topMid: {
-            src: "/media/editorial/admissions-enquiries.webp",
+            src: "/media/editorial/admissions-visit.webp",
             width: 800,
             height: 800,
-            alt: "Shaded ground-floor veranda corridor framed by cobalt pillars",
+            alt: "Students and staff walking along the tree-lined courtyard toward the main wing",
           },
           mainSquare: {
-            src: "/media/editorial/feature-terrace-11.webp",
+            src: "/media/editorial/feature-charts-11.webp",
             width: 960,
             height: 960,
-            alt: "Upper balcony terrace looking across the two-storey classroom building",
+            alt: "Classroom study benches, blue curtains, and subject diagrams inside Manjurmati High School",
           },
         },
       },
     },
 
-    admissions: {
+    joiningPathways: {
+    heading: "Joining Manjurmati",
+    cards: [
+      {
+        id: "bal-vidyavesham",
+        title: "Bal Vidyavesham",
+        subtitle: "Nursery – Class V",
+        caption:
+          "Our English-medium primary school, where children begin their education and prepare for the years ahead.",
+        href: "/bal-vidyavesham",
+        actionLabel: "Explore Bal Vidyavesham",
+        image: {
+          src: "/media/editorial/balvid-card.webp",
+          width: 437,
+          height: 437,
+          alt: "Blooming coral blossoms beside the shaded ground-floor veranda corridor at Bal Vidyavesham",
+        },
+      },
+      {
+        id: "manjurmati-high-school",
+        title: "Manjurmati High School",
+        subtitle: "Classes VI – X",
+        caption:
+          "We educate boys and girls in Hindi and English, placing equal importance on academic learning, discipline and character.",
+        href: "/education",
+        actionLabel: "Explore A Manjurmati Education",
+        image: {
+          src: "/media/editorial/admissions-visit.webp",
+          width: 800,
+          height: 800,
+          alt: "Walkway between the two-storey classroom wings of Manjurmati High School looking toward the courtyard portico",
+        },
+      },
+      {
+        id: "admissions",
+        title: "Admissions",
+        caption:
+          "Information for families wishing to join the school, including admission requirements, school visits and enrolment.",
+        href: "/admissions",
+        actionLabel: "Open Admissions",
+        image: {
+          src: "/media/editorial/admissions-information.webp",
+          width: 800,
+          height: 800,
+          alt: "Open cobalt blue and brass entrance gates of Manjurmati High School looking into the main courtyard",
+        },
+      },
+    ] satisfies readonly AdmissionsPathway[],
+  },
+
+  admissions: {
       title: "Admissions",
       metaDescription:
         "Admissions enquiries and school visit guidance for Manjurmati High School, Lohardaga.",
@@ -620,7 +772,95 @@ export const SCHOOL_CONTENT = {
         heading: "Office Guidance",
         paragraphs: [
           "Class availability, entry assessments, required transfer documents, and registration schedules are confirmed directly by school administration.",
-          "Families are welcome to visit the campus in person to speak with the school office.",
+          "Families are welcome to visit the campus in person to speak with the school office regarding both Bal Vidyavesham (Nursery to Class V) and Manjurmati High School (Classes VI to X).",
+        ],
+      },
+    },
+
+    balVidyavesham: {
+      title: "Bal Vidyavesham",
+      heroHeading: "BAL VIDYAVESHAM",
+      heroSubtitle: "Junior Section of Manjurmati High School",
+      heroBanner: {
+        src: "/media/editorial/balvid-veranda.webp",
+        width: 1024,
+        height: 437,
+        alt: "Shaded veranda walkway, tropical palms, and blooming coral flowers across the Bal Vidyavesham courtyard",
+      },
+      introParagraphs: [
+        "Welcome to Bal Vidyavesham, the junior section of Manjurmati High School.",
+        "We offer English-medium education from Nursery to Class V, laying the foundations for the years of learning that follow at Manjurmati.",
+      ],
+      earlyYears: {
+        heading: "The Early Years",
+        paragraphs: [
+          "Children begin their school years at Bal Vidyavesham, learning to read, write, work together and become familiar with the routines of school life.",
+        ],
+        primaryImage: {
+          src: "/media/editorial/balvid-classroom.webp",
+          width: 1024,
+          height: 437,
+          alt: "Students seated at wooden classroom desks writing in notebooks beside open blue window shutters at Bal Vidyavesham",
+        },
+        primaryCaption: "In the classroom",
+        secondaryImage: {
+          src: "/media/editorial/balvid-building.webp",
+          width: 1008,
+          height: 424,
+          alt: "Junior Section M.M. High School Bal Vidyavesham facade and tiled entrance canopy at Mahadev Ashram",
+        },
+        secondaryCaption: "Bal Vidyavesham campus building",
+      },
+      schoolLife: {
+        heading: "Life at Bal Vidyavesham",
+        primaryImage: {
+          src: "/media/editorial/balvid-assembly.webp",
+          width: 984,
+          height: 436,
+          alt: "Junior section students standing in ordered morning assembly lines beneath courtyard trees at Bal Vidyavesham",
+        },
+        primaryCaption: "Morning assembly",
+        secondaryImage: {
+          src: "/media/editorial/balvid-veranda.webp",
+          width: 1024,
+          height: 437,
+          alt: "Flowering garden bed beside the Bal Vidyavesham veranda corridor",
+        },
+        secondaryCaption: "Around the school",
+      },
+      principal: {
+        heading: "From the Principal",
+        role: "Principal, Bal Vidyavesham",
+        aspectClass: "aspect-[4/3]",
+        portrait: {
+          src: "/media/editorial/balvid-principal.webp",
+          width: 552,
+          height: 414,
+          alt: "Principal of Bal Vidyavesham seated at her office desk surrounded by school books and records",
+        },
+      } satisfies InstitutionalStatementData,
+      yearsAhead: {
+        heading: "The Years Ahead",
+        paragraphs: [
+          "After Class V, pupils continue their education at Manjurmati High School, where Classes VI to X are taught with support in Hindi and English.",
+        ],
+        ctaLabel: "A Manjurmati Education",
+        ctaHref: "/education",
+        image: {
+          src: "/media/editorial/education-main.webp",
+          width: 1080,
+          height: 1080,
+          alt: "Interior of the science and Atal Tinkering laboratory at Manjurmati High School with blue curtains and wall diagrams",
+        },
+      },
+      joining: {
+        heading: "Joining Bal Vidyavesham",
+        paragraphs: [
+          "Families wishing to enquire about admission or visit Bal Vidyavesham may contact the school office.",
+        ],
+        links: [
+          { label: "Admissions", href: "/admissions" },
+          { label: "Contact & Visits", href: "/contact" },
         ],
       },
     },
@@ -663,6 +903,18 @@ export const SCHOOL_CONTENT = {
   },
 
   relatedDestinations: {
+    balVidyavesham: {
+      id: "bal-vidyavesham",
+      eyebrow: "Junior Section · Nursery – Class V",
+      title: "Bal Vidyavesham",
+      href: "/bal-vidyavesham",
+      image: {
+        src: "/media/editorial/balvid-card.webp",
+        width: 437,
+        height: 437,
+        alt: "Shaded veranda walkway and coral blossoms at Bal Vidyavesham",
+      },
+    },
     heritage: {
       id: "heritage",
       eyebrow: "Welcome",
@@ -696,7 +948,7 @@ export const SCHOOL_CONTENT = {
         src: "/media/editorial/life-campus.webp",
         width: 960,
         height: 960,
-        alt: "Student bicycles arranged in the shaded courtyard of Manjurmati High School",
+        alt: "Elevated courtyard view of Manjurmati High School morning prayer assembly",
       },
     },
     admissions: {
@@ -756,6 +1008,7 @@ export const SCHOOL_CONTENT = {
         heading: "School",
         items: [
           { label: "Home", href: "/" },
+          { label: "Bal Vidyavesham", href: "/bal-vidyavesham" },
           { label: "History", href: "/heritage" },
           { label: "Life at Manjurmati", href: "/campus-life" },
           { label: "Admissions", href: "/admissions" },

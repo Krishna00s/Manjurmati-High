@@ -1,0 +1,73 @@
+[
+  {
+    "name": "balvid-veranda",
+    "width": 1024,
+    "height": 437,
+    "mainWebpBytes": 194684,
+    "fullAvifBytes": 124105,
+    "mobileWebpBytes": 74442,
+    "mobileAvifBytes": 63352,
+    "w480WebpBytes": 34066,
+    "w480AvifBytes": 20499,
+    "w720WebpBytes": 78446,
+    "w720AvifBytes": 47668
+  },
+  {
+    "name": "balvid-card",
+    "width": 437,
+    "height": 437,
+    "mainWebpBytes": 88212,
+    "fullAvifBytes": 57774
+  },
+  {
+    "name": "balvid-building",
+    "width": 1008,
+    "height": 424,
+    "mainWebpBytes": 102564,
+    "fullAvifBytes": 46981,
+    "w480WebpBytes": 20680,
+    "w480AvifBytes": 10220,
+    "w720WebpBytes": 43022,
+    "w720AvifBytes": 20426
+  },
+  {
+    "name": "balvid-classroom",
+    "width": 1024,
+    "height": 437,
+    "mainWebpBytes": 122258,
+    "fullAvifBytes": 66427,
+    "w480WebpBytes": 25660,
+    "w480AvifBytes": 14418,
+    "w720WebpBytes": 51524,
+    "w720AvifBytes": 28021
+  },
+  {
+    "name": "balvid-assembly",
+    "width": 984,
+    "height": 436,
+    "mainWebpBytes": 168938,
+    "fullAvifBytes": 99516,
+    "w480WebpBytes": 32146,
+    "w480AvifBytes": 18996,
+    "w720WebpBytes": 71672,
+    "w720AvifBytes": 42192
+  },
+  {
+    "name": "balvid-principal",
+    "width": 552,
+    "height": 414,
+    "mainWebpBytes": 45916,
+    "fullAvifBytes": 23590
+  },
+  {
+    "name": "mmhs-principal",
+    "width": 920,
+    "height": 576,
+    "mainWebpBytes": 123020,
+    "fullAvifBytes": 57386,
+    "w480WebpBytes": 32974,
+    "w480AvifBytes": 16966,
+    "w720WebpBytes": 62616,
+    "w720AvifBytes": 30702
+  }
+]

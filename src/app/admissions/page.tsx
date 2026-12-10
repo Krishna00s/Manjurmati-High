@@ -46,9 +46,9 @@ export default function AdmissionsPage() {
 
       <RelatedPages
         destinations={[
-          SCHOOL_CONTENT.relatedDestinations.contact,
+          SCHOOL_CONTENT.relatedDestinations.balVidyavesham,
           SCHOOL_CONTENT.relatedDestinations.education,
-          SCHOOL_CONTENT.relatedDestinations.campusLife,
+          SCHOOL_CONTENT.relatedDestinations.contact,
         ]}
         surface="paper"
       />

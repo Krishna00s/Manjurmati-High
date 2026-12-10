@@ -60,6 +60,12 @@ export const HERO_MEDIA_VARIANTS: Record<string, HeroMediaVariant> = {
     "tabletWebp": "/media/editorial/responsive/banner-contact-960.webp",
     "desktopAvif": "/media/editorial/responsive/banner-contact-1600.avif",
     "desktopWebp": "/media/editorial/banner-contact.webp"
+  },
+  "/media/editorial/balvid-veranda.webp": {
+    "mobileAvif": "/media/editorial/responsive/balvid-veranda-mobile-437.avif",
+    "mobileWebp": "/media/editorial/responsive/balvid-veranda-mobile-437.webp",
+    "desktopAvif": "/media/editorial/responsive/balvid-veranda-1024.avif",
+    "desktopWebp": "/media/editorial/balvid-veranda.webp"
   }
 };
 
@@ -75,6 +81,10 @@ export const EDITORIAL_IMAGE_VARIANTS: Record<string, ResponsiveImageVariant> = 
   "/media/editorial/admissions-visit.webp": {
     "avifSrcSet": "/media/editorial/responsive/admissions-visit-480.avif 480w, /media/editorial/responsive/admissions-visit-800.avif 800w",
     "webpSrcSet": "/media/editorial/responsive/admissions-visit-480.webp 480w, /media/editorial/admissions-visit.webp 800w"
+  },
+  "/media/editorial/campus-morning-43.webp": {
+    "avifSrcSet": "/media/editorial/responsive/campus-morning-43-480.avif 480w, /media/editorial/responsive/campus-morning-43-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/campus-morning-43-480.webp 480w, /media/editorial/campus-morning-43.webp 720w"
   },
   "/media/editorial/campus-terrace-43.webp": {
     "avifSrcSet": "/media/editorial/responsive/campus-terrace-43-480.avif 480w, /media/editorial/responsive/campus-terrace-43-720.avif 720w",
@@ -147,5 +157,33 @@ export const EDITORIAL_IMAGE_VARIANTS: Record<string, ResponsiveImageVariant> = 
   "/media/editorial/life-campus.webp": {
     "avifSrcSet": "/media/editorial/responsive/life-campus-480.avif 480w, /media/editorial/responsive/life-campus-960.avif 960w",
     "webpSrcSet": "/media/editorial/responsive/life-campus-480.webp 480w, /media/editorial/life-campus.webp 960w"
+  },
+  "/media/editorial/balvid-veranda.webp": {
+    "avifSrcSet": "/media/editorial/responsive/balvid-veranda-480.avif 480w, /media/editorial/responsive/balvid-veranda-720.avif 720w, /media/editorial/responsive/balvid-veranda-1024.avif 1024w",
+    "webpSrcSet": "/media/editorial/responsive/balvid-veranda-480.webp 480w, /media/editorial/responsive/balvid-veranda-720.webp 720w, /media/editorial/balvid-veranda.webp 1024w"
+  },
+  "/media/editorial/balvid-card.webp": {
+    "avifSrcSet": "/media/editorial/responsive/balvid-card-437.avif 437w",
+    "webpSrcSet": "/media/editorial/balvid-card.webp 437w"
+  },
+  "/media/editorial/balvid-building.webp": {
+    "avifSrcSet": "/media/editorial/responsive/balvid-building-480.avif 480w, /media/editorial/responsive/balvid-building-720.avif 720w, /media/editorial/responsive/balvid-building-1008.avif 1008w",
+    "webpSrcSet": "/media/editorial/responsive/balvid-building-480.webp 480w, /media/editorial/responsive/balvid-building-720.webp 720w, /media/editorial/balvid-building.webp 1008w"
+  },
+  "/media/editorial/balvid-classroom.webp": {
+    "avifSrcSet": "/media/editorial/responsive/balvid-classroom-480.avif 480w, /media/editorial/responsive/balvid-classroom-720.avif 720w, /media/editorial/responsive/balvid-classroom-1024.avif 1024w",
+    "webpSrcSet": "/media/editorial/responsive/balvid-classroom-480.webp 480w, /media/editorial/responsive/balvid-classroom-720.webp 720w, /media/editorial/balvid-classroom.webp 1024w"
+  },
+  "/media/editorial/balvid-assembly.webp": {
+    "avifSrcSet": "/media/editorial/responsive/balvid-assembly-480.avif 480w, /media/editorial/responsive/balvid-assembly-720.avif 720w, /media/editorial/responsive/balvid-assembly-984.avif 984w",
+    "webpSrcSet": "/media/editorial/responsive/balvid-assembly-480.webp 480w, /media/editorial/responsive/balvid-assembly-720.webp 720w, /media/editorial/balvid-assembly.webp 984w"
+  },
+  "/media/editorial/balvid-principal.webp": {
+    "avifSrcSet": "/media/editorial/responsive/balvid-principal-552.avif 552w",
+    "webpSrcSet": "/media/editorial/balvid-principal.webp 552w"
+  },
+  "/media/editorial/mmhs-principal.webp": {
+    "avifSrcSet": "/media/editorial/responsive/mmhs-principal-480.avif 480w, /media/editorial/responsive/mmhs-principal-720.avif 720w, /media/editorial/responsive/mmhs-principal-920.avif 920w",
+    "webpSrcSet": "/media/editorial/responsive/mmhs-principal-480.webp 480w, /media/editorial/responsive/mmhs-principal-720.webp 720w, /media/editorial/mmhs-principal.webp 920w"
   }
 };

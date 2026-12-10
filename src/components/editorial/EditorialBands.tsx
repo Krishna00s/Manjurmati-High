@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { SCHOOL_CONTENT } from "@/content/school";
+import { SCHOOL_CONTENT, type InstitutionalStatementData } from "@/content/school";
+import { withBasePath } from "@/lib/site/paths";
 import { CircleArrow } from "./CircleArrow";
 import { EditorialPicture } from "./EditorialPicture";
 import {
   AsymmetricPhotoFeature,
-  InstitutionalQuote,
   PhotographicGrid,
+  PrincipalLeadershipSection,
 } from "./InternalPageSections";
 
 /**
@@ -18,13 +19,13 @@ export function IntroductionBand() {
       id="main-content"
       tabIndex={-1}
       aria-label="Institutional Introduction"
-      className="scroll-mt-[82px] bg-[var(--color-paper)] py-14 text-[var(--color-ink)] focus:outline-none sm:py-20 lg:scroll-mt-[106px] lg:py-24 min-[1440px]:py-28"
+      className="intro-section-shell scroll-mt-[82px] bg-[var(--color-paper)] text-[var(--color-ink)] focus:outline-none lg:scroll-mt-[106px]"
     >
       <div
         id="introduction"
-        className="mx-auto w-full max-w-[1360px] scroll-mt-[106px] px-5 lg:px-10"
+        className="intro-container scroll-mt-[106px]"
       >
-        <div className="max-w-[1080px] space-y-5 text-left sm:space-y-6 lg:space-y-7">
+        <div className="intro-text-stack text-left">
           {SCHOOL_CONTENT.introduction.paragraphs.map((paragraph, idx) => (
             <p
               key={idx}
@@ -42,15 +43,15 @@ export function IntroductionBand() {
 }
 
 /**
- * Band 2 — Admissions Three-Column Square Photographic Navigation
+ * Band 2 — Joining Manjurmati Three-Column Square Photographic Navigation
  * Shared component backed cleanly by PhotographicGrid.
  */
 export function AdmissionsBand() {
   return (
     <PhotographicGrid
       id="admissions"
-      heading={SCHOOL_CONTENT.admissions.heading}
-      items={SCHOOL_CONTENT.admissions.pathways}
+      heading={SCHOOL_CONTENT.joiningPathways.heading}
+      items={SCHOOL_CONTENT.joiningPathways.cards}
       surface="white"
     />
   );
@@ -77,12 +78,24 @@ export function EducationBand() {
 }
 
 /**
- * Band 4 — Institutional Statement (Quote Spotlight)
+ * Band 4 — From the Principal (Manjurmati High School Institutional Leadership)
+ * Surface: White (#FFFFFF), placed cleanly between A Manjurmati Education and Life at Manjurmati.
  */
 export function QuoteSpotlightBand() {
+  const principal: InstitutionalStatementData | null =
+    SCHOOL_CONTENT.institutionalStatement;
+  if (!principal) return null;
+
   return (
-    <InstitutionalQuote
-      statement={SCHOOL_CONTENT.institutionalStatement}
+    <PrincipalLeadershipSection
+      id="principal"
+      heading={principal.heading ?? "From the Principal"}
+      designation={principal.role}
+      portrait={principal.portrait}
+      quote={principal.quote}
+      attribution={principal.attribution}
+      imagePosition="left"
+      aspectClass={principal.aspectClass ?? "aspect-[16/10]"}
       surface="white"
     />
   );
@@ -213,7 +226,10 @@ export function ExtraCurricularBand() {
 }
 
 /**
- * Band 8 — Alumni Four-Column Square Portrait Grid
+ * Band 8 — Where Learn to Rise Leads (Four-Column Editorial Alumni Composition)
+ * Surface: White (#FFFFFF), placed after Learning through Discovery and before footer / news.
+ * Gives all four former students equal editorial weight on desktop (4 cols), tablet (2 cols),
+ * and mobile (1 col), with neutral institutional portrait plates until genuine portraits arrive.
  */
 export function AlumniVoicesBand() {
   const { heading, items } = SCHOOL_CONTENT.alumniVoices;
@@ -223,33 +239,70 @@ export function AlumniVoicesBand() {
     <section
       id="alumni"
       aria-labelledby="alumni-heading"
-      className="bg-[var(--color-white)] py-16 text-[var(--color-ink)] sm:py-20 lg:py-24"
+      className="scroll-mt-[82px] bg-[var(--color-white)] py-16 text-[var(--color-ink)] sm:py-20 lg:scroll-mt-[106px] lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 lg:px-10">
         <h2
           id="alumni-heading"
-          className="font-display text-[36px] font-normal tracking-[0.02em] text-[var(--color-ink)] lg:text-[48px]"
+          data-editorial-reveal="heading"
+          className="font-display text-[36px] font-normal tracking-[0.02em] text-[var(--color-ink)] sm:text-[42px] lg:text-[48px]"
         >
           {heading}
         </h2>
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-4">
-          {items.map((profile) => (
-            <article key={profile.id} className="flex flex-col">
-              <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
-                <EditorialPicture
-                  image={profile.portrait}
-                  sizes="(min-width: 1024px) 300px, 94vw"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-              <p className="mt-5 font-editorial-serif text-[18px] italic leading-[1.45] text-[var(--color-ink)]">
-                “{profile.quote}”
-              </p>
-              <p className="mt-3 font-ui-sans text-sm font-medium text-[var(--color-ink)]">
+
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-x-9">
+          {items.map((profile, idx) => (
+            <article
+              key={profile.id}
+              data-editorial-reveal="block"
+              data-reveal-delay={idx > 0 ? String(Math.min(idx, 3)) : undefined}
+              className="flex h-full flex-col"
+            >
+              {profile.portrait ? (
+                <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
+                  <EditorialPicture
+                    image={profile.portrait}
+                    sizes="(min-width: 1024px) 310px, (min-width: 640px) 46vw, 94vw"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="flex aspect-square w-full items-center justify-center border border-[var(--color-ink)]/10 bg-[var(--color-paper)]"
+                >
+                  <picture>
+                    <source
+                      srcSet={withBasePath(
+                        "/media/editorial/crest/manjurmati-crest-ink.avif"
+                      )}
+                      type="image/avif"
+                    />
+                    <img
+                      src={withBasePath(
+                        "/media/editorial/crest/manjurmati-crest-ink.webp"
+                      )}
+                      alt=""
+                      width={104}
+                      height={104}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-24 w-24 select-none object-contain opacity-[0.14]"
+                    />
+                  </picture>
+                </div>
+              )}
+
+              <h3 className="mt-6 font-display text-[24px] font-normal uppercase leading-[1.16] tracking-[0.03em] text-[var(--color-ink)] lg:mt-7 lg:text-[26px]">
                 {profile.name}
+              </h3>
+
+              <p className="mt-2 font-ui-sans text-[12px] font-medium uppercase leading-[1.45] tracking-[0.16em] text-[var(--color-cobalt)]">
+                {profile.designation}
               </p>
-              <p className="font-ui-sans text-xs text-[var(--color-slate)]">
-                {profile.cohort}
+
+              <p className="mt-4 font-editorial-serif text-[16px] font-normal leading-[1.6] text-[var(--color-ink)]/88">
+                {profile.story}
               </p>
             </article>
           ))}
