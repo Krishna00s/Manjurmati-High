@@ -198,16 +198,56 @@ export const EDITORIAL_IMAGE_VARIANTS: Record<string, ResponsiveImageVariant> = 
     "avifSrcSet": "/media/editorial/responsive/temp-auditorium-480.avif 480w, /media/editorial/responsive/temp-auditorium-720.avif 720w, /media/editorial/responsive/temp-auditorium-960.avif 960w",
     "webpSrcSet": "/media/editorial/responsive/temp-auditorium-480.webp 480w, /media/editorial/responsive/temp-auditorium-720.webp 720w, /media/editorial/temp-auditorium.webp 960w"
   },
-  "/media/editorial/temp-kabaddi.webp": {
-    "avifSrcSet": "/media/editorial/responsive/temp-kabaddi-480.avif 480w, /media/editorial/responsive/temp-kabaddi-720.avif 720w, /media/editorial/responsive/temp-kabaddi-960.avif 960w",
-    "webpSrcSet": "/media/editorial/responsive/temp-kabaddi-480.webp 480w, /media/editorial/responsive/temp-kabaddi-720.webp 720w, /media/editorial/temp-kabaddi.webp 960w"
+  "/media/editorial/lab-bench-facility.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-bench-facility-480.avif 480w, /media/editorial/responsive/lab-bench-facility-768.avif 768w",
+    "webpSrcSet": "/media/editorial/responsive/lab-bench-facility-480.webp 480w, /media/editorial/lab-bench-facility.webp 768w"
   },
-  "/media/editorial/temp-khokho.webp": {
-    "avifSrcSet": "/media/editorial/responsive/temp-khokho-480.avif 480w, /media/editorial/responsive/temp-khokho-720.avif 720w",
-    "webpSrcSet": "/media/editorial/responsive/temp-khokho-480.webp 480w, /media/editorial/temp-khokho.webp 720w"
+  "/media/editorial/lab-telescopes-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-telescopes-11-480.avif 480w, /media/editorial/responsive/lab-telescopes-11-640.avif 640w",
+    "webpSrcSet": "/media/editorial/responsive/lab-telescopes-11-480.webp 480w, /media/editorial/lab-telescopes-11.webp 640w"
   },
-  "/media/editorial/temp-sports-training.webp": {
-    "avifSrcSet": "/media/editorial/responsive/temp-sports-training-480.avif 480w, /media/editorial/responsive/temp-sports-training-720.avif 720w",
-    "webpSrcSet": "/media/editorial/responsive/temp-sports-training-480.webp 480w, /media/editorial/temp-sports-training.webp 720w"
+  "/media/editorial/lab-teacher-tubes-43.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-teacher-tubes-43-480.avif 480w, /media/editorial/responsive/lab-teacher-tubes-43-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/lab-teacher-tubes-43-480.webp 480w, /media/editorial/lab-teacher-tubes-43.webp 720w"
+  },
+  "/media/editorial/lab-chemistry-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-chemistry-11-480.avif 480w, /media/editorial/responsive/lab-chemistry-11-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/lab-chemistry-11-480.webp 480w, /media/editorial/lab-chemistry-11.webp 720w"
+  },
+  "/media/editorial/lab-overview-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-overview-11-480.avif 480w, /media/editorial/responsive/lab-overview-11-640.avif 640w",
+    "webpSrcSet": "/media/editorial/responsive/lab-overview-11-480.webp 480w, /media/editorial/lab-overview-11.webp 640w"
+  },
+  "/media/editorial/lab-experiment-group-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-experiment-group-11-480.avif 480w, /media/editorial/responsive/lab-experiment-group-11-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/lab-experiment-group-11-480.webp 480w, /media/editorial/lab-experiment-group-11.webp 720w"
+  },
+  "/media/editorial/campus-wings-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/campus-wings-11-480.avif 480w, /media/editorial/responsive/campus-wings-11-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/campus-wings-11-480.webp 480w, /media/editorial/campus-wings-11.webp 720w"
+  },
+  "/media/editorial/lab-optics-girls-43.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-optics-girls-43-480.avif 480w, /media/editorial/responsive/lab-optics-girls-43-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/lab-optics-girls-43-480.webp 480w, /media/editorial/lab-optics-girls-43.webp 720w"
+  },
+  "/media/editorial/campus-portico-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/campus-portico-11-480.avif 480w, /media/editorial/responsive/campus-portico-11-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/campus-portico-11-480.webp 480w, /media/editorial/campus-portico-11.webp 720w"
+  },
+  "/media/editorial/lab-microscope-group-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/lab-microscope-group-11-480.avif 480w, /media/editorial/responsive/lab-microscope-group-11-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/lab-microscope-group-11-480.webp 480w, /media/editorial/lab-microscope-group-11.webp 720w"
+  },
+  "/media/editorial/sports-kabaddi-squad-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/sports-kabaddi-squad-11-480.avif 480w, /media/editorial/responsive/sports-kabaddi-squad-11-640.avif 640w",
+    "webpSrcSet": "/media/editorial/responsive/sports-kabaddi-squad-11-480.webp 480w, /media/editorial/sports-kabaddi-squad-11.webp 640w"
+  },
+  "/media/editorial/sports-kabaddi-arena-11.webp": {
+    "avifSrcSet": "/media/editorial/responsive/sports-kabaddi-arena-11-480.avif 480w, /media/editorial/responsive/sports-kabaddi-arena-11-640.avif 640w",
+    "webpSrcSet": "/media/editorial/responsive/sports-kabaddi-arena-11-480.webp 480w, /media/editorial/sports-kabaddi-arena-11.webp 640w"
+  },
+  "/media/editorial/sports-boys-squad-43.webp": {
+    "avifSrcSet": "/media/editorial/responsive/sports-boys-squad-43-480.avif 480w, /media/editorial/responsive/sports-boys-squad-43-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/sports-boys-squad-43-480.webp 480w, /media/editorial/sports-boys-squad-43.webp 720w"
   }
 };

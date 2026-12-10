@@ -383,10 +383,10 @@ export const SCHOOL_CONTENT = {
     ctaHref: "/education",
     images: {
       topLeft: {
-        src: "/media/editorial/feature-window-43.webp",
+        src: "/media/editorial/lab-teacher-tubes-43.webp",
         width: 720,
         height: 540,
-        alt: "Wrought-iron classroom window grille opening toward campus foliage and boundary courtyard",
+        alt: "Science teacher guiding senior Manjurmati High School students during a test-tube practical experiment",
       },
       topMid: {
         src: "/media/editorial/feature-charts-11.webp",
@@ -601,10 +601,10 @@ export const SCHOOL_CONTENT = {
             alt: "Classroom wrought-iron grille looking out toward the courtyard trees",
           },
           mainSquare: {
-            src: "/media/editorial/admissions-information.webp",
-            width: 800,
-            height: 800,
-            alt: "Cobalt blue and brass entrance gates opening into the school grounds",
+            src: "/media/editorial/campus-wings-11.webp",
+            width: 720,
+            height: 720,
+            alt: "Two-storey blue-and-white academic wings and shaded courtyard entrance at Manjurmati High School",
           },
         },
       },
@@ -632,10 +632,10 @@ export const SCHOOL_CONTENT = {
           "This bilingual section structure shapes daily instruction across Classes VI to X, distinct from the English-medium foundational schooling provided at Bal Vidyavesham from Nursery to Class V.",
         ],
         image: {
-          src: "/media/editorial/admissions-enquiries.webp",
-          width: 800,
-          height: 800,
-          alt: "Cobalt-pillared ground-floor academic corridor leading to the classroom wings at Manjurmati High School",
+          src: "/media/editorial/campus-portico-11.webp",
+          width: 720,
+          height: 720,
+          alt: "Main academic wing portico surrounded by palms and greenery inside the Manjurmati High School campus",
         },
       },
       facilitiesFeature: {
@@ -648,10 +648,10 @@ export const SCHOOL_CONTENT = {
             description:
               "A place to put classroom theories to the test through practical experiments and observation.",
             image: {
-              src: "/media/editorial/education-main.webp",
-              width: 1080,
-              height: 1080,
-              alt: "Interior of the science laboratory with anatomy and optics wall charts, projector, telescope, and demonstration tables",
+              src: "/media/editorial/lab-bench-facility.webp",
+              width: 768,
+              height: 480,
+              alt: "Manjurmati High School science laboratory demonstration bench with preserved specimens, glassware, anatomical models, and wall charts",
             },
           },
           {
@@ -718,10 +718,10 @@ export const SCHOOL_CONTENT = {
         ],
         images: {
           topLeft: {
-            src: "/media/editorial/feature-window-43.webp",
+            src: "/media/editorial/lab-optics-girls-43.webp",
             width: 720,
             height: 540,
-            alt: "Classroom window grille overlooking campus foliage at Manjurmati High School",
+            alt: "Manjurmati High School students preparing specimens alongside a table-top refracting telescope inside the Science Laboratory",
           },
           topMid: {
             src: "/media/editorial/education-top-mid.webp",
@@ -730,10 +730,10 @@ export const SCHOOL_CONTENT = {
             alt: "Student-built Water Irrigation System prototype prepared on the school workbench",
           },
           mainSquare: {
-            src: "/media/editorial/feature-charts-11.webp",
-            width: 960,
-            height: 960,
-            alt: "Classroom science diagrams above wooden geometric forms and an astronomical telescope",
+            src: "/media/editorial/lab-chemistry-11.webp",
+            width: 720,
+            height: 720,
+            alt: "Science faculty instructing senior students during a chemistry practical with glass test tubes",
           },
         },
       },
@@ -760,10 +760,10 @@ export const SCHOOL_CONTENT = {
           "School is where we begin to discover who we are. Not every day is easy, nor every lesson found in a textbook. Through successes and setbacks, we learn to take responsibility for ourselves and those around us.",
         ],
         image: {
-          src: "/media/editorial/admissions-visit.webp",
-          width: 800,
-          height: 800,
-          alt: "Students walking through the sunlit courtyard toward the two-storey classroom wings",
+          src: "/media/editorial/lab-experiment-group-11.webp",
+          width: 720,
+          height: 720,
+          alt: "Teacher and students gathered around a science table studying magnetic field patterns and microscopy",
         },
       },
       sportsFeature: {
@@ -775,28 +775,22 @@ export const SCHOOL_CONTENT = {
         ],
         images: {
           topLeft: {
-            src: "/media/editorial/temp-khokho.webp",
+            src: "/media/editorial/sports-boys-squad-43.webp",
             width: 720,
             height: 540,
-            alt: "Indian secondary school students playing an outdoor game of Kho-Kho in the school yard",
-            representativeCaption:
-              "Representative image · Kho-Kho (Mester Jagels, CC BY 2.0) · school photograph pending",
+            alt: "Manjurmati High School student athletes gathered outdoors in team kits on competition day",
           },
           topMid: {
-            src: "/media/editorial/temp-sports-training.webp",
-            width: 720,
-            height: 720,
-            alt: "Indian secondary school students marching in white uniforms during physical training and annual sports",
-            representativeCaption:
-              "Representative image · Physical training (Raihanwali, CC BY-SA 3.0) · school photograph pending",
+            src: "/media/editorial/sports-kabaddi-arena-11.webp",
+            width: 640,
+            height: 640,
+            alt: "Students competing on an indoor state-level Khelo Jharkhand Kabaddi court in front of gallery seating",
           },
           mainSquare: {
-            src: "/media/editorial/temp-kabaddi.webp",
-            width: 960,
-            height: 960,
-            alt: "Indian school students competing in a Kabaddi match watched by uniformed classmates on the school ground",
-            representativeCaption:
-              "Representative image · Kabaddi (Pratikbuttepatil52, CC BY-SA 4.0) · school photograph pending",
+            src: "/media/editorial/sports-kabaddi-squad-11.webp",
+            width: 640,
+            height: 640,
+            alt: "Manjurmati High School Kabaddi boys squad together with teachers and coaches outdoors",
           },
         },
       },
@@ -828,16 +822,16 @@ export const SCHOOL_CONTENT = {
             alt: "Students gathered in small groups across the courtyard before the morning bell",
           },
           topMid: {
-            src: "/media/editorial/campus-terrace-43.webp",
+            src: "/media/editorial/lab-microscope-group-11.webp",
             width: 720,
-            height: 540,
-            alt: "Upper terrace veranda overlooking the school courtyard and trees",
+            height: 720,
+            alt: "Students working closely together beside a teacher around a compound microscope during practical study",
           },
           mainSquare: {
-            src: "/media/editorial/admissions-enquiries.webp",
+            src: "/media/editorial/admissions-visit.webp",
             width: 800,
             height: 800,
-            alt: "Ground-floor cobalt-pillared academic veranda along the main classroom wing",
+            alt: "Students walking across the courtyard walkway between classroom wings",
           },
         },
       },
@@ -936,10 +930,10 @@ export const SCHOOL_CONTENT = {
         ctaLabel: "A Manjurmati Education",
         ctaHref: "/education",
         image: {
-          src: "/media/editorial/education-main.webp",
-          width: 1080,
-          height: 1080,
-          alt: "Interior of the science and laboratory classroom at Manjurmati High School with wall diagrams and demonstration benches",
+          src: "/media/editorial/lab-telescopes-11.webp",
+          width: 640,
+          height: 640,
+          alt: "Senior Science Laboratory worktable at Manjurmati High School equipped with telescopes and laboratory apparatus",
         },
       },
       joining: {
@@ -998,10 +992,10 @@ export const SCHOOL_CONTENT = {
       title: "Bal Vidyavesham",
       href: "/bal-vidyavesham",
       image: {
-        src: "/media/editorial/balvid-card.webp",
-        width: 437,
-        height: 437,
-        alt: "Shaded veranda walkway and coral blossoms at Bal Vidyavesham",
+        src: "/media/editorial/balvid-building.webp",
+        width: 1008,
+        height: 424,
+        alt: "Bal Vidyavesham Junior Section campus building at Mahadev Ashram, Lohardaga",
       },
     },
     heritage: {
@@ -1022,10 +1016,10 @@ export const SCHOOL_CONTENT = {
       title: "A Manjurmati Education",
       href: "/education",
       image: {
-        src: "/media/editorial/education-main.webp",
-        width: 1080,
-        height: 1080,
-        alt: "Science and Atal Tinkering laboratory interior",
+        src: "/media/editorial/lab-overview-11.webp",
+        width: 640,
+        height: 640,
+        alt: "Manjurmati High School Science Laboratory interior with geometry solids, microscope, telescopes, and wall charts",
       },
     },
     campusLife: {

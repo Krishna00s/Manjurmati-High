@@ -15,21 +15,22 @@
 
 ### 1.2 Balanced Five-Facility Architecture (`/education#facilities`)
 - Implemented `EditorialFacilitiesBand` and reusable `EditorialPhotoSlot` in [InternalPageSections.tsx](file:///c:/Projects/Manjurmati%20High%20School/src/components/editorial/InternalPageSections.tsx) and wired all five facilities on [education/page.tsx](file:///c:/Projects/Manjurmati%20High%20School/src/app/education/page.tsx) under **Beyond the Textbook**:
-  1. **Science Laboratory** (`education-main.webp`) — practical experiments and observation (authentic Manjurmati photo).
+  1. **Science Laboratory** (`lab-bench-facility.webp`) — owner-supplied practical laboratory bench with preserved specimens, anatomical models, glassware, and charts.
   2. **Computer Laboratory** (`temp-computer-lab.webp`) — openly licensed representative photograph (`CC BY-SA 4.0`) with discreet `<figcaption>` identification.
   3. **Atal Tinkering Laboratory** (`feature-robotics-11.webp`) — questioning, building, and working prototypes, given equal visual prominence alongside the other four spaces (authentic Manjurmati photo).
   4. **Library** (`temp-library.webp`) — openly licensed representative photograph (`CC BY-SA 4.0`) of an Indian school reading room (*Vachanalaya*) with discreet `<figcaption>` identification.
   5. **Auditorium** (`temp-auditorium.webp`) — openly licensed representative photograph (`CC BY-SA 4.0`) of an Indian secondary school cultural programme with discreet `<figcaption>` identification.
+- Deduplicated repeated imagery across the site by assigning 13 unique crops from the owner's uploaded Science Laboratory, Campus Wing, and Kabaddi/Sports photographs (`41` of `48` referenced assets in [school.ts](file:///c:/Projects/Manjurmati%20High%20School/src/content/school.ts) now appear strictly once).
 - Reordered `Learning through Discovery` (`DiscoveryCarousel`) so `Science Classrooms`, `Geometric Models`, and `Astronomy` lead ahead of ATL Robotics, `Applied Prototyping`, and `Atal Innovation Mission`.
 - Updated navigation drawer items (`navigationCategories`) and footer academic links (`footer.columns`) to highlight `Hindi & English Sections`, `Facilities Beyond the Textbook`, and `Sports & Discipline`.
 
 ### 1.3 Sports & Discipline (`/campus-life` & `/#school-life`)
 - **Homepage `SchoolLifeBand`:** Updated to introduce morning assemblies, annual sports (Kabaddi and Kho-Kho on the Bal Vidyavesham grounds), and expectations of discipline and mutual respect inside the school gates.
-- **`Beyond the Classroom, Onto the Field` (`/campus-life#sports`):** Upgraded to an `AsymmetricPhotoFeature` collage pairing three curated openly licensed Indian school photographs — **Kabaddi** (`temp-kabaddi.webp`, `CC BY-SA 4.0`), **Kho-Kho** (`temp-khokho.webp`, `CC BY 2.0`), and **Physical training & marching** (`temp-sports-training.webp`, `CC BY-SA 3.0`) — each tagged with discreet `<figcaption>` credit and `representativeCaption` metadata so future swaps require zero component edits.
+- **`Beyond the Classroom, Onto the Field` (`/campus-life#sports`):** Upgraded to an `AsymmetricPhotoFeature` collage featuring three owner-supplied authentic Manjurmati sports photographs — outdoor athletes (`sports-boys-squad-43.webp`), the indoor Khelo Jharkhand Kabaddi competition (`sports-kabaddi-arena-11.webp`), and the Kabaddi boys squad with teachers and coaches (`sports-kabaddi-squad-11.webp`). Temporary Wikimedia sports placeholders (`temp-kabaddi`, `temp-khokho`, `temp-sports-training`) were retired and deleted.
 - **`Discipline. In Conduct and Character.` (`/campus-life#discipline`):** Midnight Ink (`#172239`) feature presenting firm, respectful institutional expectations around student conduct and care for teachers, peers, and campus surroundings, paired with the authentic morning assembly courtyard photograph (`life-campus.webp`).
 
 ### 1.4 Temporary Photography Amendment & Subtle Motion
-- Documented all 6 representative Wikimedia Commons downloads, source URLs, licences, attribution, website placements, and required Manjurmati replacements in [TEMPORARY-PHOTOGRAPHY-REGISTER.md](file:///c:/Projects/Manjurmati%20High%20School/Docs/TEMPORARY-PHOTOGRAPHY-REGISTER.md).
+- Documented the remaining 3 Wikimedia Commons representative downloads (`temp-computer-lab`, `temp-library`, `temp-auditorium`) alongside all 13 newly integrated authentic owner assets in [TEMPORARY-PHOTOGRAPHY-REGISTER.md](file:///c:/Projects/Manjurmati%20High%20School/Docs/TEMPORARY-PHOTOGRAPHY-REGISTER.md).
 - Kept principal portraits and `Where Learn to Rise Leads` alumni profiles strictly excluded from temporary photography.
 - Applied `.hero-zoom-active` continuous `28s` (`scale(1)` ↔ `scale(1.045)`) motion to `EditorialPhotoSlot`, `AsymmetricPhotoFeature`, and `SchoolLifeBand` inside `overflow-hidden` containers, paused offscreen and when tabs are inactive.
 - Added an auto-detaching `requestAnimationFrame`-throttled `scroll` catch-up listener in [EditorialMotionObserver.tsx](file:///c:/Projects/Manjurmati%20High%20School/src/components/motion/EditorialMotionObserver.tsx) so anchor jumps or fast scrolling through tall multi-row sections like `#facilities` never leave elements stranded below `opacity: 1`.
@@ -41,7 +42,7 @@
 ### 2.1 Typecheck, Lint & Production Builds
 - `npm run typecheck` (`tsc --noEmit`): **PASS** (`exit 0`)
 - `npm run lint` (`eslint .`): **PASS** (`exit 0`)
-- `npm run build:pages` (GitHub Pages static export `out/`): **PASS** (`251` files, `13.12 MB` / `12.51 MiB`, max single file `252.3 KB`, `.nojekyll` present, zero dev/cinematic frame leakage)
+- `npm run build:pages` (GitHub Pages static export `out/`): **PASS** (`289` files, `14.10 MB` / `13.45 MiB`, max single file `252.4 KB`, `.nojekyll` present, zero dev/cinematic frame leakage)
 - `npm run build:vercel` (`.next-pages` with `NEXT_DIST_DIR=".next-pages"`): **PASS** (`exit 0`)
 
 ### 2.2 Responsive & Visual Matrix (`Docs/run-10-verification/`)
@@ -52,9 +53,9 @@
   - Unrevealed elements after scroll: **`0`**
   - Hero/editorial `.hero-zoom-active` present & active: **True** across all 7 routes (`runningHeroZoom >= 1`)
   - Cinematic network requests on editorial browsing: **`0`**
-- Captured and visually inspected updated desktop (`1440×900`) and mobile (`390×844`) screenshots in [Docs/run-10-verification/](file:///c:/Projects/Manjurmati%20High%20School/Docs/run-10-verification/) (`suite-summary.json`, `education-facilities-*.png`, `campus-sports-*.png`, etc.).
+- Captured and visually inspected updated desktop (`1440×900`) and mobile (`390×844`) screenshots in [Docs/run-10-verification/](file:///c:/Projects/Manjurmati%20High%20School/Docs/run-10-verification/) (`suite-summary.json`, `home-education-*.png`, `education-languages-*.png`, `education-facilities-*.png`, `education-inquiry-desktop.png`, `campus-sports-*.png`, etc.).
 
-### 2.3 Lighthouse Audits (`.next-pages`, 3 Runs per Route & Profile — Post-Amendment)
+### 2.3 Lighthouse Audits (`.next-pages`, 3 Runs per Route & Profile — Baseline Run 10 Amendment)
 
 | Route | Profile | Perf (Runs) | Perf Median | A11y | Best Practices | SEO (noindex) | LCP Median | CLS Median | TBT Median |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -71,11 +72,9 @@
 
 ## 3. Temporary Images Awaiting Authentic Manjurmati Replacement
 
-Per the Temporary Photography Amendment, all missing facility and sports slots are currently populated with licensed representative photographs listed in [TEMPORARY-PHOTOGRAPHY-REGISTER.md](file:///c:/Projects/Manjurmati%20High%20School/Docs/TEMPORARY-PHOTOGRAPHY-REGISTER.md). Replace the following with authentic school photography as assets are captured:
+Per the Temporary Photography Amendment, all remaining unphotographed facility slots are populated with licensed representative photographs listed in [TEMPORARY-PHOTOGRAPHY-REGISTER.md](file:///c:/Projects/Manjurmati%20High%20School/Docs/TEMPORARY-PHOTOGRAPHY-REGISTER.md). Replace these three items with authentic school photography as captured:
 
 1. **Computer Laboratory (`/education#facilities`):** Currently `temp-computer-lab.webp` (CC BY-SA 4.0 representative image).
 2. **Library (`/education#facilities`):** Currently `temp-library.webp` (CC BY-SA 4.0 representative image).
 3. **Auditorium (`/education#facilities`):** Currently `temp-auditorium.webp` (CC BY-SA 4.0 representative image).
-4. **Kabaddi, Kho-Kho & Physical Training (`/campus-life#sports`):** Currently `temp-kabaddi.webp`, `temp-khokho.webp`, and `temp-sports-training.webp`.
-5. **Hindi & English Section Classrooms (`/education#language-sections`, optional upgrade):** Currently authentic Manjurmati ground-floor classroom wing corridor (`admissions-enquiries.webp`).
-6. **Science Laboratory Practical Session (optional upgrade):** Currently authentic Manjurmati science classroom photograph (`education-main.webp`).
+4. **Kho-Kho Match Photography (optional addition alongside Kabaddi):** Sports currently features authentic Manjurmati Kabaddi court and squad photography (`sports-kabaddi-squad-11.webp`, `sports-kabaddi-arena-11.webp`, `sports-boys-squad-43.webp`).
