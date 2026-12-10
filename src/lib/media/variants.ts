@@ -185,5 +185,29 @@ export const EDITORIAL_IMAGE_VARIANTS: Record<string, ResponsiveImageVariant> = 
   "/media/editorial/mmhs-principal.webp": {
     "avifSrcSet": "/media/editorial/responsive/mmhs-principal-480.avif 480w, /media/editorial/responsive/mmhs-principal-720.avif 720w, /media/editorial/responsive/mmhs-principal-920.avif 920w",
     "webpSrcSet": "/media/editorial/responsive/mmhs-principal-480.webp 480w, /media/editorial/responsive/mmhs-principal-720.webp 720w, /media/editorial/mmhs-principal.webp 920w"
+  },
+  "/media/editorial/temp-computer-lab.webp": {
+    "avifSrcSet": "/media/editorial/responsive/temp-computer-lab-480.avif 480w, /media/editorial/responsive/temp-computer-lab-720.avif 720w, /media/editorial/responsive/temp-computer-lab-960.avif 960w",
+    "webpSrcSet": "/media/editorial/responsive/temp-computer-lab-480.webp 480w, /media/editorial/responsive/temp-computer-lab-720.webp 720w, /media/editorial/temp-computer-lab.webp 960w"
+  },
+  "/media/editorial/temp-library.webp": {
+    "avifSrcSet": "/media/editorial/responsive/temp-library-480.avif 480w, /media/editorial/responsive/temp-library-720.avif 720w, /media/editorial/responsive/temp-library-960.avif 960w",
+    "webpSrcSet": "/media/editorial/responsive/temp-library-480.webp 480w, /media/editorial/responsive/temp-library-720.webp 720w, /media/editorial/temp-library.webp 960w"
+  },
+  "/media/editorial/temp-auditorium.webp": {
+    "avifSrcSet": "/media/editorial/responsive/temp-auditorium-480.avif 480w, /media/editorial/responsive/temp-auditorium-720.avif 720w, /media/editorial/responsive/temp-auditorium-960.avif 960w",
+    "webpSrcSet": "/media/editorial/responsive/temp-auditorium-480.webp 480w, /media/editorial/responsive/temp-auditorium-720.webp 720w, /media/editorial/temp-auditorium.webp 960w"
+  },
+  "/media/editorial/temp-kabaddi.webp": {
+    "avifSrcSet": "/media/editorial/responsive/temp-kabaddi-480.avif 480w, /media/editorial/responsive/temp-kabaddi-720.avif 720w, /media/editorial/responsive/temp-kabaddi-960.avif 960w",
+    "webpSrcSet": "/media/editorial/responsive/temp-kabaddi-480.webp 480w, /media/editorial/responsive/temp-kabaddi-720.webp 720w, /media/editorial/temp-kabaddi.webp 960w"
+  },
+  "/media/editorial/temp-khokho.webp": {
+    "avifSrcSet": "/media/editorial/responsive/temp-khokho-480.avif 480w, /media/editorial/responsive/temp-khokho-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/temp-khokho-480.webp 480w, /media/editorial/temp-khokho.webp 720w"
+  },
+  "/media/editorial/temp-sports-training.webp": {
+    "avifSrcSet": "/media/editorial/responsive/temp-sports-training-480.avif 480w, /media/editorial/responsive/temp-sports-training-720.avif 720w",
+    "webpSrcSet": "/media/editorial/responsive/temp-sports-training-480.webp 480w, /media/editorial/temp-sports-training.webp 720w"
   }
 };

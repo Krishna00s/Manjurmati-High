@@ -4,6 +4,7 @@ export interface EditorialImage {
   readonly width: number;
   readonly height: number;
   readonly alt: string;
+  readonly representativeCaption?: string;
 }
 
 export interface NavChildItem {
@@ -658,6 +659,14 @@ export const SCHOOL_CONTENT = {
             title: "Computer Laboratory",
             description:
               "Introducing students to computers and the digital world beyond their textbooks.",
+            image: {
+              src: "/media/editorial/temp-computer-lab.webp",
+              width: 960,
+              height: 600,
+              alt: "Indian secondary school students working on desktop computers in a computer laboratory",
+              representativeCaption:
+                "Representative image (Wikimedia Commons: Sanjaynegi, CC BY-SA 4.0) · school photograph pending",
+            },
           },
           {
             id: "atal-tinkering-laboratory",
@@ -676,12 +685,28 @@ export const SCHOOL_CONTENT = {
             title: "Library",
             description:
               "A quiet place to read, discover new interests and explore beyond the prescribed curriculum.",
+            image: {
+              src: "/media/editorial/temp-library.webp",
+              width: 960,
+              height: 600,
+              alt: "Indian school students seated together reading books in a reading room labelled Vachanalaya",
+              representativeCaption:
+                "Representative image (Wikimedia Commons: Saili Chodankar, CC BY-SA 4.0) · school photograph pending",
+            },
           },
           {
             id: "auditorium",
             title: "Auditorium",
             description:
               "Where students come together for school programmes, performances and shared occasions.",
+            image: {
+              src: "/media/editorial/temp-auditorium.webp",
+              width: 960,
+              height: 600,
+              alt: "Uniformed school students gathered to watch a traditional cultural performance in an Indian school",
+              representativeCaption:
+                "Representative image (Wikimedia Commons: Rahil2306, CC BY-SA 4.0) · school photograph pending",
+            },
           },
         ] satisfies readonly FacilityItem[],
       },
@@ -748,6 +773,32 @@ export const SCHOOL_CONTENT = {
           "Every year, the grounds at Bal Vidyavesham bring students together for exercise, training and games such as Kabaddi and Kho-Kho.",
           "For some, these school competitions have opened the way to district and even state-level participation.",
         ],
+        images: {
+          topLeft: {
+            src: "/media/editorial/temp-khokho.webp",
+            width: 720,
+            height: 540,
+            alt: "Indian secondary school students playing an outdoor game of Kho-Kho in the school yard",
+            representativeCaption:
+              "Representative image · Kho-Kho (Mester Jagels, CC BY 2.0) · school photograph pending",
+          },
+          topMid: {
+            src: "/media/editorial/temp-sports-training.webp",
+            width: 720,
+            height: 720,
+            alt: "Indian secondary school students marching in white uniforms during physical training and annual sports",
+            representativeCaption:
+              "Representative image · Physical training (Raihanwali, CC BY-SA 3.0) · school photograph pending",
+          },
+          mainSquare: {
+            src: "/media/editorial/temp-kabaddi.webp",
+            width: 960,
+            height: 960,
+            alt: "Indian school students competing in a Kabaddi match watched by uniformed classmates on the school ground",
+            representativeCaption:
+              "Representative image · Kabaddi (Pratikbuttepatil52, CC BY-SA 4.0) · school photograph pending",
+          },
+        },
       },
       disciplineFeature: {
         heading: "Discipline. In Conduct and Character.",

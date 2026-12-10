@@ -243,13 +243,20 @@ function EditorialPhotoSlot({
 }) {
   if (image) {
     return (
-      <div className={`${aspectClass} w-full ${maxWidthClass} overflow-hidden bg-[var(--color-mist)]`}>
-        <EditorialPicture
-          image={image}
-          sizes={sizes}
-          className="h-full w-full object-cover object-center"
-        />
-      </div>
+      <figure className={`w-full ${maxWidthClass}`}>
+        <div className={`${aspectClass} w-full overflow-hidden bg-[var(--color-mist)]`}>
+          <EditorialPicture
+            image={image}
+            sizes={sizes}
+            className="hero-zoom-active h-full w-full object-cover object-center"
+          />
+        </div>
+        {image.representativeCaption && (
+          <figcaption className="mt-2 font-ui-sans text-[12px] leading-[1.4] tracking-[0.02em] opacity-85">
+            {image.representativeCaption}
+          </figcaption>
+        )}
+      </figure>
     );
   }
 
@@ -418,16 +425,20 @@ export function AsymmetricPhotoFeature({
       className={`relative scroll-mt-[82px] overflow-x-clip py-14 sm:py-20 lg:scroll-mt-[106px] lg:py-24 ${SURFACE_STYLES[surface]}`}
     >
       <div className="mx-auto mb-9 w-full max-w-[1360px] px-5 lg:hidden">
-        <div
-          data-editorial-reveal="photo"
-          className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]"
-        >
-          <EditorialPicture
-            image={images.mainSquare}
-            sizes="94vw"
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
+        <figure data-editorial-reveal="photo">
+          <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
+            <EditorialPicture
+              image={images.mainSquare}
+              sizes="94vw"
+              className="hero-zoom-active h-full w-full object-cover object-center"
+            />
+          </div>
+          {images.mainSquare.representativeCaption && (
+            <figcaption className="mt-2 font-ui-sans text-[12px] leading-[1.4] tracking-[0.02em] opacity-85">
+              {images.mainSquare.representativeCaption}
+            </figcaption>
+          )}
+        </figure>
       </div>
 
       <div className="hidden lg:block">
@@ -436,15 +447,20 @@ export function AsymmetricPhotoFeature({
             data-editorial-reveal="photo"
             className="col-span-4 -ml-10 min-[1360px]:-ml-[max(2.5rem,calc((100vw-1280px)/2))]"
           >
-            <div className="w-[300px] xl:w-[360px]">
+            <figure className="w-[300px] xl:w-[360px]">
               <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--color-mist)]">
                 <EditorialPicture
                   image={images.topLeft}
                   sizes="(min-width: 1280px) 360px, 300px"
-                  className="h-full w-full object-cover object-center"
+                  className="hero-zoom-active h-full w-full object-cover object-center"
                 />
               </div>
-            </div>
+              {images.topLeft.representativeCaption && (
+                <figcaption className="mt-2 pl-5 pr-3 font-ui-sans text-[12px] leading-[1.4] tracking-[0.02em] opacity-85 lg:pl-10 min-[1360px]:pl-[max(2.5rem,calc((100vw-1280px)/2))]">
+                  {images.topLeft.representativeCaption}
+                </figcaption>
+              )}
+            </figure>
           </div>
 
           <div
@@ -452,15 +468,20 @@ export function AsymmetricPhotoFeature({
             data-reveal-delay="1"
             className="col-span-4 col-start-7 -mt-6"
           >
-            <div className="w-[240px] xl:w-[288px]">
+            <figure className="w-[240px] xl:w-[288px]">
               <div className="aspect-square w-full overflow-hidden bg-[var(--color-mist)]">
                 <EditorialPicture
                   image={images.topMid}
                   sizes="(min-width: 1280px) 288px, 240px"
-                  className="h-full w-full object-cover object-center"
+                  className="hero-zoom-active h-full w-full object-cover object-center"
                 />
               </div>
-            </div>
+              {images.topMid.representativeCaption && (
+                <figcaption className="mt-2 font-ui-sans text-[12px] leading-[1.4] tracking-[0.02em] opacity-85">
+                  {images.topMid.representativeCaption}
+                </figcaption>
+              )}
+            </figure>
           </div>
         </div>
       </div>
@@ -514,20 +535,34 @@ export function AsymmetricPhotoFeature({
             </div>
 
             <div className="mt-10 grid grid-cols-2 gap-4 lg:hidden">
-              <div className="aspect-[4/3] overflow-hidden bg-[var(--color-mist)]">
-                <EditorialPicture
-                  image={images.topLeft}
-                  sizes="46vw"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-              <div className="aspect-square overflow-hidden bg-[var(--color-mist)]">
-                <EditorialPicture
-                  image={images.topMid}
-                  sizes="46vw"
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
+              <figure>
+                <div className="aspect-[4/3] overflow-hidden bg-[var(--color-mist)]">
+                  <EditorialPicture
+                    image={images.topLeft}
+                    sizes="46vw"
+                    className="hero-zoom-active h-full w-full object-cover object-center"
+                  />
+                </div>
+                {images.topLeft.representativeCaption && (
+                  <figcaption className="mt-1.5 font-ui-sans text-[11px] leading-[1.35] opacity-85">
+                    {images.topLeft.representativeCaption}
+                  </figcaption>
+                )}
+              </figure>
+              <figure>
+                <div className="aspect-square overflow-hidden bg-[var(--color-mist)]">
+                  <EditorialPicture
+                    image={images.topMid}
+                    sizes="46vw"
+                    className="hero-zoom-active h-full w-full object-cover object-center"
+                  />
+                </div>
+                {images.topMid.representativeCaption && (
+                  <figcaption className="mt-1.5 font-ui-sans text-[11px] leading-[1.35] opacity-85">
+                    {images.topMid.representativeCaption}
+                  </figcaption>
+                )}
+              </figure>
             </div>
           </div>
 
@@ -536,19 +571,26 @@ export function AsymmetricPhotoFeature({
             data-reveal-delay="2"
             className="hidden lg:col-span-6 lg:col-start-7 lg:block"
           >
-            <div className="relative pt-2 pr-12 pb-6 xl:pr-20">
-              <div
-                aria-hidden="true"
-                className="absolute inset-y-0 right-0 left-1/4 bg-[var(--color-ink)]"
-              />
-              <div className="relative z-10 aspect-square w-full max-w-[600px] overflow-hidden bg-[var(--color-ink)]">
-                <EditorialPicture
-                  image={images.mainSquare}
-                  sizes="600px"
-                  className="h-full w-full object-cover object-center"
+            <figure className="max-w-[600px]">
+              <div className="relative pt-2 pr-12 pb-6 xl:pr-20">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-y-0 right-0 left-1/4 bg-[var(--color-ink)]"
                 />
+                <div className="relative z-10 aspect-square w-full overflow-hidden bg-[var(--color-ink)]">
+                  <EditorialPicture
+                    image={images.mainSquare}
+                    sizes="600px"
+                    className="hero-zoom-active h-full w-full object-cover object-center"
+                  />
+                </div>
               </div>
-            </div>
+              {images.mainSquare.representativeCaption && (
+                <figcaption className="mt-2 font-ui-sans text-[12px] leading-[1.4] tracking-[0.02em] opacity-85">
+                  {images.mainSquare.representativeCaption}
+                </figcaption>
+              )}
+            </figure>
           </div>
         </div>
       </div>

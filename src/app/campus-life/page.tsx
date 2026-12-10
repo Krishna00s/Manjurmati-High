@@ -40,12 +40,12 @@ export default function CampusLifePage() {
         surface="white"
       />
 
-      <SquareFeature
+      <AsymmetricPhotoFeature
         id="sports"
         heading={pageData.sportsFeature.heading}
         subheading={pageData.sportsFeature.subheading}
         paragraphs={pageData.sportsFeature.paragraphs}
-        imagePosition="right"
+        images={pageData.sportsFeature.images}
         surface="cornflower"
       />
 

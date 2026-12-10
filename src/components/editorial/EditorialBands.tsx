@@ -121,7 +121,7 @@ export function SchoolLifeBand() {
               <EditorialPicture
                 image={image}
                 sizes="(min-width: 1024px) 600px, 94vw"
-                className="h-full w-full object-cover object-center"
+                className="hero-zoom-active h-full w-full object-cover object-center"
               />
             </div>
           </div>
